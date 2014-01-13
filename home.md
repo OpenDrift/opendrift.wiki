@@ -1,4 +1,4 @@
-# Design of an open and generic ocean drift model, working title: openDrift
+Design of an open and generic ocean drift model, working title: openDrift
 
 The idea is to design and implement a generic, open source trajectory model for any kind of particles (Lagrangian Elements) drifting in the ocean.
 
