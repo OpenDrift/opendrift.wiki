@@ -36,6 +36,6 @@ Elements:
     * error, standard deviation
   * Yet reproducible, using pseudo-random numbers, allowing sensitivity tests (various parameterisations, driver data sources etc)
 * **Programmed in Python**
-  * with optional possibility to implement modules og bottlenecks in other laguages, e.g. c or fortran
+  * with optional possibility to implement specific modules og bottlenecks in other laguages, e.g. c or fortran
   * Clean code, following the [PEP8](http://www.python.org/dev/peps/pep-0008/) style guide
 
