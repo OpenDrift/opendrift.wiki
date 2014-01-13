@@ -2,6 +2,8 @@
 
 Working title: openDrift
 
+NB: Text, code sample and figure below are all drafts, and not necessarily fully consistent.
+
 Some planned/desired features (to be discussed) are:
 * **Modular**
   * Can read input (driver) data (currents, wind, waves etc) from any source/model in any projection and file format (including Thredds)
