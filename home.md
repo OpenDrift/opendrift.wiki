@@ -42,3 +42,4 @@ Some planned/desired features (to be discussed) are:
 
 A draft UML diagram is given below, with a suggestion of data model.
 
+![datamodel](https://github.com/knutfrode/opendrift/blob/master/doc/opendrift_UML.png)
