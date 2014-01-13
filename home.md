@@ -18,7 +18,7 @@ Some planned/desired features (to be discussed) are:
     * oil (based on OD3D)
     * rigid objects (based on Leeway)
     * plankton, fish eggs, larvae
-  * Generic module for seeding (point source, line, cone, shapefile, satellite image initialisation etc)
+  * Generic module for **seeding of particles** (point source, line, cone, shapefile, satellite image initialisation etc)
 * **Robust**
   * using priority list of driver data in case a source is missing. Using climatology or constant values as last option.
   * gracious error handling (try-except)
