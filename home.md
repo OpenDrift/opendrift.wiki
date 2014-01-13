@@ -4,7 +4,7 @@ Working title: openDrift
 
 Some planned, key features (to be discussed) are:
 
-* Modular
+* **Modular**
   * Can read input (driver) data (currents, wind, waves etc) from any source/model in any projection and file format (including Thredds)
     * reads only data for the relevant locations/times (where the active drifting objects are located)
     * should be easy to add “readers” for new sources/models
@@ -14,24 +14,24 @@ Some planned, key features (to be discussed) are:
     * oil (based on OD3D)
     * rigid objects (based on Leeway)
     * plankton, fish eggs, larvae
-* Common/core functionality:
+* **Common/core functionality**:
   * fetch driver data (wind, wave, current, SST, airtemp etc)
   * use corresponding module (above) to propagate the Lagrangian Elements and update their properties
   * check beaching
   * export output, with possibility to import for continued simulation
   * plot figure (trajectories, or spatial distribution at given time; density maps, convex hull, ...)
-* Robust
+* **Robust**
   * using priority list of driver data in case a source is missing. Using climatology or constant values as last option.
-* Flexible
+* **Flexible**
   * Can be run for at any location worldwide where driver data are available
   * Option to run both forwards and backwards in time
   * Modules and functions/parameterisations can be modified easy by the user, e.g. for sensitivity tests and scientific studies
-* Stochastic
+* **Stochastic**
   * Take into account uncertainty:
     * ensemble input
     * multi-driver ensemble
     * error, standard deviation
   * Yet reproducible, using pseudo-random numbers, allowing sensitivity tests (various parameterisations, driver data sources etc)
-* Programmed in Python
+* **Programmed in Python**
   * with optional possibility to implement modules og bottlenecks in other laguages, e.g. c or fortran
 
