@@ -74,3 +74,8 @@ Explanation:
 >>os.export(outFile)
 >>os.plot(figureName='oildrift.png')
 ```
+
+
+***
+See presentation of NOAA GNOME model, with overlapping ideas:
+https://ceprofs.civil.tamu.edu/ssocolofsky/nfm/Downloads/Workshop_2012/Plenary_Gnome.ppt.pdf
