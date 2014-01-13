@@ -10,7 +10,6 @@ Some planned, key features (to be discussed) are:
     * parameters referred to by their CF standard-names, for consistency
   * A **core module** will contain everything common to all types of particles
     * fetch driver data (wind, wave, current, SST, airtemp etc)
-    * use corresponding module (above) to propagate the Lagrangian Elements and update their properties
     * check beaching
     * export output, with possibility to import for continued simulation
     * plot figure (trajectories, or spatial distribution at given time; density maps, convex hull, ...)
