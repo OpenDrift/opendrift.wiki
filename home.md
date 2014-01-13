@@ -14,12 +14,12 @@ Some planned, key features (to be discussed) are:
     * oil (based on OD3D)
     * rigid objects (based on Leeway)
     * plankton, fish eggs, larvae
- * Common/core functionality:
-   * fetch driver data (wind, wave, current, SST, airtemp etc)
-   * use corresponding module (above) to propagate the Lagrangian Elements and update their properties
-   * check beaching
-   * export output, with possibility to import for continued simulation
-   * plot figure
+* Common/core functionality:
+  * fetch driver data (wind, wave, current, SST, airtemp etc)
+  * use corresponding module (above) to propagate the Lagrangian Elements and update their properties
+  * check beaching
+  * export output, with possibility to import for continued simulation
+  * plot figure
 * Robust
   * using priority list of driver data in case a source is missing. Using climatology as last option.
 * Flexible
