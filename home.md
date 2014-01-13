@@ -19,7 +19,7 @@ Some planned, key features (to be discussed) are:
   * use corresponding module (above) to propagate the Lagrangian Elements and update their properties
   * check beaching
   * export output, with possibility to import for continued simulation
-  * plot figure
+  * plot figure (trajectories, or spatial distribution at given time; density maps, convex hull, ...)
 * Robust
   * using priority list of driver data in case a source is missing. Using climatology as last option.
 * Flexible
