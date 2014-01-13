@@ -22,6 +22,7 @@ Some planned, key features (to be discussed) are:
   * plot figure (trajectories, or spatial distribution at given time; density maps, convex hull, ...)
 * **Robust**
   * using priority list of driver data in case a source is missing. Using climatology or constant values as last option.
+  * gracious error handling (try-except)
 * **Flexible**
   * Can be run for at any location worldwide where driver data are available
   * Option to run both forwards and backwards in time
