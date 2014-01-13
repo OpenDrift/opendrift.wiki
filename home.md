@@ -39,3 +39,6 @@ Some planned/desired features (to be discussed) are:
   * platform independent and easy (no) installation
   * clean code, following the [PEP8](http://www.python.org/dev/peps/pep-0008/) style guide
 
+
+A draft UML diagram is given below, with a suggestion of data model.
+
