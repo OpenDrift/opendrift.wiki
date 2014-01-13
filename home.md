@@ -21,7 +21,7 @@ Some planned, key features (to be discussed) are:
   * export output, with possibility to import for continued simulation
   * plot figure (trajectories, or spatial distribution at given time; density maps, convex hull, ...)
 * Robust
-  * using priority list of driver data in case a source is missing. Using climatology as last option.
+  * using priority list of driver data in case a source is missing. Using climatology or constant values as last option.
 * Flexible
   * Can be run for at any location worldwide where driver data are available
   * Option to run both forwards and backwards in time
