@@ -5,7 +5,7 @@ Working title: openDrift
 Some planned/desired features (to be discussed) are:
 * **Modular**
   * Can read input (driver) data (currents, wind, waves etc) from any source/model in any projection and file format (including Thredds)
-    * reads only data for the relevant locations/times (where the active drifting objects are located)
+    * reads data only for the relevant locations/times where the active drifting objects are located
     * should be easy to add “readers” for new sources/models
     * parameters referred to by their CF standard-names, for consistency
   * A **core module** will contain everything common to all types of particles
@@ -14,7 +14,7 @@ Some planned/desired features (to be discussed) are:
     * export output, with possibility to import for continued simulation
     * switch between "trajectory view" (history for each particle) and "field view" (particle positions/properties at given time)
     * plot figure (trajectories, or spatial distribution at given time; density maps, convex hull, ...)
-  * **Separate modules** with functions to advect and update the properties of specific types of Lagrangian Elements:
+  * **Separate modules** with functions to advect and update the properties of specific types of particles:
     * oil (based on OD3D)
     * rigid objects (based on Leeway)
     * plankton, fish eggs, larvae
