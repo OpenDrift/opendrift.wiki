@@ -8,13 +8,15 @@ Some planned, key features (to be discussed) are:
     * reads only data for the relevant locations/times (where the active drifting objects are located)
     * should be easy to add “readers” for new sources/models
     * parameters referred to by their CF standard-names, for consistency
-  * A **core module** will contain everything common to all types of particles (seeding, check crossing of coastline, fetch driver data, etc)
+  * A **core module** will contain everything common to all types of particles
     * fetch driver data (wind, wave, current, SST, airtemp etc)
     * use corresponding module (above) to propagate the Lagrangian Elements and update their properties
     * check beaching
     * export output, with possibility to import for continued simulation
     * plot figure (trajectories, or spatial distribution at given time; density maps, convex hull, ...)
-  * **Separate modules** with functions to advect and update the properties of specific types of Lagrangian Elements:
+  * **Separate modules** with functions to advect and update the properties of specific types of Lagrangian 
+  * Generic module for seeding (point source, line, cone, shapefile, satellite image initialisation etc)
+Elements:
     * oil (based on OD3D)
     * rigid objects (based on Leeway)
     * plankton, fish eggs, larvae
