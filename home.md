@@ -54,7 +54,7 @@ Explanation:
   * The OpenDriftSimulation class also has generic methods to advect particles as passive tracers. Subclasses for specific particle types may overload this with specific methods for calculation of advection vectors, and to update properties (e.g. weathering of oil, jibing of ships etc)
 
 
-### Planned usage
+### Hypotisised usage
 ```
 >>from openDrift import OilDriftSimulation
 >>os = OilDriftSimulation(name='test_simulation')
