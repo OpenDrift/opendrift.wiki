@@ -2,7 +2,7 @@ Design of an open and generic ocean drift model, working title: openDrift
 
 The idea is to design and implement a generic, open source trajectory model for any kind of particles (Lagrangian Elements) drifting in the ocean.
 
-Some planned, key feature are:
+Some planned, key features (to be discussed) are:
 
 * Modularity:
   * Can read input (driver) data (wind, waves etc) from any source/model in any projection and file format (including Thredds)
