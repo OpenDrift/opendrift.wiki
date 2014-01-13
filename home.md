@@ -66,7 +66,7 @@ Explanation:
 >>os.set_source(lon=4, lat=60, start=datetime(2013,12,24,12,0,0), durationHours=10, rateKgPerHour=1000)
 
 >>os.set_point_reader(['current', 'SST'], ['norkyst800', 'Nordic4km', 'climatology'])
->>os.set_point_reader('wind', ['arome2.5', 'Hirlam', 'ECMWF', 'climatology'])
+>>os.set_point_reader('wind', ['arome2.5', 'Hirlam', 'ECMWF', 'end'])
 >>os.set_point_reader('waves', ['WAM4km', 'WAMNordic', 0])
 
 >>os.run_simulation(timeStepMinutes=15, logFile='log.txt', numHours=72)
