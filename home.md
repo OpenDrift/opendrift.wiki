@@ -2,7 +2,7 @@
 
 Working title: openDrift
 
-Some planned, key features (to be discussed) are:
+Some planned/desired features (to be discussed) are:
 * **Modular**
   * Can read input (driver) data (currents, wind, waves etc) from any source/model in any projection and file format (including Thredds)
     * reads only data for the relevant locations/times (where the active drifting objects are located)
