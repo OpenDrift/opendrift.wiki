@@ -67,7 +67,7 @@ Explanation:
 
 >>os.set_point_reader(['current', 'SST'], ['norkyst800', 'Nordic4km', 'climatology'])
 >>os.set_point_reader('wind', ['arome2.5', 'Hirlam', 'ECMWF', 'climatology'])
->>os.set_point_reader('waves', ['WAM4km', 'WAMNordic', 'climatology'])
+>>os.set_point_reader('waves', ['WAM4km', 'WAMNordic', 0])
 
 >>os.run_simulation(timeStepMinutes=15, logFile='log.txt', numHours=72)
 
