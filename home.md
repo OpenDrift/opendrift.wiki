@@ -10,16 +10,16 @@ Some planned, key features (to be discussed) are:
     * should be easy to add “readers” for new sources/models
     * parameters referred to by their CF standard-names, for consistency
   * A core module will contain everything common to all types of particles (seeding, check crossing of coastline, fetch driver data, etc)
+    * fetch driver data (wind, wave, current, SST, airtemp etc)
+    * use corresponding module (above) to propagate the Lagrangian Elements and update their properties
+    * check beaching
+    * export output, with possibility to import for continued simulation
+    * plot figure (trajectories, or spatial distribution at given time; density maps, convex hull, ...)
   * Separate modules with functions to advect and update the properties of various types of Lagrangian Elements:
     * oil (based on OD3D)
     * rigid objects (based on Leeway)
     * plankton, fish eggs, larvae
-* **Common/core functionality**:
-  * fetch driver data (wind, wave, current, SST, airtemp etc)
-  * use corresponding module (above) to propagate the Lagrangian Elements and update their properties
-  * check beaching
-  * export output, with possibility to import for continued simulation
-  * plot figure (trajectories, or spatial distribution at given time; density maps, convex hull, ...)
+
 * **Robust**
   * using priority list of driver data in case a source is missing. Using climatology or constant values as last option.
   * gracious error handling (try-except)
