@@ -3,13 +3,12 @@
 Working title: openDrift
 
 Some planned, key features (to be discussed) are:
-
 * **Modular**
   * Can read input (driver) data (currents, wind, waves etc) from any source/model in any projection and file format (including Thredds)
     * reads only data for the relevant locations/times (where the active drifting objects are located)
     * should be easy to add “readers” for new sources/models
     * parameters referred to by their CF standard-names, for consistency
-  * A core module will contain everything common to all types of particles (seeding, check crossing of coastline, fetch driver data, etc)
+  * A core module will contain everything **common** to all types of particles (seeding, check crossing of coastline, fetch driver data, etc)
     * fetch driver data (wind, wave, current, SST, airtemp etc)
     * use corresponding module (above) to propagate the Lagrangian Elements and update their properties
     * check beaching
@@ -19,7 +18,6 @@ Some planned, key features (to be discussed) are:
     * oil (based on OD3D)
     * rigid objects (based on Leeway)
     * plankton, fish eggs, larvae
-
 * **Robust**
   * using priority list of driver data in case a source is missing. Using climatology or constant values as last option.
   * gracious error handling (try-except)
