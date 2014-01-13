@@ -23,7 +23,7 @@ Some planned, key features (to be discussed) are:
 * **Robust**
   * using priority list of driver data in case a source is missing. Using climatology or constant values as last option.
   * gracious error handling (try-except)
-* Fast (enough)
+* **Fast** (enough)
   * Using vectorized code (performance similar to c and fortran)
 * **Flexible**
   * Can be run for at any location worldwide where driver data are available
