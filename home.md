@@ -12,7 +12,7 @@ Some planned, key features (to be discussed) are:
     * fetch driver data (wind, wave, current, SST, airtemp etc)
     * check beaching
     * export output, with possibility to import for continued simulation
-    * convert between "trajectory view" (history for each particle) and "field view" (particles positions/properties at given time)
+    * switch between "trajectory view" (history for each particle) and "field view" (particle positions/properties at given time)
     * plot figure (trajectories, or spatial distribution at given time; density maps, convex hull, ...)
   * **Separate modules** with functions to advect and update the properties of specific types of Lagrangian 
   * Generic module for seeding (point source, line, cone, shapefile, satellite image initialisation etc)
