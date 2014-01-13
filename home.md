@@ -41,7 +41,7 @@ Some planned/desired features (to be discussed) are:
 
 ***
 
-A draft UML diagram is given below, with a suggestion of data model.
+### A draft UML diagram is given below, with a suggestion of data model.
 
 ![datamodel](https://raw.github.com/knutfrode/opendrift/master/doc/opendrift_UML.png)
 
@@ -52,3 +52,21 @@ Explanation:
 * A generic class OpenDriftSimulation stores all information for a spefic run, including a list of active lagrangian elements (added by a generic and independent Source class/method). Particles which are stranded, dead etc, are successively moved to a list of "deactivated elements"
   * A simulation class also "has" a set (typically three) of "PointReaders" which are independent modules/classes with the specific task of providing driver data (currents, wind etc) for requested (particle) positions and times.
   * The OpenDriftSimulation class also has generic methods to advect particles as passive tracers. Subclasses for specific particle types may overload this with specific methods for calculation of advection vectors, and to update properties (e.g. weathering of oil, jibing of ships etc)
+
+
+### Planned usage
+```
+>>from openDrift import OilDriftSimulation
+>>os = OilDriftSimulation(name='test_simulation')
+
+>>os.set_source(lon=4, lat=60, start=datetime(2013,12,24,12,0,0), durationHours=10, rateKgPerHour=1000)
+
+>>os.set_point_reader(['current', 'SST'], ['norkyst800', 'Nordic4km', 'climatology'])
+>>os.set_point_reader('wind', ['arome2.5', 'Hirlam', 'ECMWF', 'climatology'])
+>>os.set_point_reader('waves', ['WAM4km', 'WAMNordic', 'climatology'])
+
+>>os.run_simulation(timeStepMinutes=15, logFile='log.txt', numHours=72)
+
+>>os.export(outFile)
+>>os.plot(figureName='oildrift.png')
+```
