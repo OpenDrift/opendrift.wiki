@@ -4,7 +4,7 @@ The idea is to design and implement a generic, open source trajectory model for 
 
 Some planned, key features (to be discussed) are:
 
-* Modularity:
+* Modular
   * Can read input (driver) data (currents, wind, waves etc) from any source/model in any projection and file format (including Thredds)
     * reads only data for the relevant locations/times (where the active drifting objects are located)
     * should be easy to add “readers” for new sources/models
@@ -14,7 +14,7 @@ Some planned, key features (to be discussed) are:
     * oil (based on OD3D)
     * rigid objects (based on Leeway)
     * plankton, fish eggs, larvae
- *  Common/core functionality:
+ * Common/core functionality:
    * fetch driver data (wind, wave, current, SST, airtemp etc)
    * use corresponding module (above) to propagate the Lagrangian Elements and update their properties
    * check beaching
