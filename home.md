@@ -39,6 +39,7 @@ Some planned/desired features (to be discussed) are:
 * **Programmed in Python**
   * with optional possibility to implement specific modules og bottlenecks in other laguages, e.g. c or fortran
   * platform independent and easy (no) installation
+    * based on as few (standard) packages as possible (e.g. scipy, matplotlib and basemap)
   * clean code, following the [PEP8](http://www.python.org/dev/peps/pep-0008/) style guide
 
 ***
