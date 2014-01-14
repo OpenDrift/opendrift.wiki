@@ -61,6 +61,13 @@ Explanation:
   * An OpenDriftSimulation class also "has" a set (typically three) of "PointReaders" which are independent modules/classes with the specific task of providing driver data (currents, wind etc) for requested (particle) positions and times.
   * The OpenDriftSimulation class also has generic methods to advect particles as passive tracers. Subclasses for specific particle types may overload this with specific methods for calculation of advection vectors, and to update properties (e.g. weathering of oil, jibing of ships etc)
 
+### Flowchart
+
+![flowchart](https://raw.github.com/knutfrode/opendrift/master/doc/opendrift_flowchart.png)
+It might be desirable with different timesteps for:
+* advecting particles
+* updating particle properties
+* appending output to file
 
 ### Hypothetical usage
 ```
