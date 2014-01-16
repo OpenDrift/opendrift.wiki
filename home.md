@@ -42,7 +42,7 @@ Some planned/desired features (to be discussed) are:
     * based on as few (standard) packages as possible:
       * scipy for scientific functions
       * matplotlib for plotting functions
-      * basemap for GSHHS coastline for plots and for checking if particles should be stranded
+      * basemap for GSHHS coastline for plots and for checking if particles should be stranded ( Basemap.[is_land()](http://matplotlib.org/basemap/api/basemap_api.html#mpl_toolkits.basemap.Basemap.is_land) )
   * clean code, following the [PEP8](http://www.python.org/dev/peps/pep-0008/) style guide
 
 ***
