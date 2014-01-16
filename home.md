@@ -11,7 +11,7 @@ Some planned/desired features (to be discussed) are:
     * should be easy to add “readers” for new sources/models
     * parameters referred to by their CF standard-names, for consistency
   * A **core module** will contain everything common to all types of particles
-    * fetch driver data (wind, wave, current, SST, airtemp etc)
+    * fetch driver data (wind, wave, current, water temp, air temp, diffusivity, etc)
     * check beaching
     * export output, with possibility to import for continued simulation
     * switch between "trajectory view" (history for each particle) and "field view" (particle positions/properties at given time)
