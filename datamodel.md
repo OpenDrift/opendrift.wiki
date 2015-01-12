@@ -7,7 +7,8 @@ A Reader must contain the following:
 * **proj4** (string)
   * declaring the spatial reference system ("projection") for which data can be requested
 * **x_min, x_max, x_step, y_min, y_max, y_step** (floats)
-  * defining grid bounds and resolution, where x and y correspond to the given proj4 string.
+  * defining grid bounds and resolution
+  * x and y correspond to the given proj4 string
 * **time_start, time_end, time_step** (datetime, timedelta)
   * defining temporal availability of parameters
 * **parameters** (list of strings)
