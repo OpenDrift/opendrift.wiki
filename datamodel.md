@@ -8,12 +8,13 @@ Three classes which are designed to be simple to implement or replace:
   * updating properties due to environmental conditions (evaporation, growth, capsizing...)
   * check if particles hit land, and perform a specific action (deactivating, rebouncing...)
 
-And one class 
-* **OpenDriftSimulation** which ties it all together and takes care of all other difficult and trivial tasks:
+And one class which ties it all together and takes care of all other difficult and trivial tasks:
+* **OpenDriftSimulation**
   * Seeding/initialisation of particles
-  * Uses a collection of Readers for retrieval of driver data for the specific positions
-  * Uses a Model to update properties/position of particles
-  * Appends output to file
+  * Then for each time step:
+    * Uses a collection of Readers for retrieval of driver data for the specific positions
+    * Uses a Model to update properties/position of particles
+    * Appends output to file
 
   
 All classes can be replaced or subclassed, ensuring flexibility, modularity and reusability.
