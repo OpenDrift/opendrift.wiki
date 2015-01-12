@@ -11,9 +11,11 @@ Three classes are designed to be simple to implement or replace:
 And one class which ties it all together and takes care of all other difficult and trivial tasks:
 * **OpenDriftSimulation**
   * Seeding/initialisation of particles
+  * Definition of spatial reference system to be used
   * Then for each time step:
     * Uses a collection of Readers for retrieval of driver data for the specific positions
-    * Uses a Model to update properties/position of particles
+      * includes reprojecting and interpolation of values to the simulation grid
+    * Uses a Model to update positions and properties of particles
     * Appends output to file
 
 All classes can be replaced or subclassed, ensuring flexibility, modularity and reusability.
