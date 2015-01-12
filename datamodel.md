@@ -6,12 +6,12 @@ A "Reader" is a class to read/retrieve input/driver data from a particular sourc
 A Reader must contain the following:
 * **proj4** (string)
   * declaring the spatial reference system ("projection") for which data can be requested
-* **x_min, x_max, delta_x, y_min, y_max, delta_y** (floats)
+* **x_min, x_max, x_step, y_min, y_max, y_step** (floats)
   * defining grid bounds and resolution
 * **startTime, endTime, timeStep** (datetime, timedelta)
   * defining temporal availability of parameters
 * **parametes** (list of strings)
-  * names of the parameter which can be returned by this reader. Parameter names must follow CF-convention. This is essential, as Model class (defined below) will request parameters by their names which must then be exact to allow generic use of Readers and Models (processes)
+  * names of the parameter which can be returned by this reader. Parameter names must match names of the processes/functions of Model class (defined below) to allow generic use. This is ensured by using CF standard_name.
 * **function read_parameters(parameters, time, positions, depths, block)**
   * input:
     * parameters is a list of parameter names (following CF-convention) to be read
