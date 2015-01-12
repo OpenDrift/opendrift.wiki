@@ -29,5 +29,13 @@ A "LagrangianArray" is the base class for any types of drifting elements. A Lagr
 Subclasses of LagrangianArray will add more properties, such as density and viscosity for oil elements, and mass and size (length/radius) for fish eggs, larvae or rigid objects. All properties of a LagrangianElements are arrays, representing a number of elements.
 
 ### Model
+A Model class takes care of the physical processes affecting the particles (LagrangianArray) at each time step, such as:
+* moving particles (x,y direction) in response to some forcing (e.g. current, wind, waves)
+* changing any other properties of particles, as reponse to other physical proceses (evaporation, growth, capsizing...)
+* check if particles are hitting land, and perform reponse (deactivating, rebouncing...)
+
+correspond to a trajectory model in the classical sense (e.g. OD3D, Leeway, Ladim...). It has the following properties and methods:
+* element_type (LagrangianArray)
+* 
 
 ### OpenDriftSimulation
