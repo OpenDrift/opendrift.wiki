@@ -1,4 +1,21 @@
-The OpenDrift framework consists of the classes described below.
+The OpenDrift framework is based on four classes:
+
+Three classes which are designed to be simple to implement or replace:
+* **Reader** which takes care of retrieving driver/forcing data for requested positions/time from a given data source (model or observations)
+* **LagrangianArray** which describes a particle type (e.g. oil, larvae...) and its properties (position, mass, length...)
+* **Model** which takes care of any physical processes:
+  * updating position due to some forcing (moving with current, stokes drift, wind drag...)
+  * updating properties due to environmental conditions (evaporation, growth, capsizing...)
+  * check if particles hit land, and perform a specific action (deactivating, rebouncing...)
+
+And one class 
+* **OpenDriftSimulation** which ties it all together and takes care of all other difficult and trivial tasks:
+  * Seeding/initialisation of particles
+  * Uses a collection of Readers for retrieval of driver data for the specific positions
+  * Uses a Model to update properties/position of particles
+  * Appends output to file
+
+  
 All classes can be replaced or subclassed, ensuring flexibility, modularity and reusability.
 
 ### Reader
