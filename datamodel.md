@@ -10,7 +10,7 @@ A Reader must contain the following:
   * defining grid bounds and resolution, where x and y correspond to the given proj4 string.
 * **time_start, time_end, time_step** (datetime, timedelta)
   * defining temporal availability of parameters
-* **parametes** (list of strings)
+* **parameters** (list of strings)
   * names of the parameter which can be returned by this reader. Parameter names must match names of the processes/functions of Model class (defined below) to allow generic use. This is ensured by using CF standard_name.
 * **function read_parameters(parameters, time, positions, depths, block)**
   * input:
@@ -21,7 +21,7 @@ A Reader must contain the following:
   * output: time, x, y, depth for each parameter. 4D arrays if block=True, otherwise 1D arrays per parameter
 
 
-A few Readers are contained within the core OpenDrift repository, but the main idea is that uses shall be able to easily make their own Readers for (local) models of interest. Therefore Readers class is defined to take care of only the very specific task of retrieving requested parameters for requested position and time. More complex tasks such as interpolation in time and space is taken care of centrally, preventing duplication of code.
+A few Readers are contained within the core OpenDrift repository, but the main idea is that uses shall be able to easily make their own Readers for (local) models of interest. Therefore Readers class is defined to take care of only the very specific task of retrieving requested parameters for requested position and time. More complex tasks such as reprojection and interpolation in time and space is taken care of centrally, preventing duplication of code.
 
 ### LagrangianElement
 A "LagrangianElement" is the base class for any types of drifting elements. The base class has only position as its property (lon/lat/depth, or more generally: x/y/depth).
