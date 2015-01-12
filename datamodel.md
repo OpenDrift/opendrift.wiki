@@ -25,7 +25,7 @@ A few Readers are contained within the core OpenDrift repository, but the main i
 
 ### LagrangianElement
 A "LagrangianElement" is the base class for any types of drifting elements. The base class has only position as its property (lon/lat/depth, or more generally: x/y/depth).
-Subclasses of "LagrangianElement" will add more properties, such as density and viscosity for oil elements, and mass and size for 
+Subclasses of "LagrangianElement" will add more properties, such as density and viscosity for oil elements, and mass and size (length/radius) for fish eggs, larvae or rigid objects.
 
 ### Model
 
