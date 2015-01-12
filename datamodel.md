@@ -10,8 +10,8 @@ A Reader must contain the following:
   * defining grid bounds and resolution
 * **startTime, endTime, timeStep** (datetime, timedelta)
   * defining temporal availability of parameters
-* parametes (list of strings)
-  * names of the parameter which can be returned by this reader. Parameter names will follow CF-convention. This is essential, as Model class (defined below) will request parameters by their names which must then be exact to allow generic use of Readers and Models (processes)
+* **parametes** (list of strings)
+  * names of the parameter which can be returned by this reader. Parameter names must follow CF-convention. This is essential, as Model class (defined below) will request parameters by their names which must then be exact to allow generic use of Readers and Models (processes)
 * **function read_parameters(parameters, time, positions, depths, block)**
   * input:
     * parameters is a list of parameter names (following CF-convention) to be read
