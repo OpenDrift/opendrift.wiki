@@ -23,9 +23,9 @@ A Reader must contain the following:
 
 A few Readers are contained within the core OpenDrift repository, but the main idea is that uses shall be able to easily make their own Readers for (local) models of interest. Therefore Readers class is defined to take care of only the very specific task of retrieving requested parameters for requested position and time. More complex tasks such as reprojection and interpolation in time and space is taken care of centrally, preventing duplication of code.
 
-### LagrangianElement
-A "LagrangianElement" is the base class for any types of drifting elements. The base class has only position as its property (lon/lat/depth, or more generally: x/y/depth).
-Subclasses of "LagrangianElement" will add more properties, such as density and viscosity for oil elements, and mass and size (length/radius) for fish eggs, larvae or rigid objects.
+### LagrangianArray
+A "LagrangianArray" is the base class for any types of drifting elements. A LagrangianArray has a number of parameters stored in an OrderedDict, with properties such as **dtype, unit, standard_name** and **default value**. The base class has only parameters **x, y, depth**
+Subclasses of LagrangianArray will add more properties, such as density and viscosity for oil elements, and mass and size (length/radius) for fish eggs, larvae or rigid objects. All properties of a LagrangianElements are arrays, representing a number of elements.
 
 ### Model
 
