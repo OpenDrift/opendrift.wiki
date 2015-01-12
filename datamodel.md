@@ -8,7 +8,7 @@ A Reader must contain the following:
   * declaring the spatial reference system ("projection") for which data can be requested
 * **x_min, x_max, x_step, y_min, y_max, y_step** (floats)
   * defining grid bounds and resolution, where x and y correspond to the given proj4 string.
-* **startTime, endTime, timeStep** (datetime, timedelta)
+* **time_start, time_end, time_step** (datetime, timedelta)
   * defining temporal availability of parameters
 * **parametes** (list of strings)
   * names of the parameter which can be returned by this reader. Parameter names must match names of the processes/functions of Model class (defined below) to allow generic use. This is ensured by using CF standard_name.
