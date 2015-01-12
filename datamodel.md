@@ -4,10 +4,15 @@ All classes can be replaced or subclassed, ensuring flexibility, modularity and 
 ### Reader
 A "Reader" is a class to read/retrieve input/driver data from a particular source. This can be a specific model (NorKyst800, Arome...) or source of observations (HF-radar, scatterometer...), with a specific file format/type, stored locally or retrieved through web protocols (e.g. OPeNDAP).
 A Reader must contain the following:
-* proj4 string declaring the spatial reference system ("projection") for which data can be returned
-* minimum and maximum values of coordinates x and y (spatial bounds), as well as resolution (deltaX, deltaY)
-* start and end times of the data availability (temporal bounds), as tell as timestep
-* function read_parameters(parameters, time, positions, depths, block)
+* **proj4** (string)
+  * declaring the spatial reference system ("projection") for which data can be requested
+* **x_min, x_max, delta_x, y_min, y_max, delta_y** (floats)
+  * defining grid bounds and resolution
+* **startTime, endTime, timeStep** (datetime, timedelta)
+  * defining temporal availability of parameters
+* parametes (list of strings)
+  * names of the parameter which can be returned by this reader. Parameter names will follow CF-convention. This is essential, as Model class (defined below) will request parameters by their names which must then be exact to allow generic use of Readers and Models (processes)
+* **function read_parameters(parameters, time, positions, depths, block)**
   * input:
     * parameters is a list of parameter names (following CF-convention) to be read
     * block is a boolean, meaning:
