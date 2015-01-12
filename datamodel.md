@@ -14,7 +14,7 @@ A Reader must contain the following:
   * names of the parameter which can be returned by this reader. Parameter names must match names of the processes/functions of Model class (defined below) to allow generic use. This is ensured by using CF standard_name.
 * **function read_parameters(parameters, time, positions, depths, block)**
   * input:
-    * parameters is a list of parameter names (following CF-convention) to be read
+    * parameters is a list of parameter names (CF standard_name) to be read
     * block is a boolean, meaning:
       * True: a 4D block is returned for each requested parameter, covering the requested x,y,depth,time space
       * False: parameters returned are valid for the exact requested positions. If requested positions/times are not exactly matching the spatial/temporal grid (defined by min/max/delta x,y,depth,time) of the Reader, nearest neighbour interpolation is used within the Reader.
