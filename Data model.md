@@ -13,7 +13,7 @@ And one class which ties it all together and takes care of all other difficult a
 * **OpenDriftSimulation**
   * Definition of spatial reference system (SRS), to which environmental data will be interpolated
   * Seeding/initialisation of particles
-  * Then for each time step:
+  * Then for each time step (which might be negative!):
     * Uses a collection of Readers to retrieve driver/environmental data for the specific positions
       * includes reprojecting and interpolation of values from the Readers SRS to the common simulation SRS
     * Uses a Model to update positions and properties of particles (including deactivation)
