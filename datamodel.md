@@ -13,9 +13,9 @@ And one class which ties it all together and takes care of all other difficult a
   * Definition of spatial reference system (SRS) to be used
   * Seeding/initialisation of particles
   * Then for each time step:
-    * Uses a collection of Readers for retrieval of driver data for the specific positions
+    * Uses a collection of Readers to retrieve driver/environmental data for the specific positions
       * includes reprojecting and interpolation of values from the Readers SRS to the common simulation SRS
-    * Uses a Model to update positions and properties of particles
+    * Uses a Model to update positions and properties of particles (including deactivation)
     * Appends output to file
 
 All classes can be replaced or subclassed, ensuring flexibility, modularity and reusability.
