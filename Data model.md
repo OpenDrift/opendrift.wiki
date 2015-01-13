@@ -18,6 +18,7 @@ And one class which ties it all together and takes care of all other difficult a
       * includes reprojecting and interpolation of values from the Readers SRS to the common simulation SRS
     * Uses a Model to update positions and properties of particles (including deactivation)
     * Uses a Writer to append output to file
+  * Functionailty to plot and analyse output/results (e.g as trajectories or concentration fields)
 
 All classes can be replaced or subclassed, ensuring flexibility, modularity and reusability.
 A more detailed description of the classes is given below.
