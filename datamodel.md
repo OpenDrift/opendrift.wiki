@@ -19,7 +19,9 @@ And one class which ties it all together and takes care of all other difficult a
     * Appends output to file
 
 All classes can be replaced or subclassed, ensuring flexibility, modularity and reusability.
-A more detailed description of the classes is given below:
+A more detailed description of the classes is given below.
+
+***
 
 ### Reader
 A "Reader" is a class to read/retrieve input/driver data from a particular source. This can be a specific model (NorKyst800, Arome...) or source of observations (HF-radar, scatterometer...), with a specific file format/type, stored locally or retrieved through web protocols (e.g. OPeNDAP).
