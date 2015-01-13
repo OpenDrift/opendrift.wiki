@@ -53,12 +53,10 @@ Subclasses of LagrangianArray will add more properties, such as density and visc
 
 ### Model
 A Model class takes care of the physical processes affecting the particles (LagrangianArray) at each time step, such as:
-* moving particles (x,y direction) in response to some forcing (e.g. current, wind, waves)
+* moving particles (x,y and vertical direction) in response to some forcing (e.g. current, wind, waves)
 * changing any other properties of particles, as reponse to other physical proceses (evaporation, growth, capsizing...)
 * check if particles are hitting land, and perform reponse (deactivating, rebouncing...)
 
-correspond to a trajectory model in the classical sense (e.g. OD3D, Leeway, Ladim...). It has the following properties and methods:
-* element_type (LagrangianArray)
-* 
+A Model will correspond to the physics of a trajectory model in the classical sense (e.g. OD3D, Leeway, Ladim...). But within the OpenDrift framework, any non-physical (technical) tasks are "outsourced" to other classes (Readers, Writers and OpenDriftSimulation)
 
 ### OpenDriftSimulation
