@@ -34,24 +34,24 @@ A Reader must contain the following:
   * defining grid bounds and resolution
   * x and y correspond to the given proj4 string
 * **time_start, time_end, time_step** (datetime, timedelta)
-  * defining temporal availability of parameters
+  * defining temporal availability of variables
 * **variables** (list of strings)
   * names of the variables which can be returned by this reader. Variable names must match names of the processes/functions of Model class (defined below) to allow generic use. This is ensured by using CF standard_name.
 * **function read_variables(variables, time, positions, depths, block)**
   * input:
-    * variables is a list of parameter names (CF standard_name) to be read
+    * variables is a list of variable names (CF standard_name) to be read
     * block is a boolean, meaning:
       * True: a 4D block is returned for each requested variable, covering the requested x,y,depth,time space
       * False: variables returned are valid for the exact requested positions. If requested positions/times are not exactly matching the spatial/temporal grid (defined by min/max/delta x,y,depth,time) of the Reader, nearest neighbour interpolation is used within the Reader.
   * output:
-    * a 6D ndarray with the following dimensions: **x, y, depth, time, parameter, emsemble_number**
+    * a 6D ndarray with the following dimensions: **x, y, depth, time, variable, emsemble_number**
     * arrays with corresponding values for the dimensions
 
 
 A few Readers are contained within the core OpenDrift repository, but the main idea is that uses shall be able to easily make their own Readers for (local) models of interest. Therefore Readers class is defined to take care of only the very specific task of retrieving requested variables for requested position and time. More complex tasks such as reprojection and interpolation in time and space is taken care of centrally, preventing duplication of code.
 
 ### LagrangianArray
-A "LagrangianArray" is the base class for any types of drifting elements. A LagrangianArray has a number of parameters stored in an OrderedDict, with properties such as **dtype, unit, standard_name** and **default value**. The base class has only parameters **x, y, depth**
+A "LagrangianArray" is the base class for any types of drifting elements. A LagrangianArray has a number of variables stored in an OrderedDict, with properties such as **dtype, unit, standard_name** and **default value**. The base class has only variables **x, y, depth**
 Subclasses of LagrangianArray will add more properties, such as density and viscosity for oil elements, and mass and size (length/radius) for fish eggs, larvae or rigid objects. All properties of a LagrangianElements are arrays, representing a number of elements.
 
 ### Model
