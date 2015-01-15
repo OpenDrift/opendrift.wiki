@@ -46,7 +46,7 @@ A Reader must contain the following:
   * output:
     * a dictionary with:
       * key: variable name
-      * value: 3D array (**depth, y, x**); or a list of 3D arrays for an ensemble model
+      * value: 3D array (**depth, y, x**), or a constant value. A list of values (scalar or 3D) is returned for an ensemble model
     * arrays with corresponding values of depth, y, x
 
 
