@@ -41,14 +41,14 @@ A Reader must contain the following:
   * input:
     * variables is a list of variable names (CF standard_name) to be read
     * block is a boolean, meaning:
-      * True: a 4D block is returned for each requested variable, covering the requested x,y,depth,time space
-      * False: variables returned are valid for the exact requested positions. If requested positions/times are not exactly matching the spatial/temporal grid (defined by min/max/delta x,y,depth,time) of the Reader, nearest neighbour interpolation is used within the Reader.
+      * True: a 3D block is returned for each requested variable, covering the requested x,y,depth space
+      * False: variables returned are valid for the exact requested positions. If requested positions/times are not exactly matching the spatial/temporal grid (defined by min/max/delta x,y,depth,time) of the Reader, nearest points are used.
   * output:
-    * a 6D ndarray with the following dimensions: **x, y, depth, time, variable, emsemble_number**
-    * arrays with corresponding values for the dimensions
+    * a 5D ndarray with the following dimensions: **depth, y, x, variable, emsemble_number**
+    * arrays with corresponding values of depth, y, x
 
 
-A few Readers are contained within the core OpenDrift repository, but the main idea is that uses shall be able to easily make their own Readers for (local) models of interest. Therefore Readers class is defined to take care of only the very specific task of retrieving requested variables for requested position and time. More complex tasks such as reprojection and interpolation in time and space is taken care of centrally, preventing duplication of code.
+A few Readers are contained within the core OpenDrift repository, but the main idea is that users shall be able to easily make their own Readers for (local) models of interest. Therefore Readers class is defined to take care of only the very specific task of retrieving requested variables for requested position and time. More complex tasks such as reprojection and interpolation in time and space is taken care of centrally, preventing duplication of code.
 
 ### LagrangianArray
 A "LagrangianArray" is the base class for any types of drifting elements. A LagrangianArray has a number of variables stored in an OrderedDict, with properties such as **dtype, unit, standard_name** and **default value**. The base class has only variables **x, y, depth**
