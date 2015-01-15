@@ -37,14 +37,16 @@ A Reader must contain the following:
   * defining temporal availability of variables
 * **variables** (list of strings)
   * names of the variables which can be returned by this reader. Variable names must match names of the processes/functions of Model class (defined below) to allow generic use. This is ensured by using CF standard_name.
-* **function read_variables(variables, time, positions, depths, block)**
+* **function read_variables(variables, time, depths, y, x, block)**
   * input:
     * variables is a list of variable names (CF standard_name) to be read
     * block is a boolean, meaning:
       * True: a 3D block is returned for each requested variable, covering the requested x,y,depth space
       * False: variables returned are valid for the exact requested positions. If requested positions/times are not exactly matching the spatial/temporal grid (defined by min/max/delta x,y,depth,time) of the Reader, nearest points are used.
   * output:
-    * a 5D ndarray with the following dimensions: **depth, y, x, variable, emsemble_number**
+    * a dictionary with:
+      * key: variable name
+      * value: 3D array (**depth, y, x**); or a list of 3D arrays for an ensemble model
     * arrays with corresponding values of depth, y, x
 
 
