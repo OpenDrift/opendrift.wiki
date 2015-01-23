@@ -79,7 +79,8 @@ time = datetime(2015,1,23,0,0,0)
 o.seed_point(lon=4.3, lat=60, radius=10000, number=3, massOil=5, time=time)
 ```
 
-### 4. add a **writer** for export of data to a desired format (not yet implemented)
+### 4. add a **writer** for export of data to a desired format
+Not yet implemented.
 
 ### 5. Call "model.run()" to propagate particles until end of reader data:
   * use readers to retrieve environment data
