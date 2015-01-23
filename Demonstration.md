@@ -41,7 +41,7 @@ To add a reader for Arctic20 data from a Thredds server:
 reader_arctic20 = reader_netCDF_CF_generic.Reader('http://thredds.met.no/thredds/dodsC/sea/arctic20km/1h/aggregate_be')
 o.add_reader(reader_arctic20)
 ```
-```
+
 The reader can be "inspected" with "print reader_arctic20":
 ```
 ===========================
