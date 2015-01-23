@@ -75,4 +75,4 @@ Time spent:
 ```
 A figure is plotted with the command "o.plot()"
 
-![](/home/knutfd/software/opendrift/opendrift_sample_plot.png)
+![](https://dl.dropboxusercontent.com/u/15885758/opendrift_sample_plot.png)
