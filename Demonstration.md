@@ -73,7 +73,7 @@ Variables:
 ```
 
 
-### 3. **seed** particles with given properties at desired positions (point, line, cone...)
+### 3. **seed** particles with given properties at desired positions (point, line, cone, contour from satellite image...)
 ```
 time = datetime(2015,1,23,0,0,0)
 o.seed_point(lon=4.3, lat=60, radius=10000, number=3, massOil=5, time=time)
