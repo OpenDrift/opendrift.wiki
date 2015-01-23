@@ -41,12 +41,42 @@ To add a reader for Arctic20 data from a Thredds server:
 reader_arctic20 = reader_netCDF_CF_generic.Reader('http://thredds.met.no/thredds/dodsC/sea/arctic20km/1h/aggregate_be')
 o.add_reader(reader_arctic20)
 ```
+```
+The reader can be "inspected" with "print reader_arctic20":
+```
+===========================
+Reader: arctic20_thredds
+Projection: 
+  +proj=stere +a=6371000 +b=6371000 +lat_0=90 +lat_ts=60 +lon_0=58
+Coverage: 
+  xmin: -4171000.000000   xmax: 2209000.000000   step: 20000.000000
+  ymin: -2557000.000000   ymax: 2223000.000000   step: 20000.000000
+  Corners (lon, lat):
+    (-60.06,  46.64)  (-166.82,  60.46)
+    ( -0.49,  45.26)  ( 98.82,  58.27)
+Depths [m]: 
+  [ 0.  3.]
+Available time range:
+  start: 2015-01-20 12:30:00   end: 2015-01-31 11:30:00   step: 1:00:00
+Variables:
+  sea_surface_elevation
+  sea_ice_area_fraction
+  y_sea_water_velocity
+  sea_water_potential_temperature
+  area_type
+  sea_floor_depth_below_sea_level
+  sea_water_salinity
+  x_sea_water_velocity
+  sea_ice_thickness
+===========================
+
+```
+
 
 ### 3. **seed** particles with given properties at desired positions (point, line, cone...)
 ```
 time = datetime(2015,1,23,0,0,0)
 o.seed_point(lon=4.3, lat=60, radius=10000, number=3, massOil=5, time=time)
-```
 
 ### 4. add a **writer** for export of data to a desired format (not yet implemented)
 
