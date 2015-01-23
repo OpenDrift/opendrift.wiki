@@ -74,3 +74,5 @@ Time spent:
 
 ```
 A figure is plotted with the command "o.plot()"
+
+![](/home/knutfd/software/opendrift/opendrift_sample_plot.png)
