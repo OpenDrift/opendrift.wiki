@@ -54,3 +54,23 @@ o.seed_point(lon=4.3, lat=60, radius=10000, number=3, massOil=5, time=None)
   * use readers to retrieve environment data
   * update/propagate particles
   * deactivate stranded particles
+
+After the "run", status can be inspected:
+```
+===========================
+Model:	OD3D
+	3 Oil particles
+Projection: +proj=stere +a=6371000 +b=6371000 +lat_0=90 +lat_ts=60 +lon_0=58
+Readers:
+	arctic20_thredds
+Time:
+	Start: 2015-01-20 12:30:00
+	Present: 2015-01-24 16:30:00
+	Number of steps: 100
+Time spent:
+	Fetching environment data: 0:00:28.655986 
+	Updating elements: 0:00:00.010356 
+===========================
+
+```
+A figure is plotted with the command "o.plot()"
