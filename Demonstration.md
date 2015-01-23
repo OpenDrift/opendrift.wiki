@@ -27,14 +27,30 @@ class OD3D(OpenDriftSimulation):
         self.elements.massEvaporated = self.elements.massEvaporated + evaporated
 ```
 This model uses particle type "Oil", which has specific properties.
-This (any) "model" contains at least the function "update()" which uses environment data (provided by readers) to update positions/properties of particles (added by "seeder")
+Any "model" contains at least the function "update()" which updates positions/properties of particles (added by "seeder") using environmental data (provided by some "readers").
 The "model" does not need to worry about map projections, vector orientations, how data are obtained, etc - it will focus on physics/chemistry only.
 
 ### 2. import and add **readers** which can provide the variables needed by the model (to update particle properties)
+To add a reader for Norkyst800 data from a local file:
+```
+reader_norkyst = reader_netCDF_CF_generic.Reader('/opdata/roms/NorKyst-800m_ZDEPTHS_his_00.nc')
+o.add_reader(reader_norkyst)
+```
+To add a reader for Arctic20 data from a Thredds server:
+```
+reader_arctic20 = reader_netCDF_CF_generic.Reader('http://thredds.met.no/thredds/dodsC/sea/arctic20km/1h/aggregate_be')
+o.add_reader(reader_arctic20)
+```
 
-3. **seed** particles with given properties at desired positions (point, line, cone...)
-4. add a **writer** for export of data to a desired format (not yet implemented)
-5. Call "model.run()" to propagate particles until end of reader data:
+### 3. **seed** particles with given properties at desired positions (point, line, cone...)
+```
+time = datetime(2015,1,15,0,0,0) # Norkyst800
+o.seed_point(lon=4.3, lat=60, radius=10000, number=3, massOil=5, time=None)
+```
+
+### 4. add a **writer** for export of data to a desired format (not yet implemented)
+
+### 5. Call "model.run()" to propagate particles until end of reader data:
   * use readers to retrieve environment data
   * update/propagate particles
   * deactivate stranded particles
