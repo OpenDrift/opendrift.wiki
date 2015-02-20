@@ -23,6 +23,8 @@ And one class which ties it all together and takes care of all other difficult a
 All classes can be replaced or subclassed, ensuring flexibility, modularity and reusability.
 A more detailed description of the classes is given below.
 
+![](https://github.com/knutfrode/opendrift/blob/master/doc/opendrift_UML.png)
+
 ***
 
 ### Reader
