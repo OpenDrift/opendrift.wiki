@@ -5,18 +5,18 @@ All classes are generic, and designed for specialisation by subclassing - ensuri
 * **LagrangianArray** describes a particle type (e.g. oil, larvae...) and its properties (position, mass, length...)
 * **Writer** writes output to a specific file format at each step or at end of simulation
 
-The main class class is OpenDriftSimulation, which ties it all together and takes care of all other difficult and trivial tasks:
+The main class (the trajectory model) ties it all together and takes care of any other tasks:
 * **OpenDriftSimulation**
-  * Definition of spatial reference system (SRS), to which environmental data will be interpolated
+  * Defines a spatial reference system (SRS), to which environmental data (from readers) will be interpolated
   * Seeding/initialisation of particles
   * Then for each time step (which might be negative!):
-    * Uses a collection of Readers to retrieve driver/environmental data for the specific positions
+    * Uses a collection of Readers to retrieve driver/environmental data for the positions of the elements
       * includes reprojecting and interpolation of values from the Readers SRS to the common simulation SRS
-    * Uses a Model to update positions and properties of particles (including deactivation)
-    * Uses a Writer to append output to file
-  * Functionailty to plot and analyse output/results (e.g as trajectories or concentration fields)
+    * Calls a purpose-specific method "update()" to update positions and properties of particles.
+    * Calls a Writer to append output to file
+  * Functionality to plot and analyse output/results (e.g as trajectories or concentration fields)
 
-All classes can be replaced or subclassed, ensuring flexibility, modularity and reusability.
+
 A more detailed description of the classes is given below.
 
 ![](https://github.com/knutfrode/opendrift/blob/master/doc/opendrift_UML.png)
