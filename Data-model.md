@@ -1,23 +1,25 @@
-The OpenDrift framework is based on four classes.
+The OpenDrift framework is programmed in Python, and is based on four classes.
 All classes are generic, and designed for specialisation by subclassing - ensuring flexibility, modularity and reusability.
 
 * **Reader** takes care of retrieving driver/forcing data for requested positions/time from a given data source (model or observations)
 * **LagrangianArray** describes a particle type (e.g. oil, larvae...) and its properties (position, mass, length...)
 * **Writer** writes output to a specific file format at each step or at end of simulation
 
-The main class (the trajectory model) ties it all together and takes care of any other tasks:
+The main class (the "trajectory model") ties it all together and takes care of any other tasks:
 * **OpenDriftSimulation**
   * Defines a spatial reference system (SRS), to which environmental data (from readers) will be interpolated
-  * Seeding/initialisation of particles
-  * Then for each time step (which might be negative!):
-    * Uses a collection of Readers to retrieve driver/environmental data for the positions of the elements
+  * MEthods for seeding/initialisation of particles.
+  * Then for each time step (which might be negative):
+    * Uses a set of Readers to retrieve driver/environmental data for the positions of the elements
       * includes reprojecting and interpolation of values from the Readers SRS to the common simulation SRS
-    * Calls a purpose-specific method "update()" to update positions and properties of particles.
-    * Calls a Writer to append output to file
-  * Functionality to plot and analyse output/results (e.g as trajectories or concentration fields)
+    * Calls a purpose-specific method "update()" to update positions and properties of particles, based on environment data obtained by the readers.
+      * Deactivates particles (stranded, out of reader coverage etc).
+    * Calls a Writer to append output to file.
+  * Functionality to plot and analyse output/results (e.g as trajectories or concentration fields).
 
+A subclass of OpenDriftSimulation defines (or imports/reuses) a particle type, and specifies a method to update particle properties based on environment variables (wind, waves, currents...). This function will focus only on the physical/chemical processes, and does not need to account for technical issues releated to import, export, map projections etc. 
 
-A more detailed description of the classes is given below.
+A class diagram and a more detailed description of the classes is given below.
 
 ![](https://github.com/knutfrode/opendrift/blob/master/doc/opendrift_UML.png)
 
