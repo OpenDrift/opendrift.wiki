@@ -1,5 +1,5 @@
 The OpenDrift framework is based on four classes.
-All classes are generic, and designed to be simple to subclass - ensuring flexibility, modularity and reusability.
+All classes are generic, and designed for specialisation by subclassing - ensuring flexibility, modularity and reusability.
 
 * **Reader** takes care of retrieving driver/forcing data for requested positions/time from a given data source (model or observations)
 * **LagrangianArray** describes a particle type (e.g. oil, larvae...) and its properties (position, mass, length...)
