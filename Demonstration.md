@@ -20,10 +20,14 @@ class OpenOil(OpenDriftSimulation):
         Under construction.
     """
     ElementType = Oil
+
+    # This model requires ocean currents and atmoshperic winds
     required_variables = ['x_sea_water_velocity', 'y_sea_water_velocity',
                           'x_wind', 'y_wind']
-    fallback_values = {'x_sea_water_velocity': 0,  # Continue with no currents if outside
-                       'y_sea_water_velocity': 0}  # time/space coverage of ocean model
+
+    # Continue with no currents if outside time/space coverage of ocean model
+    fallback_values = {'x_sea_water_velocity': 0,  
+                       'y_sea_water_velocity': 0}
 
     def update(self):
         """Update positions and properties of oil particles."""
