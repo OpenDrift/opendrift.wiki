@@ -1,30 +1,47 @@
 The workflow of OpenDrift consists of the following steps:
 
-### 1. import a **model** (physics, e.g. OD3D, Leeway, Ladim...)
+### 1. import a **model** (physics, e.g. OpenOil, Leeway, Ladim...)
 ```
-from models.od3d import OD3D
-o = OD3D()
+from models.openoil import OpenOil
+o = OpenOil()
 ```
 
-The following minimalistic/idealised implementation of "OD3D" looks like this:
+The following minimalistic/idealised implementation of "OpenOil" looks like this:
 ```
 from openDriftSimulation import OpenDriftSimulation
 from elements.oil import Oil
 
-class OD3D(OpenDriftSimulation):
+class OpenOil(OpenDriftSimulation):
+    """Open source oil trajectory model based on the OpenDrift framework.
 
+        Developed at MET Norway based on oil weathering parameterisations
+        found in open/published litterature. 
+
+        Under construction.
+    """
     ElementType = Oil
-    required_variables = ['x_sea_water_velocity', 'y_sea_water_velocity']
+    required_variables = ['x_sea_water_velocity', 'y_sea_water_velocity',
+                          'x_wind', 'y_wind']
+    fallback_values = {'x_sea_water_velocity': 0,  # Continue with no currents if outside
+                       'y_sea_water_velocity': 0}  # time/space coverage of ocean model
 
     def update(self):
+        """Update positions and properties of oil particles."""
+
         # Simply move particles with ambient current
         self.update_positions(self.environment.x_sea_water_velocity,
                               self.environment.y_sea_water_velocity)
 
+        # Wind drag, 3 % of wind speed
+        wind_factor = 0.03
+        self.update_positions(self.environment.x_wind*wind_factor,
+                              self.environment.y_wind*wind_factor)
+
         # Evaporate 10% of oil mass
         evaporated = self.elements.massOil*0.1
         self.elements.massOil = self.elements.massOil - evaporated
-        self.elements.massEvaporated = self.elements.massEvaporated + evaporated
+        self.elements.massEvaporated = \
+            self.elements.massEvaporated + evaporated
 ```
 This model uses particle type "Oil", which has specific properties.
 Any "model" contains at least the function "update()" which updates positions/properties of particles (added by "seeder") using environmental data (provided by some "readers").
