@@ -7,8 +7,9 @@ All classes are generic, and designed for specialisation by subclassing - ensuri
 
 The main class (the "trajectory model") ties it all together and takes care of any other tasks:
 * **OpenDriftSimulation**
+  * Has an array of particles of a particular type (LagrangianArray)
   * Defines a spatial reference system (SRS), to which environmental data (from readers) will be interpolated
-  * MEthods for seeding/initialisation of particles.
+  * Methods for seeding/initialisation of particles.
   * Then for each time step (which might be negative):
     * Uses a set of Readers to retrieve driver/environmental data for the positions of the elements
       * includes reprojecting and interpolation of values from the Readers SRS to the common simulation SRS
@@ -30,16 +31,17 @@ A "Reader" is a class to read/retrieve input/driver data from a particular sourc
 A Reader must contain the following:
 * **proj4** (string)
   * declaring the spatial reference system ("projection") for which data can be requested
-* **x_min, x_max, x_step, y_min, y_max, y_step** (floats)
+* **xmin, xmax, delta_x, ymin, ymax, delta_y** (floats)
   * defining grid bounds and resolution
   * x and y correspond to the given proj4 string
 * **time_start, time_end, time_step** (datetime, timedelta)
   * defining temporal availability of variables
 * **variables** (list of strings)
-  * names of the variables which can be returned by this reader. Variable names must match names of the processes/functions of Model class (defined below) to allow generic use. This is ensured by using CF standard_name.
-* **function read_variables(variables, time, depths, y, x, block)**
+  * names of the variables which can be returned by this reader. Variable names must match names of the processes/functions of Model class (defined below) to allow generic use. This is ensured by using CF standard_name (whenever possible).
+* **function get_variables(variables, time, x, y, depths, block)**
   * input:
     * variables is a list of variable names (CF standard_name) to be read
+    * x, y, depth are arrays with coordinates of the positions for which environment data should be obtained.
     * block is a boolean, meaning:
       * True: a 3D block is returned for each requested variable, covering the requested x,y,depth space
       * False: variables returned are valid for the exact requested positions. If requested positions/times are not exactly matching the spatial/temporal grid (defined by min/max/delta x,y,depth,time) of the Reader, nearest points are used.
@@ -50,18 +52,16 @@ A Reader must contain the following:
     * arrays with corresponding values of depth, y, x
 
 
-A few Readers are contained within the core OpenDrift repository, but the main idea is that users shall be able to easily make their own Readers for (local) models of interest. Therefore Readers class is defined to take care of only the very specific task of retrieving requested variables for requested position and time. More complex tasks such as reprojection and interpolation in time and space is taken care of centrally, preventing duplication of code.
+A few Readers are contained within the core OpenDrift repository, but the main idea is that (expert) users shall be able to easily make their own Readers for (local) models of interest. Therefore Readers class is defined to take care of only the very specific task of retrieving requested variables for requested position and time. More complex tasks such as reprojection and interpolation in time and space is taken care of centrally, preventing duplication of code.
 
 ### LagrangianArray
-A "LagrangianArray" is the base class for any types of drifting elements. A LagrangianArray has a number of variables stored in an OrderedDict, with properties such as **dtype, unit, standard_name** and **default value**. The base class has only variables **x, y, depth**
-Subclasses of LagrangianArray will add more properties, such as density and viscosity for oil elements, and mass and size (length/radius) for fish eggs, larvae or rigid objects. All properties of a LagrangianElements are arrays, representing a number of elements.
+A "LagrangianArray" is the base class for any types of drifting elements. A LagrangianArray has a number of variables stored in an OrderedDict, with properties such as **dtype, unit, standard_name** and **default value**. The base class has only variables **lon, lat, depth**
+Subclasses of LagrangianArray will add more properties, such as e.g. density and viscosity for oil elements, and mass and size (length/radius) for fish eggs, larvae or rigid objects. All properties of a LagrangianElements are arrays, representing a number of elements. Properties may also be 1D arrays, meaning that the same value represents all particles.
 
-### Model
-A Model class takes care of the physical processes affecting the particles (LagrangianArray) at each time step, such as:
+### Model (subclass of OpenDriftSimulation)
+A Model takes care of the physical processes affecting the particles (LagrangianArray) at each time step, such as:
 * moving particles (x,y and vertical direction) in response to some forcing (e.g. current, wind, waves)
 * changing any other properties of particles, as reponse to other physical proceses (evaporation, growth, capsizing...)
 * check if particles are hitting land, and perform reponse (deactivating, rebouncing...)
 
-A Model will correspond to the physics of a trajectory model in the classical sense (e.g. OD3D, Leeway, Ladim...). But within the OpenDrift framework, any non-physical (technical) tasks are "outsourced" to other classes (Readers, Writers and OpenDriftSimulation)
-
-### OpenDriftSimulation
+A Model will correspond to the physics of a trajectory model in the classical sense (e.g. OD3D, Leeway, Ladim...). Within the OpenDrift framework, any non-physical (technical) tasks are "outsourced" to other classes (Readers and Writers) and inherited/reused from LagrangianArray and OpenDriftSimulation.
