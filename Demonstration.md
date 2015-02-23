@@ -111,7 +111,7 @@ Not yet implemented.
 After the "run", status can be inspected:
 ```
 ===========================
-Model:	OD3D
+Model:	OpenOil
 	3 Oil particles
 Projection: +proj=stere +a=6371000 +b=6371000 +lat_0=90 +lat_ts=60 +lon_0=58
 Readers:
