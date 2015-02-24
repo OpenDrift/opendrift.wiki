@@ -52,7 +52,7 @@ A Reader must contain the following:
     * arrays with corresponding values of depth, y, x
 
 
-A few Readers are contained within the core OpenDrift repository, but the main idea is that (expert) users shall be able to easily make their own Readers for (local) models of interest. Therefore Readers class is defined to take care of only the very specific task of retrieving requested variables for requested position and time. More complex tasks such as reprojection and interpolation in time and space is taken care of centrally, preventing duplication of code.
+A few Readers are contained within the core OpenDrift repository, but (expert) users may easily make their own Readers for (local) data sources of interest. Therefore Readers class is defined to take care of only the very specific task of retrieving requested variables for requested position and time. More complex tasks such as reprojection and interpolation in time and space is taken care of centrally, preventing duplication of code.
 
 ### LagrangianArray
 A "LagrangianArray" is the base class for any types of drifting elements. A LagrangianArray has a number of variables stored in an OrderedDict, with properties such as **dtype, unit, standard_name** and **default value**. The base class has only variables **lon, lat, depth**
@@ -63,5 +63,8 @@ A Model takes care of the physical processes affecting the particles (Lagrangian
 * moving particles (x,y and vertical direction) in response to some forcing (e.g. current, wind, waves)
 * changing any other properties of particles, as reponse to other physical proceses (evaporation, growth, capsizing...)
 * check if particles are hitting land, and perform reponse (deactivating, rebouncing...)
+
+Any model must have a function update() which will be called each iteration of the trajectory simulation.
+This method will use environment data (self.environment.x_sea_water_velocity, self.environment.x_wind, self.environment.sea_water_potential_temperature...) to update particle properties (self.elements.x, self.elements.depth, self.elements.mass...). The x-y coordinate frame is general, and the update function shall not "worry" about par projections and orientations etc.
 
 A Model will correspond to the physics of a trajectory model in the classical sense (e.g. OD3D, Leeway, Ladim...). Within the OpenDrift framework, any non-physical (technical) tasks are "outsourced" to other classes (Readers and Writers) and inherited/reused from LagrangianArray and OpenDriftSimulation.
