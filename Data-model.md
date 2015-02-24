@@ -59,12 +59,13 @@ A "LagrangianArray" is the base class for any types of drifting elements. A Lagr
 Subclasses of LagrangianArray will add more properties, such as e.g. density and viscosity for oil elements, and mass and size (length/radius) for fish eggs, larvae or rigid objects. All properties of a LagrangianElements are arrays, representing a number of elements. Properties may also be 1D arrays, meaning that the same value represents all particles.
 
 ### Model (subclass of OpenDriftSimulation)
-A Model takes care of the physical processes affecting the particles (LagrangianArray) at each time step, such as:
+A Model within the OpenDrift framework corresponds to the physics/chemistry/biology of a trajectory model in the classical sense (e.g. OD3D, Leeway, Ladim...). Any non-physical (technical) tasks are "outsourced" to other classes (Readers and Writers) and inherited/reused from classes LagrangianArray and OpenDriftSimulation.
+A Model takes care of the processes affecting the particles (LagrangianArray) at each time step, such as:
 * moving particles (x,y and vertical direction) in response to some forcing (e.g. current, wind, waves)
 * changing any other properties of particles, as reponse to other physical proceses (evaporation, growth, capsizing...)
 * check if particles are hitting land, and perform reponse (deactivating, rebouncing...)
 
-Any model must have a function update() which will be called each iteration of the trajectory simulation.
-This method will use environment data (self.environment.x_sea_water_velocity, self.environment.x_wind, self.environment.sea_water_potential_temperature...) to update particle properties (self.elements.x, self.elements.depth, self.elements.mass...). The x-y coordinate frame is general, and the update function shall not "worry" about par projections and orientations etc.
+All models must have a function update() which will be called each iteration of the trajectory simulation.
+This method will use environment data (self.environment.x_sea_water_velocity, self.environment.y_sea_water_velocity, self.environment.x_wind, self.environment.sea_water_potential_temperature...) to update particle properties (self.elements.x, self.elements.depth, self.elements.mass...). The x-y coordinate frame is general, and the update function shall not "worry" about map projections and orientations etc.
 
-A Model will correspond to the physics of a trajectory model in the classical sense (e.g. OD3D, Leeway, Ladim...). Within the OpenDrift framework, any non-physical (technical) tasks are "outsourced" to other classes (Readers and Writers) and inherited/reused from LagrangianArray and OpenDriftSimulation.
+Reader, LagrangianElement and OpenDriftSimulation are all [Abstract Base Classes](https://docs.python.org/2/library/abc.html), meaning that they have to be subclassed/specialised to be used, and have to fulfill the mentioned capabilities.
