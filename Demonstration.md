@@ -99,8 +99,8 @@ The suitability of a netCDF-file or a Thredds URL may also be tested from the co
 
 ### 3. **seed** particles with given properties at desired positions (point, line, cone, contour from satellite image...)
 ```
-time = datetime(2015,1,23,0,0,0)
-o.seed_point(lon=4.3, lat=60, radius=10000, number=3, massOil=5, time=time)
+time = datetime(2015,4,3,6,0,0)
+o.seed_point(lon=4.3, lat=60, radius=10000, number=100, massOil=1, time=time)
 ```
 
 ### 4. add a **writer** for export of data to a desired format
@@ -115,17 +115,28 @@ After the "run", status can be inspected:
 ```
 ===========================
 Model:	OpenOil
-	3 Oil particles
-Projection: +proj=stere +a=6371000 +b=6371000 +lat_0=90 +lat_ts=60 +lon_0=58
-Readers:
-	arctic20_thredds
+	83 active Oil particles  (17 deactivated)
+Projection: +proj=stere +lat_0=90 +lon_0=70 +lat_ts=60 +units=m +a=6.371e+06 +e=0 +no_defs
+-------------------
+Environment variables:
+  -----
+  x_sea_water_velocity
+  y_sea_water_velocity
+     1) http://thredds.met.no/thredds/dodsC/sea/norkyst800m/1h/aggregate_be
+  -----
+  x_wind
+  y_wind
+     1) http://thredds.met.no/thredds/dodsC/arome25/arome_metcoop_default2_5km_latest.nc
+  -----
+  land_binary_mask
+     1) basemap_landmask
 Time:
-	Start: 2015-01-20 12:30:00
-	Present: 2015-01-24 16:30:00
-	Number of steps: 100
+	Start: 2015-03-04 06:00:00
+	Present: 2015-03-12 14:00:00
+	Iterations: 200
 Time spent:
-	Fetching environment data: 0:00:28.655986 
-	Updating elements: 0:00:00.010356 
+	Fetching environment data: 0:00:15.250431 
+	Updating elements: 0:00:00.268629 
 ===========================
 
 ```
