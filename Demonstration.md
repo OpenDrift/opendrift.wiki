@@ -93,8 +93,9 @@ Variables:
 ===========================
 
 ```
-The suitability of a netCDF-file or a Thredds URL may be tested from the commandline:
-```$ ./scripts/readerinfo.py```
+The suitability of a netCDF-file or a Thredds URL may also be tested from the commandline:
+
+```$ ./scripts/readerinfo.py <filename/URL>```
 
 ### 3. **seed** particles with given properties at desired positions (point, line, cone, contour from satellite image...)
 ```
