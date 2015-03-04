@@ -132,3 +132,4 @@ Time spent:
 A figure is plotted with the command "o.plot()"
 
 ![](https://dl.dropboxusercontent.com/u/15885758/opendrift_sample_plot.png)
+Green stars mark initial (seeding) positions, red stars are stranded elements, and blue elements are still active at end of simulation.
