@@ -50,7 +50,7 @@ class OpenOil(OpenDriftSimulation):
 ```
 This model uses particle type "Oil", which has specific properties.
 Any "model" contains at least the function "update()" which updates positions/properties of particles (added by "seeder") using environmental data (provided by some "readers").
-The "model" does not need to worry about map projections, vector orientations, how data are obtained, etc - it will focus on physics/chemistry only.
+The "model" does not need to worry about map projections, vector orientations, how data are obtained, etc - it will focus on the physical/chemical processes only.
 
 ### 2. import and add **readers** which can provide the variables needed by the model (to update particle properties)
 To add a reader for Norkyst800 data from a local file:
@@ -93,7 +93,9 @@ Variables:
 ===========================
 
 ```
-
+The suitability of a netCDF-file or a Thredds URL may be tested from the commandline:
+```$ ./scripts/readerinfo.py
+```
 
 ### 3. **seed** particles with given properties at desired positions (point, line, cone, contour from satellite image...)
 ```
