@@ -5,8 +5,9 @@ OpenDrift is open source, and is programmed in Python. As the software is very g
 OpenDrift is under development at [MET Norway](www.met.no) in cooperation with [Institute of Marine Research](www.imr.no).
 Please contact knutfd@met.no for any questions.
 
-*Download and installation*
+## Download and installation
 OpenDrift can be downloaded with the command:
+
 ```git clone https://github.com/knutfrode/opendrift.git```
 
 
