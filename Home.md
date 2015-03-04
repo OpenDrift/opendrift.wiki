@@ -1,17 +1,24 @@
+## OpenDrift
+
 OpenDrift is a software for modeling the trajectories and fate of particles (Lagrangian Elements) drifting in the ocean, or even in the atmosphere.
 
 OpenDrift is open source, and is programmed in Python. As the software is very generic, it is more a "framework" than a "trajectory model" in the traditional sense. Trajectory models for specific purposes (e.g. oil drift, search and rescue, larvae drift etc) may reuse all common functionality from the core model, and need only implement a Python Class describing the purpose-specific processes (physics/biology etc).
+See [Requirements](Background-requirements) and [Data model](data-model) for more detailed information.
 
 OpenDrift is under development at [MET Norway](www.met.no) in cooperation with [Institute of Marine Research](www.imr.no).
 Please contact knutfd@met.no for any questions.
 
-## Download and installation
+### Download and installation
 OpenDrift can be downloaded with the command:
 
 ```git clone https://github.com/knutfrode/opendrift.git```
 
+No installation is required for OpenDrift, but the following Python packages are required for some features:
+  - [Basemap](http://matplotlib.org/basemap/) for plotting
+  - [python-netcdf4]() for obtaining driver data from Thredds servers and netCDF4 files.
 
-* [Requirements](Background-requirements)
-* [Data model](data-model)
-* [Download and installation](download-and-installation)
-* [Demonstration](demonstration)
+OpenDrift may be tested by running some of the executable example scripts located in the opendrift folder.
+These examples will automatically download required wind and ocean current input data.
+If this works well, you may play with the model by editing the example scrips.
+
+[Here](demonstration) is an example of running the model.
