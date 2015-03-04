@@ -1,4 +1,4 @@
-OpenDrift is a software for modeling trajectories of particles (Lagrangian Elements) drifting in the ocean, or even in the atmosphere.
+OpenDrift is a software for modeling the trajectories and fate of particles (Lagrangian Elements) drifting in the ocean, or even in the atmosphere.
 
 OpenDrift is open source, and is programmed in Python. As the software is very generic, it is more a "framework" than a "trajectory model" in the traditional sense. Trajectory models for specific purposes (e.g. oil drift, search and rescue, larvae etc) are made by implementing a Python Class describing the purpose-specific processes (physics/biology etc), and can reuse all features from the core model.
 
