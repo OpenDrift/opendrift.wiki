@@ -37,10 +37,10 @@ Some desired features are:
   * with optional possibility to implement specific modules og bottlenecks in other laguages, e.g. c or fortran
   * platform independent and easy (no) installation
     * based on as few (standard) packages as possible:
-      * scipy for scientific functions
-      * matplotlib for plotting functions
+      * scipy for scientific functions.
+      * matplotlib for plotting functions.
       * basemap for GSHHS coastline for plots and for checking if particles should be stranded.
-  * clean code, following the [PEP8](http://www.python.org/dev/peps/pep-0008/) style guide
+  * clean code, following the [PEP8](http://www.python.org/dev/peps/pep-0008/) and [PEP257](https://www.python.org/dev/peps/pep-0257/) style guides.
 
 ***
 
