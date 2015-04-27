@@ -1,0 +1,8 @@
+The main class of the OpenDrift framework is the "OpenDriftSimulation" class in the module "openDriftSimulation.py", stored in the folder "models".
+
+A purpose specific trajectory model is made by subclassing "OpenDriftSimulation", mainly by:
+* defining (or importing/reusing) a particle/element type (e.g. oil particle, larvae particle...) with its properties
+* define which environment variables (wind, waves, current...) are needed by the model
+* defining a method "update" to be called at each model time step. This method will define all physical/chemical process, and updates the properties of the elements, according to the environment variables.
+  * Environment variables are obtained by [Readers](https://github.com/knutfrode/opendrift/wiki/Data-model); however, at time of writing a model/module one do not need to worry about how environment variables are obtained.
+ 
