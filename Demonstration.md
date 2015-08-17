@@ -103,10 +103,7 @@ time = datetime(2015,4,3,6,0,0)
 o.seed_point(lon=4.3, lat=60, radius=10000, number=100, massOil=1, time=time)
 ```
 
-### 4. add a **writer** for export of data to a desired format
-Not yet implemented.
-
-### 5. Call "model.run()" to propagate particles until end of reader data:
+### 4. Call "model.run()" to propagate particles until end of reader data:
   * use readers to retrieve environment data
   * update/propagate particles
   * deactivate stranded particles
@@ -144,3 +141,6 @@ A figure is plotted with the command "o.plot()"
 
 ![](https://dl.dropboxusercontent.com/u/15885758/opendrift_sample_plot.png)
 Green stars mark initial (seeding) positions, red stars are stranded elements, and blue elements are still active at end of simulation.
+
+The output is saved (if desired) to a file. An example output file is available here, following the 
+[netCDF CF conventions on trajectory data](http://cfconventions.org/Data/cf-conventions/cf-conventions-1.6/build/cf-conventions.html#idp8377728).
