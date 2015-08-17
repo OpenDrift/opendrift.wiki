@@ -142,5 +142,5 @@ A figure is plotted with the command "o.plot()"
 ![](https://dl.dropboxusercontent.com/u/15885758/opendrift_sample_plot.png)
 Green stars mark initial (seeding) positions, red stars are stranded elements, and blue elements are still active at end of simulation.
 
-The output is saved (if desired) to a file. An example output file is available here, following the 
+The output is saved (if desired) to a file. An example output file is available [here](https://dl.dropboxusercontent.com/u/15885758/openoil.nc), following the 
 [netCDF CF conventions on trajectory data](http://cfconventions.org/Data/cf-conventions/cf-conventions-1.6/build/cf-conventions.html#idp8377728).
