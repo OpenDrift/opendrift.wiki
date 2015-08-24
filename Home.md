@@ -11,6 +11,7 @@ See [Requirements](Background-requirements) and [Data model](data-model) for mor
 * Platform independent, runs on Linux, Mac/OS X, Windows
 * Fast - typical simulation time is ~30 seconds for a 66 hour simulation with 1000 particles
 * Modular, may simulate transport and fate of any kind of of particles (oil, ships, persons, icebergs etc.)
+  * Simple to make new modules, based on existing modules or blank template
 * May use input forcing data (e.g. current, wind and waves) from any model, in any file format and any map projection
   * avoids need to preprocess driver data
 * Input from ensemble models (comming soon)
