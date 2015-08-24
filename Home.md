@@ -9,7 +9,7 @@ See [Requirements](Background-requirements) and [Data model](data-model) for mor
 * Open source, GPL v2 license, providing full transparency - no black boxes
 * Very simple installation, core OpenDrift requires only Python standard libraries
 * Platform independent, runs on Linux, Mac/OS X, Windows
-* Fast - runs in seconds to minutes, depending on duration of simulation
+* Fast - typical simulation time is ~30 seconds for a 66 hour simulation with 1000 particles
 * Modular, may simulate transport and fate of any kind of of particles (oil, ships, persons, icebergs etc.)
 * May use input forcing data (e.g. current, wind and waves) from any model, in any file format and any map projection
   * avoids need to preprocess driver data
