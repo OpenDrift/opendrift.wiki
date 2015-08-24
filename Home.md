@@ -13,6 +13,7 @@ See [Requirements](Background-requirements) and [Data model](data-model) for mor
 * May use input forcing data (e.g. current, wind and waves) from any model, in any file format and any map projection
   * avoids need to preprocess driver data
 * Input from ensemble models (comming soon)
+* May use backup diver models (e.g. current, wind, waves) for robustness if first choice is not available
 * May run backwards in time by simply specifying a negative time step
 ### Disclaimer
 OpenDrift is still in early development phase, and should not be used for real studies and applications.
