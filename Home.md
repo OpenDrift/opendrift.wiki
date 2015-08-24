@@ -15,6 +15,7 @@ See [Requirements](Background-requirements) and [Data model](data-model) for mor
 * May use input forcing data (e.g. current, wind and waves) from any model, in any file format and any map projection
   * avoids need to preprocess driver data
   * map reprojection done on-the-fly
+* May use input forcing from remote datasets (e.g. Thredds)
 * May use backup driver models (e.g. current, wind, waves) for robustness if first choice is not available
 * May run backwards in time by simply specifying a negative time step
 * Output saved to CF-compliant netCDF files.
