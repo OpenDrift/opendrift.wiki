@@ -14,9 +14,13 @@ See [Requirements](Background-requirements) and [Data model](data-model) for mor
   * Simple to make new modules, based on existing modules or blank template
 * May use input forcing data (e.g. current, wind and waves) from any model, in any file format and any map projection
   * avoids need to preprocess driver data
-* Input from ensemble models (comming soon)
-* May use backup diver models (e.g. current, wind, waves) for robustness if first choice is not available
+  * map reprojection done on-the-fly
+* May use backup driver models (e.g. current, wind, waves) for robustness if first choice is not available
 * May run backwards in time by simply specifying a negative time step
+* Output saved to CF-compliant netCDF files.
+* Coming soon:
+  * Input from ensemble models
+  * Built-in browser based user interface
 
 ### Disclaimer
 OpenDrift is still in early development phase, and should not be used for real studies and applications.
