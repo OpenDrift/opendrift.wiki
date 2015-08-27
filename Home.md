@@ -33,7 +33,7 @@ OpenDrift can be downloaded with the command:
 ```git clone https://github.com/knutfrode/opendrift.git```
 
 No installation is required for OpenDrift, but the following Python packages are required for some features:
-  - [Basemap](http://matplotlib.org/basemap/) for plotting
+  - [Basemap](http://matplotlib.org/basemap/) for plotting and default landmask
   - [python-netcdf4]() for obtaining driver data from Thredds servers and netCDF4 files.
 
 OpenDrift may be tested by running some of the executable example scripts located in the opendrift folder.
