@@ -14,14 +14,14 @@ See [Requirements](Background-requirements) and [Data model](data-model) for mor
   * Simple to make new modules, based on existing modules or blank template
 * May use input forcing data (e.g. current, wind and waves) from any model, in any file format and any map projection
   * avoids need to preprocess driver data
-  * map reprojection done on-the-fly
-* May use input forcing from remote datasets (e.g. Thredds)
+  * map reprojection and vector rotation performed on-the-fly, using PyProj library
+  * may use input forcing from remote datasets (e.g. Thredds)
 * May use backup driver models (e.g. current, wind, waves) for robustness if first choice is not available
 * May run backwards in time by simply specifying a negative time step
-* Output saved to CF-compliant netCDF files.
+* Output saved to CF-compliant netCDF files (but export modules may be written for other formats).
 * Coming soon:
   * Input from ensemble models
-  * Built-in browser based user interface
+  * Built-in user interface (probably Tkinter-based)
 
 ### Disclaimer
 OpenDrift is still in early development phase, and should not be used for real studies and applications.
