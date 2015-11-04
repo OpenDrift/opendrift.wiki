@@ -36,7 +36,9 @@ No installation is required for OpenDrift, but the following Python packages are
   - [Basemap](http://matplotlib.org/basemap/) for plotting and default landmask
   - [python-netcdf4]() for obtaining driver data from Thredds servers and netCDF4 files.
 
-OpenDrift may be tested by running some of the executable example scripts located in the opendrift folder.
+To test that OpenDrift works as expected, run the script 'testall' in the root folder.
+ 
+For a demonstration of various capabilities, run some of the executable example scripts located in the opendrift folder (example.py, example_leeway.py etc).
 These examples will automatically download required wind and ocean current input data.
 If this works well, you may play with the model by editing the example scrips.
 
