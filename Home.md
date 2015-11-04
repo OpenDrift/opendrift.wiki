@@ -45,7 +45,7 @@ If this works well, you may play with the model by editing the example scrips.
 [Here](demonstration) is an example of running the model.
 
 ### License
-OpenDrift is licensed under [GNU v2.0](https://www.gnu.org/licenses/gpl-2.0.txt) 
+OpenDrift is licensed under [GPL v2.0](https://www.gnu.org/licenses/gpl-2.0.txt) 
 
 ### Contact
 
