@@ -59,6 +59,14 @@ The suitability of a netCDF-file or a Thredds URL may also be tested from the co
 
 ```$ ./scripts/readerinfo.py <filename/URL>```
 
+It is necessary to add readers for all the variables required by the specific module. Most modules will need a landmask, for detecting stranding towards a coastline.  A landmask may e.g. be taken from the Python Basemap library (GSHHS coastline):
+```
+reader_basemap = reader_basemap_landmask.Reader(
+                    llcrnrlon=2, llcrnrlat=59,
+                    urcrnrlon=8, urcrnrlat=63,
+                    resolution='h', projection='merc')
+```
+
 ### 3. **seed** particles with given properties at desired positions (point, line, cone, contour from satellite image...)
 ```
 time = datetime(2015,4,3,6,0,0)
