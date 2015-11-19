@@ -8,47 +8,7 @@ o = OpenOil()
 ```
 
 The current implementation of the "OpenOil" module is shown [here](https://github.com/knutfrode/opendrift/blob/master/models/openoil.py).
-The following minimalistic/idealised implementation of "OpenOil" looks like this:
-```
-from openDriftSimulation import OpenDriftSimulation
-from elements.oil import Oil
 
-class OpenOil(OpenDriftSimulation):
-    """Open source oil trajectory model based on the OpenDrift framework.
-
-        Developed at MET Norway based on oil weathering parameterisations
-        found in open/published litterature. 
-
-        Under construction.
-    """
-    ElementType = Oil
-
-    # This model requires ocean currents and atmoshperic winds
-    required_variables = ['x_sea_water_velocity', 'y_sea_water_velocity',
-                          'x_wind', 'y_wind']
-
-    # Continue with no currents if outside time/space coverage of ocean model
-    fallback_values = {'x_sea_water_velocity': 0,  
-                       'y_sea_water_velocity': 0}
-
-    def update(self):
-        """Update positions and properties of oil particles."""
-
-        # Simply move particles with ambient current
-        self.update_positions(self.environment.x_sea_water_velocity,
-                              self.environment.y_sea_water_velocity)
-
-        # Wind drag, 3 % of wind speed
-        wind_factor = 0.03
-        self.update_positions(self.environment.x_wind*wind_factor,
-                              self.environment.y_wind*wind_factor)
-
-        # Evaporate 10% of oil mass
-        evaporated = self.elements.massOil*0.1
-        self.elements.massOil = self.elements.massOil - evaporated
-        self.elements.massEvaporated = \
-            self.elements.massEvaporated + evaporated
-```
 This model uses particle type "Oil", which has specific properties.
 Any "model" contains at least the function "update()" which updates positions/properties of particles (added by "seeder") using environmental data (provided by some "readers").
 The "model" does not need to worry about map projections, vector orientations, how data are obtained, etc - it will focus on the physical/chemical processes only.
@@ -101,10 +61,10 @@ The suitability of a netCDF-file or a Thredds URL may also be tested from the co
 ### 3. **seed** particles with given properties at desired positions (point, line, cone, contour from satellite image...)
 ```
 time = datetime(2015,4,3,6,0,0)
-o.seed_point(lon=4.3, lat=60, radius=10000, number=100, massOil=1, time=time)
+o.seed_point(lon=4.3, lat=60, radius=1000, number=1000, time=time)
 ```
 
-### 4. Call "model.run()" to propagate particles until end of reader data:
+### 4. Call "o.run()" to propagate particles until end of reader data:
   * use readers to retrieve environment data
   * update/propagate particles
   * deactivate stranded particles
@@ -142,6 +102,8 @@ A figure is plotted with the command "o.plot()"
 
 ![](https://dl.dropboxusercontent.com/u/15885758/opendrift_sample_plot.png)
 Green stars mark initial (seeding) positions, red stars are stranded elements, and blue elements are still active at end of simulation.
+
+Typing "o.animation()" will show an animation of the last run.
 
 The output is saved (if desired) to a file. An example output file is available [here](https://dl.dropboxusercontent.com/u/15885758/openoil.nc), following the 
 [netCDF CF conventions on trajectory data](http://cfconventions.org/Data/cf-conventions/cf-conventions-1.6/build/cf-conventions.html#idp8377728).
