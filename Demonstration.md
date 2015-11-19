@@ -2,6 +2,7 @@ The workflow of OpenDrift consists of the following steps:
 
 ### 1. import a **model** (physics, e.g. OpenOil, Leeway, Ladim...)
 First make sure you are within the opendrift folder, or alternatively add this folder to your PYTHONPATH.
+Then e.g. an instance of the OpenOil module may be imported and initialised by the commands:
 ```
 from models.openoil import OpenOil
 o = OpenOil()
