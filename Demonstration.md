@@ -1,4 +1,4 @@
-The workflow of OpenDrift consists of the following steps:
+The best way to get familiar with OpenDrift is to run and examine/edit the example-scripts located in the root folder. Below is some explanation of the main steps:
 
 ### 1. import a **model** (physics, e.g. OpenOil, Leeway, Ladim...)
 First make sure you are within the opendrift folder, or alternatively add this folder to your PYTHONPATH.
@@ -15,15 +15,13 @@ Any "model" contains at least the function "update()" which updates positions/pr
 The "model" does not need to worry about map projections, vector orientations, how data are obtained, etc - it will focus on the physical/chemical processes only.
 
 ### 2. import and add **readers** which can provide the variables needed by the model (to update particle properties)
-To add a reader for Norkyst800 data from a local file:
+To generate a reader for Norkyst800 data from a local file:
 ```
 reader_norkyst = reader_netCDF_CF_generic.Reader('/opdata/roms/NorKyst-800m_ZDEPTHS_his_00.nc')
-o.add_reader(reader_norkyst)
 ```
-To add a reader for Arctic20 data from a Thredds server:
+To generate a reader for Arctic20 data from a Thredds server:
 ```
 reader_arctic20 = reader_netCDF_CF_generic.Reader('http://thredds.met.no/thredds/dodsC/sea/arctic20km/1h/aggregate_be')
-o.add_reader(reader_arctic20)
 ```
 
 The reader can be "inspected" with "print reader_arctic20":
@@ -65,6 +63,10 @@ reader_basemap = reader_basemap_landmask.Reader(
                     llcrnrlon=2, llcrnrlat=59,
                     urcrnrlon=8, urcrnrlat=63,
                     resolution='h', projection='merc')
+```
+The readers can then be added to the module object, where the order will decide if several readers provide the same variable:
+```
+o.add_reader([reader_basemap, reader_norkyst, reader_arctic20])
 ```
 
 ### 3. **seed** particles with given properties at desired positions (point, line, cone, contour from satellite image...)
