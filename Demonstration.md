@@ -7,6 +7,7 @@ from models.openoil import OpenOil
 o = OpenOil()
 ```
 
+The current implementation of the "OpenOil" module is shown [here](blob/master/models/openoil.py).
 The following minimalistic/idealised implementation of "OpenOil" looks like this:
 ```
 from openDriftSimulation import OpenDriftSimulation
