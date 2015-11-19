@@ -23,7 +23,7 @@ See [Requirements](Background-requirements) and [Data model](data-model) for mor
 * Output saved to CF-compliant netCDF files (but export modules may be written for other formats).
 * Coming soon:
   * Input from ensemble models
-  * Built-in user interface (probably Tkinter-based)
+  * Built-in graphical user interface (probably Tkinter-based)
 
 ### Disclaimer
 OpenDrift is still in early development phase, and should not be used for real studies and applications.
@@ -36,13 +36,13 @@ OpenDrift can be downloaded with the command:
 
 No installation is required for OpenDrift, but the following Python packages are required for some features:
   - [Basemap](http://matplotlib.org/basemap/) for plotting and default landmask
-  - [python-netcdf4]() for obtaining driver data from Thredds servers and netCDF4 files.
+  - [python-netcdf4]() for obtaining driver data from Thredds servers and netCDF4 files, and for exporting results to netCDF files.
 
 To test that OpenDrift works as expected, run the script 'testall' in the root folder. The last line of the output should report that all tests have been executed successfully.
  
 For a demonstration of various capabilities, run some of the executable example scripts located in the opendrift folder (example.py, example_leeway.py etc).
-These examples will automatically download required wind and ocean current input data.
-If this works well, you may play with the model by editing the example scrips.
+These examples will automatically download required wind and ocean current input data. Some examples use sample netCDF files provided in the test_data folder.
+If this works well, you may play with the model by editing the example scripts.
 
 [Here](demonstration) is an example of running the model.
 
