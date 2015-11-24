@@ -72,7 +72,7 @@ o.add_reader([reader_basemap, reader_norkyst, reader_arctic20])
 ### 3. **seed** particles with given properties at desired positions (point, line, cone, contour from satellite image...)
 ```
 time = datetime(2015,4,3,6,0,0)
-o.seed_point(lon=4.3, lat=60, radius=1000, number=1000, time=time)
+o.seed_elements(lon=4.3, lat=60, radius=1000, number=1000, time=time)
 ```
 
 ### 4. Call "o.run()" to propagate particles until end of reader data:
