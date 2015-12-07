@@ -1,4 +1,5 @@
 ### Lifeboat off the coast of Western Norway:
+![](https://dl.dropboxusercontent.com/u/15885758/opendrift/leeway.gif)
 ![](https://dl.dropboxusercontent.com/u/15885758/opendrift/animation_leeway.gif)
 
 Person-in-Water (PIW) in Sognefjord:
