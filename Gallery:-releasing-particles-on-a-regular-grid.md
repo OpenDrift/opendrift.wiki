@@ -1,0 +1,1 @@
+![](https://dl.dropboxusercontent.com/u/15885758/opendrift/openoil_grid.gif)
