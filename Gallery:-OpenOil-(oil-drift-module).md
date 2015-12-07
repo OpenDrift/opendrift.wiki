@@ -9,3 +9,6 @@
 
 Identical run, but with the heavier oil 'GULLFAKS AB':
 ![](https://dl.dropboxusercontent.com/u/15885758/opendrift/oil_budget_gullfaks_ab.png)
+
+Point release of oil:
+![](https://dl.dropboxusercontent.com/u/15885758/opendrift/openoil_time_seed.gif)
