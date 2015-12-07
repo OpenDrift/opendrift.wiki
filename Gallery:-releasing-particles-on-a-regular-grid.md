@@ -1,1 +1,1 @@
-![](https://dl.dropboxusercontent.com/u/15885758/opendrift/openoil_grid.gif)
+![](https://dl.dropboxusercontent.com/u/15885758/opendrift/opendrift_grid.mp4)
