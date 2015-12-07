@@ -3,6 +3,7 @@
 
 ### Oil drift with and without the effect of wind drift
 ![](https://dl.dropboxusercontent.com/u/15885758/opendrift/openoil_compare.gif)
+[script](https://github.com/knutfrode/opendrift/blob/master/example_compare.py)
 
 ### Oil budget for a run with oiltype 'DRAUGEN':
 ![](https://dl.dropboxusercontent.com/u/15885758/opendrift/oil_budget_draugen.png)
