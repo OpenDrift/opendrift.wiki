@@ -16,3 +16,4 @@
 
 ### Oil elements stranding on sea ice
 ![](https://dl.dropboxusercontent.com/u/15885758/opendrift/oil_in_ice.png)
+Coloured background is sea ice concentration from MET Norway Arctic20 model.
