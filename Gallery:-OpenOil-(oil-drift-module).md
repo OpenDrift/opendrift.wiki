@@ -13,3 +13,6 @@
 
 ### Point release of oil:
 ![](https://dl.dropboxusercontent.com/u/15885758/opendrift/openoil_time_seed.gif)
+
+### Oil elements stranding on sea ice
+![](https://dl.dropboxusercontent.com/u/15885758/opendrift/oil_in_ice.png)
