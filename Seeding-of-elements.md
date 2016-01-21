@@ -1,0 +1,1 @@
+Any model within the OpenDrift framework may define special function(s) for seeding elements in time and space.
