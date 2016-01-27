@@ -77,7 +77,7 @@ o.seed_elements(lon=4.3, lat=60, radius=1000, number=1000, time=time)
 
 Run the script [example_seed_demonstration.py](https://github.com/knutfrode/opendrift/blob/master/example_seed_demonstration.py) for a demonstration of various ways to seed elements.
 
-### 4. Call "o.run()" to propagate particles until end of reader data:
+### 4. Call "o.run()" to start the model run, both moving/advecting elements, and eventually updating their other properties:
   * use readers to retrieve environment data
   * update/propagate particles
   * deactivate stranded particles
