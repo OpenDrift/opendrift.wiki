@@ -77,7 +77,8 @@ o.seed_elements(lon=4.3, lat=60, radius=1000, number=1000, time=time)
 
 Run the script [example_seed_demonstration.py](https://github.com/knutfrode/opendrift/blob/master/example_seed_demonstration.py) for a demonstration of various ways to seed elements.
 
-### 4. Call "o.run()" to start the model run, both moving/advecting elements, and eventually updating their other properties:
+### 4. Call "o.run()" to start the model run:
+The following tasks are performed iteratively with a given time step:
   * use readers to retrieve environment data
   * update/propagate particles
   * deactivate stranded particles
@@ -117,6 +118,7 @@ A figure is plotted with the command "o.plot()"
 Green stars mark initial (seeding) positions, red stars are stranded elements, and blue elements are still active at end of simulation.
 
 Typing "o.animation()" will show an animation of the last run.
+See the Gallery-items in the menu at the top right of this page for some example of output figures and animations.
 
 The output is saved (if desired) to a file. An example output file is available [here](https://dl.dropboxusercontent.com/u/15885758/openoil.nc), following the 
 [netCDF CF conventions on trajectory data](http://cfconventions.org/Data/cf-conventions/cf-conventions-1.6/build/cf-conventions.html#idp8377728).
