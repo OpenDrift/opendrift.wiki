@@ -1,6 +1,6 @@
 ## OpenDrift
 
-OpenDrift is a software for modeling the trajectories and fate of particles (Lagrangian Elements) drifting in the ocean, or even in the atmosphere.
+OpenDrift is a software for modeling the trajectories and fate of objects or substances drifting in the ocean, or even in the atmosphere.
 
 OpenDrift is open source, and is programmed in Python. As the software is very generic, it is more a "framework" than a "trajectory model" in the traditional sense. Trajectory models for specific purposes (e.g. oil drift, search and rescue, larvae drift etc) may reuse all common functionality from the core model, and need only implement a Python Class describing the purpose-specific processes (physics/biology etc).
 See [Requirements](Background-requirements) and [Data model](data-model) for more detailed information.
@@ -26,8 +26,8 @@ See [Requirements](Background-requirements) and [Data model](data-model) for mor
   * Built-in graphical user interface (probably Tkinter-based)
 
 ### Disclaimer
-OpenDrift is still in early development phase, and should not be used for real studies and applications.
-A stable first version is expected by the end of 2015.
+OpenDrift is still in early development phase, and should be used with care for real studies and applications.
+A stable first version is expected by the end of 2016.
 
 ### Download and installation
 OpenDrift can be downloaded with the command:
@@ -38,6 +38,7 @@ No installation is required for OpenDrift, but the following Python packages are
   - [Basemap](http://matplotlib.org/basemap/) for plotting and default landmask
   - [python-netcdf4]() for obtaining driver data from Thredds servers and netCDF4 files, and for exporting results to netCDF files.
 
+#### Testing
 To test that OpenDrift works as expected, run the script 'testall' in the root folder. The last line of the output should report that all tests have been executed successfully.
  
 For a demonstration of various capabilities, run some of the executable example scripts located in the opendrift folder (example.py, example_leeway.py etc).
@@ -52,4 +53,4 @@ OpenDrift is licensed under [GPL v2.0](https://www.gnu.org/licenses/gpl-2.0.txt)
 ### Contact
 
 OpenDrift is under development at [MET Norway](http://www.met.no) in cooperation with [Institute of Marine Research](http://www.imr.no).
-Please contact knutfd@met.no for any questions.
+Please contact knutfd@met.no for any questions, or create an [issue](https://github.com/knutfrode/opendrift/issues).
