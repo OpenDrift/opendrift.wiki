@@ -40,7 +40,7 @@ No installation is required for OpenDrift, but the following Python packages are
   - [Basemap](http://matplotlib.org/basemap/) for plotting and default landmask
   - [python-netcdf4](https://pypi.python.org/pypi/netCDF4) for obtaining driver data from Thredds servers and netCDF4 files, and for exporting results to netCDF files.
 
-The easiest might be to install one of [these Python distributions](http://www.scipy.org/install.html) which include most/all of the above requirements.
+The easiest might be to install one of [these Scientific Python distributions](http://www.scipy.org/install.html) which include most/all of the above requirements.
 OpenDrift has been tested on various Linux and Mac operating systems, but should also work on Windows. 
 
 #### Testing
