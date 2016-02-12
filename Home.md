@@ -31,6 +31,7 @@ A stable first version is expected by the end of 2016.
 
 ### Download and installation
 The latest version of OpenDrift can be downloaded from [here](https://github.com/knutfrode/opendrift/archive/master.zip) or with Git:
+
 ```git clone https://github.com/knutfrode/opendrift.git```
 
 Core OpenDrift requires [Python version 2.7](https://www.python.org/downloads/) and [SciPy](http://www.scipy.org/install.html).
