@@ -34,7 +34,7 @@ OpenDrift can be downloaded with the command:
 
 ```git clone https://github.com/knutfrode/opendrift.git```
 
-Core OpenDrift requires Python version 2.7 and [SciPy](http://www.scipy.org/install.html).
+Core OpenDrift requires [Python version 2.7](https://www.python.org/downloads/) and [SciPy](http://www.scipy.org/install.html).
 
 No installation is required for OpenDrift, but the following Python packages are required for some features:
   - [Basemap](http://matplotlib.org/basemap/) for plotting and default landmask
