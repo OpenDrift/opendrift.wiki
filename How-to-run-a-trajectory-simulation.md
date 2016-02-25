@@ -87,12 +87,16 @@ The suitability of a file or URL may also be tested from the command line:
 
 
 The variables required by a specific model (e.g. wind, current...) are given in the list "required_variables" in the model class implementation, and may be listed by:
-```>>> o.required_variables
-['x_sea_water_velocity', 'y_sea_water_velocity', 'sea_surface_wave_significant_height', 'sea_surface_wave_to_direction', 'sea_ice_area_fraction', 'x_wind', 'y_wind', 'land_binary_mask']```
+```
+>>> o.required_variables
+['x_sea_water_velocity', 'y_sea_water_velocity', 'sea_surface_wave_significant_height', 'sea_surface_wave_to_direction', 'sea_ice_area_fraction', 'x_wind', 'y_wind', 'land_binary_mask']
+```
 
 It is necessary to add readers for all required variables, unless they have been given a fallback (default) value:
-```>>> o.fallback_values
-{'y_wind': 0, 'sea_ice_area_fraction': 0, 'y_sea_water_velocity': 0, 'sea_surface_wave_significant_height': 0, 'x_sea_water_velocity': 0, 'sea_surface_wave_to_direction': 0, 'x_wind': 0}```
+```
+>>> o.fallback_values
+{'y_wind': 0, 'sea_ice_area_fraction': 0, 'y_sea_water_velocity': 0, 'sea_surface_wave_significant_height': 0, 'x_sea_water_velocity': 0, 'sea_surface_wave_to_direction': 0, 'x_wind': 0}
+```
 The fallback values will also be used for elements which moves out of the coverage of a reader in space and time, and there is no other reader which provides the given variable.
 
 Most applications will need a landmask, for stranding towards a coastline. A landmask may e.g. be taken from the Python Basemap library (GSHHS coastline), which is available through a dedicated Reader class:
