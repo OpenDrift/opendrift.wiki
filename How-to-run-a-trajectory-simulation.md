@@ -176,7 +176,11 @@ Run the script [example_seed_demonstration.py](https://github.com/knutfrode/open
 
 The seed functions may also be called repeatedly before starting the simulation, try [example_grid_time.py](https://github.com/knutfrode/opendrift/blob/master/example_grid_time.py) for an example of this.
 
-### 4. Running the model
+### 4. Configuration
+
+TBD
+
+### 5. Running the model
 
 After initialisation, adding readers and seeding elements, a model run (simulation) can be started by calling the function run:
 ```
@@ -225,7 +229,7 @@ The run continues until one of the following conditions are met:
  * The specified end time has been reached (as given by ```end_time```, ```duration``` or ```steps```)
  * Anything crashes during the simulation, for any given reason (which is displayed to the terminal)
 
-### 5. Plotting and analysing the results
+### 6. Plotting and analysing the results
 
 After the run (or after importing from a file), the status can be inspected:
 ```
