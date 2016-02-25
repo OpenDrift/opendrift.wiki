@@ -4,19 +4,19 @@ The best way to get familiar with OpenDrift is to run and examine/edit the examp
 
 ### 1. Import a specific **model** for the relevant application
 
-The first step is to decide which model to use, based on your application. All available models are stored in the subfolder **models**. The .py files in this folder (except files starting with test_) are Python "modules" containing a class which is a subclass (specialisation) of the generic class [**OpenDriftSimulation**](https://github.com/knutfrode/opendrift/blob/master/models/opendrift.py#L47).
+The first step is to decide which model to use, based on your application. All available models are stored in the subfolder **models**. The .py files in this folder (except files starting with test_) are Python "modules" containing a class which is a subclass (specialisation) of the generic class [OpenDriftSimulation](https://github.com/knutfrode/opendrift/blob/master/models/opendrift.py#L47).
 
-The most basic model, **OceanDrift**, is suitable for passive tracers (substances with no properties except for position, flowing with the ocean current) or objects at the ocean surface which may be subjection to an additional wind drag. OceanDrift may be imported with the command:
+The most basic model, [OceanDrift]((https://github.com/knutfrode/opendrift/blob/master/models/oceandrift.py)), is suitable for passive tracers (substances with no properties except for position, flowing with the ocean current) or objects at the ocean surface which may be subjection to an additional wind drag. **OceanDrift** may be imported with the command:
 ```
 >>> from models.oceandrift import OceanDrift
 ```
 Make sure you are located within the main opendrift folder, or alternatively add this folder to your PYTHONPATH. 
 
-For Search and Rescue applications, the Leeway model (class) may be imported with the command:
+For Search and Rescue applications, the [**Leeway**](https://github.com/knutfrode/opendrift/blob/master/models/leeway.py) model (class) may be imported with the command:
 ```
 >>> from models.leeway import Leeway
 ```
-For oil drift applications, import the OpenOil model by the command:
+For oil drift applications, import the **OpenOil**](https://github.com/knutfrode/opendrift/blob/master/models/openoil.py) model by the command:
 ```
 >>> from models.openoil import OpenOil
 ```
@@ -27,9 +27,7 @@ A simulation instance (object) is created by calling the imported class:
 ```
 The argument loglevel is optional, and 0 (debug mode, default) means that a lot of diagnostic information is displayed to the terminal during the run. This may be useful if something goes wrong. Use a value of 20 to get only a minimum of information, or a value of 50 for no output at all.
 
-The current implementation of the **OpenOil** module is shown [here](https://github.com/knutfrode/opendrift/blob/master/models/openoil.py). The more minimalistic **OceanDrift** model is shown [here](https://github.com/knutfrode/opendrift/blob/master/models/oceandrift.py)
-
-This model uses the element type **Oil** (subclass of [LagrangianArray](https://github.com/knutfrode/opendrift/blob/master/elements/elements.py)), which defines some properties specific to oil (e.g. density, viscosity...). The element class may be defined in the same module/file as the trajectory model class (as in this case), or imported from the various element types in the subfolder [elements](https://github.com/knutfrode/opendrift/tree/master/elements) (for possible re-use by other models).
+***OpenOil*** uses the element type [**Oil**](https://github.com/knutfrode/opendrift/blob/master/models/openoil.py#L27) (subclass of [LagrangianArray](https://github.com/knutfrode/opendrift/blob/master/elements/elements.py)), which defines some properties specific to oil (e.g. density, viscosity...). The element class may be defined in the same module/file as the trajectory model class (as in this case), or imported from the various element types in the subfolder [elements](https://github.com/knutfrode/opendrift/tree/master/elements) (for possible re-use by other models).
 
 Any **model** contains at least the function **update()** which is called at each step of the model run to update the positions and properties of particles (added when seeding, see below) using environmental data (wind, current, temperature...) provided by some **readers** (below).
 A specific model implementation does not need to worry about map projections, vector orientations, how data are obtained, etc - it will focus on the advection/physical/chemical processes only.
