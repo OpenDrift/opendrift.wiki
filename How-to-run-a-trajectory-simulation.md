@@ -37,7 +37,7 @@ A specific model implementation does not need to worry about map projections, ve
 With OpenDrift it is fairly easy to [make your own model/class](https://github.com/knutfrode/opendrift/wiki/How-to-write-a-new-module) by simply defining element properties and an update function to describe the desired advection and other processes.
 
 ### 2. Adding **Readers**
-Readers are independent objects which provide the variables (e.g. current, wind, temperature...) needed by the model to update particle properties. Readers normally read from a file (hence the name) or from a remote URL, or use some analytical function such as [this eddy reader](https://github.com/knutfrode/opendrift/blob/master/readers/reader_ArtificialOceanEddy.py).
+Readers are independent objects which provide the variables (e.g. current, wind, temperature...) needed by the model to update particle properties. Readers normally read from a file (hence the name) or from a remote URL, or use some analytical function such as [this idealistic eddy](https://github.com/knutfrode/opendrift/blob/master/readers/reader_ArtificialOceanEddy.py).
 Different reader classes exist for different file types. E.g. for data following the NetCDF CF-convention, use the following class:
 ```
 >>> from readers import reader_netCDF_CF_generic
