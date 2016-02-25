@@ -6,13 +6,13 @@ The best way to get familiar with OpenDrift is to run and examine/edit the examp
 
 The first step is to decide which model to use, based on your application. All available models are stored in the subfolder **models**. The .py files in this folder (except files starting with test_) are Python "modules" containing a class which is a subclass (specialisation) of the generic class [OpenDriftSimulation](https://github.com/knutfrode/opendrift/blob/master/models/opendrift.py#L47).
 
-The most basic model, [OceanDrift](https://github.com/knutfrode/opendrift/blob/master/models/oceandrift.py), is suitable for passive tracers (substances with no properties except for position, flowing with the ocean current) or objects at the ocean surface which may be subjection to an additional wind drag. **OceanDrift** may be imported with the command:
+The most basic model, [OceanDrift](https://github.com/knutfrode/opendrift/blob/master/models/oceandrift.py#L22), is suitable for passive tracers (substances with no properties except for position, flowing with the ocean current) or objects at the ocean surface which may be subjection to an additional wind drag. **OceanDrift** may be imported with the command:
 ```
 >>> from models.oceandrift import OceanDrift
 ```
 Make sure you are located within the main opendrift folder, or alternatively add this folder to your PYTHONPATH. 
 
-For Search and Rescue applications, the [Leeway](https://github.com/knutfrode/opendrift/blob/master/models/leeway.py) model (class) may be imported with the command:
+For Search and Rescue applications, the [Leeway](https://github.com/knutfrode/opendrift/blob/master/models/leeway.py#L68) model (class) may be imported with the command:
 ```
 >>> from models.leeway import Leeway
 ```
