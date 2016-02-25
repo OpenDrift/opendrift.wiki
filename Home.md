@@ -49,7 +49,7 @@ For a demonstration of various capabilities, run some of the executable example 
 These examples will automatically download required wind and ocean current input data. Some examples use sample netCDF files provided in the test_data folder.
 If this works well, you may play with the model by editing the example scripts.
 
-[Here is a detailed explanation of the steps involved when running the model](demonstration).
+[Here is a detailed explanation of the steps involved when running the model](How-to-run-a-trajectory-simulation).
 
 ### License
 OpenDrift is licensed under [GPL v2.0](https://www.gnu.org/licenses/gpl-2.0.txt) 
