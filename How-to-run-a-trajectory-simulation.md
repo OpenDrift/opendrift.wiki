@@ -164,10 +164,40 @@ o.seed_elements(lon=[4, 4.8], lat=[60, 61], number=1000, radius=[0, 5000], cone=
                 time=[norkyst.start_time, norkyst.start_time+timedelta(hours=5)])
 ```
 
+Specific OpenDrift models may have additional seed-functions. E.g. OpenOil contains a function (seed_from_gml) to seed from a GML-file created from satellite detected oil slicks. The Leeway model overloads the generic seed_elements since it needs to read some object properties from a text-file.
+
 Run the script [example_seed_demonstration.py](https://github.com/knutfrode/opendrift/blob/master/example_seed_demonstration.py) for a demonstration of various ways to seed elements.
 
 
-### 4. Starting the model run
+### 4. Running the model
+
+After initialisation, adding readers and seeding elements, a model run (simulation) can be started by calling the function run:
+```
+>>> o.run()
+```
+The simulation will start at the time of the first seeded element, and continue until the end of any of the added readers. The default time step is one hour (3600 seconds). The calculation time step may be specified with the parameter **time_step**, in seconds, or as a datetime.timedelta object:
+```
+>>> o.run(time_step=900)
+```
+which is equivalent to
+```
+>>> from datetime import timedelta
+>>> o.run(time_step=timedelta(minutes=15))
+```
+The duration of the simulation may be specified by providing one (and only one) of the following parameters:
+ * steps [integer] The number of calculation steps
+ * duration [datetime.timedelta] The length of the simulation
+ * end_time [datetime.datetime] The end time of the simulation
+
+The output may be saved to a file, if specifying ```outfile=<filename>```.
+Currently only one output format is supported: the [NetCDF CF convention on Trajectory data](http://cfconventions.org/cf-conventions/v1.6.0/cf-conventions.html#_trajectory_data). "Writers" for other output formats may be written, and stored in the subfolder **export**.
+
+By default, all element properties (posision (lon/lat/z), density etc) and all environment variables (current, wind etc) are saved to the file (and stored in an array ```o.history``` in memory, for plotting and analysis). To reduce the memory need and file size, one can either:
+ * save only a subset of the variables/parameters as the list ```export_variables```
+ * save data only at a specified time interval by providing ```time_step_output``` [seconds, or timedelta]. time_step_output must be larger or equal than the calculaton time step, and must be an integer multiple of this.
+```
+>>>
+```
 
 The following tasks are performed iteratively with a given time step:
   * use readers to retrieve environment data
