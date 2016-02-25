@@ -86,7 +86,8 @@ $ ./scripts/readerinfo.py <filename/URL>
 ```
 Adding the option -p to the above command will also plot the geographical coverage. From Python the same plot can be obtained with the command ```reader_arctic20.plot()```
 
-The variables required by a specific model (e.g. wind, current...) are given in the list "required_variables" in the model class implementation, and may be listed by:
+
+The variables (e.g. wind, current...) required by a specific model are given in the list "required_variables" in the model class implementation, and may be listed by:
 ```
 >>> o.required_variables
 ['x_sea_water_velocity', 'y_sea_water_velocity', 'sea_surface_wave_significant_height', 'sea_surface_wave_to_direction', 'sea_ice_area_fraction', 'x_wind', 'y_wind', 'land_binary_mask']
