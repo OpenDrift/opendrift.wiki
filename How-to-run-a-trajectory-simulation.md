@@ -37,18 +37,21 @@ A specific model implementation does not need to worry about map projections, ve
 With OpenDrift it is fairly easy to [make your own model/class](https://github.com/knutfrode/opendrift/wiki/How-to-write-a-new-module) by simply defining element properties and an update function to describe the desired advection and other processes.
 
 ### 2. Adding **Readers**
-Readers are independent objects which can provide the variables needed by the model (to update particle properties), normally by reading from a file (possible remote URL) or from some analytical function.
-
-To generate a reader for Norkyst800 data from a local file:
+Readers are independent objects which can provide the variables needed by the model (to update particle properties), normally by reading from a file (possible remote URL) or by some analytical function.
+Different reader classes exist for different file formats. E.g. for data following the NetCDF CF-convention, use the following class:
 ```
-reader_norkyst = reader_netCDF_CF_generic.Reader('/opdata/roms/NorKyst-800m_ZDEPTHS_his_00.nc')
+>>> from readers import reader_netCDF_CF_generic
 ```
-To generate a reader for Arctic20 data from a Thredds server:
+A Reader instance may then be created to obtain data from a local file:
+```
+reader_norkyst = reader_netCDF_CF_generic.Reader('norkyst800_16Nov2015.nc')
+```
+To generate a reader for data on a Thredds server:
 ```
 reader_arctic20 = reader_netCDF_CF_generic.Reader('http://thredds.met.no/thredds/dodsC/sea/arctic20km/1h/aggregate_be')
 ```
 
-The reader can be "inspected" with "print reader_arctic20":
+The reader can be "inspected" with ">>> print reader_arctic20":
 ```
 ===========================
 Reader: arctic20_thredds
@@ -77,11 +80,16 @@ Variables:
 ===========================
 
 ```
-The suitability of a netCDF-file or a Thredds URL may also be tested from the commandline:
+The suitability of a file or URL may also be tested from the command line:
 
 ```$ ./scripts/readerinfo.py <filename/URL>```
 
-It is necessary to add readers for all the variables required by the specific module. Most modules will need a landmask, for detecting stranding towards a coastline.  A landmask may e.g. be taken from the Python Basemap library (GSHHS coastline):
+It is necessary to add readers for all the variables required by the specific model.
+The variables required by a specific model (e.g. wind, current...) are given in the list "required_variables" in the model class implementation, and may be listed by:
+```>>> o.required_variables
+['x_sea_water_velocity', 'y_sea_water_velocity', 'sea_surface_wave_significant_height', 'sea_surface_wave_to_direction', 'sea_ice_area_fraction', 'x_wind', 'y_wind', 'land_binary_mask']```
+
+Most modules will need a landmask, for detecting stranding towards a coastline.  A landmask may e.g. be taken from the Python Basemap library (GSHHS coastline):
 ```
 reader_basemap = reader_basemap_landmask.Reader(
                     llcrnrlon=2, llcrnrlat=59,
