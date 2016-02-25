@@ -133,30 +133,40 @@ The time may be defined explicitly as in the above example, or one may e.g. use 
 To seed 100 elements within a radius of 1000 m:
 ```
 >>> o.seed_elements(lon=4.3, lat=60, number=100, radius=1000,
-                    time=time=reader_norkyst.start_time)
+                    time=reader_norkyst.start_time)
 ```
 All seeded elements will get the default values of any properties as defined in the model implementation, or the properties may be specified (overridden) with a name-value pair:
 ```
 >>> o.seed_elements(lon=4.3, lat=60, number=100, radius=1000,
-                    density=900, time=time=reader_norkyst.start_time)
+                    density=900, time=reader_norkyst.start_time)
 ```
 This will give all 100 oil elements (if o is an OpenOil instance) a density of 900 kg/m3, instead of the default value of 880 kg/m3. To assign unique values to each element, the properties may be given as an array with length equal the number of elements:
 ```
 >>> from numpy import random
 >>> o.seed_elements(lon=4.3, lat=60, number=100, radius=1000,
                     density=random.uniform(880, 920, 100),
-                    time=time=reader_norkyst.start_time)
+                    time=reader_norkyst.start_time)
 ```
-
 The properties of the seeded elements may be displayed with:
 ```
 >>> o.elements_scheduled
 ```
 
+Elements may be seeded along a line (or cone) between two points by specifying ```cone=True```. lon and lat must then be two element arrays, indicating start and end points. An uncertainty radius may also be given as a two element array, thus tracing out a cone (where a line is a special case with same radius at both ends):
+```
+o.seed_elements(lon=[4, 4.8], lat=[60, 61], number=1000, radius=[0, 5000], cone=True, time=reader_norkyst.start_time)
+```
+
+If time is also given as a two element list (of datetime objects), elements are seeded linearly in time (here over a 5 hour interval):
+```
+o.seed_elements(lon=[4, 4.8], lat=[60, 61], number=1000, radius=[0, 5000],
+                cone=True, time=[norkyst.start_time, norkyst.start_time+timedelta(hours=5)])
+```
+
 Run the script [example_seed_demonstration.py](https://github.com/knutfrode/opendrift/blob/master/example_seed_demonstration.py) for a demonstration of various ways to seed elements.
 
 
-### 4. Start the model run
+### 4. Starting the model run
 
 The following tasks are performed iteratively with a given time step:
   * use readers to retrieve environment data
