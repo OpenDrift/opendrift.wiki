@@ -84,7 +84,7 @@ Variables:
 The suitability of a file or URL may also be tested from the command line:
 
 ```$ ./scripts/readerinfo.py <filename/URL>```
-
+Adding the option -p to the above command will also plot the geographical coverage. From Python the same plot can be obtained with the command ```reader_arctic20.plot()```
 
 The variables required by a specific model (e.g. wind, current...) are given in the list "required_variables" in the model class implementation, and may be listed by:
 ```
@@ -106,8 +106,9 @@ reader_basemap = reader_basemap_landmask.Reader(
                     urcrnrlon=8, urcrnrlat=63,
                     resolution='h', projection='merc')
 ```
+If stranding of elements towards a coastline is relevant, the longitude-latitude boundaries of the basemap reader should cover the area which the elements could possibly be advected during the run.
 
-After Readers are created, they are added to the module object:
+After Readers are created, they must be added to the module object:
 ```
 o.add_reader([reader_basemap, reader_norkyst, reader_arctic20])
 ```
