@@ -16,7 +16,7 @@ For Search and Rescue applications, the [Leeway](https://github.com/knutfrode/op
 ```
 >>> from models.leeway import Leeway
 ```
-For oil drift applications, import the [OpenOil](https://github.com/knutfrode/opendrift/blob/master/models/openoil.py#L27) model by the command:
+For oil drift applications, import the [OpenOil](https://github.com/knutfrode/opendrift/blob/master/models/openoil.py#L67) model by the command:
 ```
 >>> from models.openoil import OpenOil
 ```
