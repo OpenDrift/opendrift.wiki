@@ -1,18 +1,33 @@
-The best way to get familiar with OpenDrift is to run and examine/edit the example-scripts located in the root folder. Below is some explanation of the main steps:
+OpenDrift does not yet come with a graphical user interface, so the only way to operate the model is through a set of Python commands (API).
+The API is very simple, and does not require much knowledge of Python.
 
-### 1. import a **model** (physics, e.g. OpenOil, Leeway, Ladim...)
-First make sure you are within the opendrift folder, or alternatively add this folder to your PYTHONPATH.
-Then e.g. an instance of the OpenOil module may be imported and initialised by the commands:
+The best way to get familiar with OpenDrift is to run and examine/edit the example-scripts located in the root folder. The main steps involved are explained below:
+
+### 1. import a specific **model** for the relevant purpose
+
+The first step is to decide which model to use, based on your application, and import this model into Python. All available models are stored in the subfolder **models**. The .py files in this folder (except files starting with test_***) are Python "modules", and they all contain a class which is a subclass of the generic class "OpenDriftSimulation"
+
+First make sure you are located within the main opendrift folder, or alternatively add this folder to your PYTHONPATH.
+E.g. for Search and Rescue applications, the Leeway model (class) may be imported with the command:
+```
+from models.leeway import Leeway
+```
+For the application of oil drift, import the OpenOil model by the command:
 ```
 from models.openoil import OpenOil
-o = OpenOil()
 ```
+After importing a model (class), a simulation instance (object) is created by:
+```
+o = OpenOil(loglevel=0)
+```
+The argument loglevel is optional, and 0 (debug) means that a lot of diagnostic information is displayed to the terminal during the run. Use a value of 20 to get only a minimum of information, or a value of 50 for no output at all.
 
 The current implementation of the "OpenOil" module is shown [here](https://github.com/knutfrode/opendrift/blob/master/models/openoil.py).
 
-This model uses particle type "Oil", which has specific properties.
+This model uses particle type "Oil", which has specific properties defined.
 Any "model" contains at least the function "update()" which updates positions/properties of particles (added by "seeder") using environmental data (provided by some "readers").
 The "model" does not need to worry about map projections, vector orientations, how data are obtained, etc - it will focus on the physical/chemical processes only.
+With OpenDrift it is fairly easy to [make your own model/class](https://github.com/knutfrode/opendrift/wiki/How-to-write-a-new-module) by simply defining element properties and an update function to describe the desired advection and other processes.
 
 ### 2. import and add **readers** which can provide the variables needed by the model (to update particle properties)
 To generate a reader for Norkyst800 data from a local file:
