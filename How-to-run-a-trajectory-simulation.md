@@ -160,8 +160,8 @@ o.seed_elements(lon=[4, 4.8], lat=[60, 61], number=1000, radius=[0, 5000],
 
 If time is also given as a two element list (of datetime objects), elements are seeded linearly in time (here over a 5 hour interval):
 ```
-o.seed_elements(lon=[4, 4.8], lat=[60, 61], number=1000, radius=[0, 5000],
-                cone=True, time=[norkyst.start_time, norkyst.start_time+timedelta(hours=5)])
+o.seed_elements(lon=[4, 4.8], lat=[60, 61], number=1000, radius=[0, 5000], cone=True,
+                time=[norkyst.start_time, norkyst.start_time+timedelta(hours=5)])
 ```
 
 Run the script [example_seed_demonstration.py](https://github.com/knutfrode/opendrift/blob/master/example_seed_demonstration.py) for a demonstration of various ways to seed elements.
