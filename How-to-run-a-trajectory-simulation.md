@@ -1,25 +1,26 @@
 OpenDrift does not yet come with a graphical user interface, so the only way to operate the model is through a set of Python commands (API).
 The API is very simple, and does not require much knowledge of Python.
 
-The best way to get familiar with OpenDrift is to run and examine/edit the example-scripts located in the root folder. The main steps involved are explained below:
+The best way to get familiar with OpenDrift is to run and examine/edit the example-scripts located in the root folder. The main steps involved are explained below.
 
-### 1. import a specific **model** for the relevant purpose
+### 1. Import a specific **model** for the relevant application
 
-The first step is to decide which model to use, based on your application, and import this model into Python. All available models are stored in the subfolder **models**. The .py files in this folder (except files starting with test_***) are Python "modules", and they all contain a class which is a subclass of the generic class "OpenDriftSimulation"
+The first step is to decide which model to use, based on your application. All available models are stored in the subfolder **models**. The .py files in this folder (except files starting with test_***) are Python "modules", and they all contain a class which is a subclass of the generic class "OpenDriftSimulation"
 
-First make sure you are located within the main opendrift folder, or alternatively add this folder to your PYTHONPATH.
-The simplest and most basic model **OceanDrift** is suitable for passive tracers (substances floating with the ocean current) or objects at the ocean surface which may be subjection to an additional wind drag. The OceanDrift model may be imported with the command:
+The most basic model **OceanDrift** is suitable for passive tracers (substances with no properties except for position, flowing with the ocean current) or objects at the ocean surface which may be subjection to an additional wind drag. 
+Before importing a model, first make sure you are located within the main opendrift folder, or alternatively add this folder to your PYTHONPATH. The OceanDrift model may be then imported with the command:
 ```
 >>> from models.oceandrift import OceanDrift
 ```
-E.g. for Search and Rescue applications, the Leeway model (class) may be imported with the command:
+For Search and Rescue applications, the Leeway model (class) may be imported with the command:
 ```
 >>> from models.leeway import Leeway
 ```
-For the application of oil drift, import the OpenOil model by the command:
+For oil drift applications, import the OpenOil model by the command:
 ```
 >>> from models.openoil import OpenOil
 ```
+
 After importing a model (class), a simulation instance (object) is created by:
 ```
 >>> o = OpenOil(loglevel=0)
@@ -28,14 +29,16 @@ The argument loglevel is optional, and 0 (debug mode) means that a lot of diagno
 
 The current implementation of the "OpenOil" module is shown [here](https://github.com/knutfrode/opendrift/blob/master/models/openoil.py).
 
-This model uses the particle type **Oil** (subclass of [LagrangianArray](https://github.com/knutfrode/opendrift/blob/master/elements/elements.py)), which has specific properties defined.
+This model uses the particle type **Oil** (subclass of [LagrangianArray](https://github.com/knutfrode/opendrift/blob/master/elements/elements.py)), which defines some properties specific to oil (e.g. density, viscosity...).
 
-Any **model** contains at least the function **update()** which updates positions/properties of particles (added when seeding, see below) using environmental data (wind, current, temperature...) provided by some **readers** (below).
+Any **model** contains at least the function **update()** which is called at each step of the model run to update the positions and properties of particles (added when seeding, see below) using environmental data (wind, current, temperature...) provided by some **readers** (below).
 A specific model implementation does not need to worry about map projections, vector orientations, how data are obtained, etc - it will focus on the advection/physical/chemical processes only.
 
 With OpenDrift it is fairly easy to [make your own model/class](https://github.com/knutfrode/opendrift/wiki/How-to-write-a-new-module) by simply defining element properties and an update function to describe the desired advection and other processes.
 
-### 2. import and add **readers** which can provide the variables needed by the model (to update particle properties)
+### 2. Adding **Readers**
+Readers are independent objects which can provide the variables needed by the model (to update particle properties), normally by reading from a file (possible remote URL) or from some analytical function.
+
 To generate a reader for Norkyst800 data from a local file:
 ```
 reader_norkyst = reader_netCDF_CF_generic.Reader('/opdata/roms/NorKyst-800m_ZDEPTHS_his_00.nc')
