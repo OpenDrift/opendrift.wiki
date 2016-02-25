@@ -102,27 +102,27 @@ The fallback values will also be used for elements which moves out of the covera
 
 Most applications will need a landmask, for stranding towards a coastline. A landmask may e.g. be taken from the Python Basemap library (GSHHS coastline), which is available through a dedicated Reader class:
 ```
-reader_basemap = reader_basemap_landmask.Reader(
-                    llcrnrlon=2, llcrnrlat=59,
-                    urcrnrlon=8, urcrnrlat=63,
-                    resolution='h', projection='merc')
+>>> from readers import reader_basemap_landmask
+>>> reader_basemap = reader_basemap_landmask.Reader(
+                       llcrnrlon=2, llcrnrlat=59,
+                       urcrnrlon=8, urcrnrlat=63,
+                       resolution='h', projection='merc')
 ```
-If stranding of elements towards a coastline is relevant, the longitude-latitude boundaries of the basemap reader should cover the area which the elements could possibly be advected during the run.
+The longitude-latitude boundaries of the basemap reader should cover the area where the elements could possibly be advected during the run.
 
 After Readers are created, they must be added to the module object:
 ```
 o.add_reader([reader_basemap, reader_norkyst, reader_arctic20])
 ```
-The order will decide if several readers provide the same variable. In the above example, current will be obtained from the Reader **reader_norkyst** whenever possible, or else from the Reader **reader_arctic**.
-
+The order will decide if several readers provide the same variable. In the above example, current will be obtained from the Reader **reader_norkyst** whenever possible, or else from the Reader **reader_arctic**. The landmask will be taken from the basemap reader since this is listed first, even if the other readers also contains a landmask (a coarse raster used by the ocean model).
 
 
 ### 3. Seeding elements
 
 Before starting a model run, some elements must be seeded (released).
-This simplest example will seed a single element at a given position and time:
+The simplest case is to seed a single element at a given position and time:
 ```>>> o.seed_elements(lon=4.3, lat=60, time=datetime(2015,4,3,6,0,0))```
-The time may be defined explicitly as in the above example, or one may e.g. use the starting time of one of the created readers (e.g. time=reader_norkyst.start_time).
+The time may be defined explicitly as in the above example, or one may e.g. use the starting time of one of the available readers (e.g. time=reader_norkyst.start_time).
 To seed 100 elements within a radius of 1000 m:
 ```>>> o.seed_elements(lon=4.3, lat=60, number=100, radius=1000, time=time=reader_norkyst.start_time)```
 All seeded elements will get the default values of any properties as defined in the model implementation, or the properties may be specified (overridden) with a name-value pair:
