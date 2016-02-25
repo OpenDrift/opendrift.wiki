@@ -125,7 +125,8 @@ This will give all 100 oil elements (if o is an OpenOil instance) a density of 9
 ```
 >>> from numpy import random
 >>> density = random.uniform(880, 920, 100)
->>> o.seed_elements(lon=4.3, lat=60, number=100, radius=1000, density=density, time=time=reader_norkyst.start_time)```
+>>> o.seed_elements(lon=4.3, lat=60, number=100, radius=1000, density=density, time=time=reader_norkyst.start_time)
+```
 
 The properties of the seeded elements may be displayed with:
 ```>>> o.elements_scheduled```
