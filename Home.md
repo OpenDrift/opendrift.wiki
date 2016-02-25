@@ -2,7 +2,7 @@
 
 OpenDrift is a software for modeling the trajectories and fate of objects or substances drifting in the ocean, or even in the atmosphere.
 
-OpenDrift is open source, and is programmed in Python. As the software is very generic, it is more a "framework" than a "trajectory model" in the traditional sense. Trajectory models for specific purposes (e.g. oil drift, search and rescue, larvae drift etc) may reuse all common functionality from the core model, and need only implement a Python Class describing the purpose-specific processes (physics/biology etc).
+OpenDrift is open source, and is programmed in Python. As the software is very generic, it is rather a "framework" than a "trajectory model" in the traditional sense. Trajectory models for specific purposes (e.g. oil drift, search and rescue, larvae drift etc) may reuse all common functionality from the core model, and need only implement a Python Class describing the purpose-specific processes (physics/biology etc).
 See [Requirements](Background-requirements) and [Data model](data-model) for more detailed information.
 
 ![OpenDrift animation](https://dl.dropboxusercontent.com/u/15885758/opendrift.gif)
@@ -27,7 +27,6 @@ See [Requirements](Background-requirements) and [Data model](data-model) for mor
 
 ### Disclaimer
 OpenDrift is still in early development phase, and should be used with care for real studies and applications.
-A stable first version is expected by the end of 2016.
 
 ### Download and installation
 The latest version of OpenDrift can be downloaded from [here](https://github.com/knutfrode/opendrift/archive/master.zip) or with Git:
@@ -41,7 +40,7 @@ No installation is required for OpenDrift, but the following Python packages are
   - [python-netcdf4](https://pypi.python.org/pypi/netCDF4) for obtaining driver data from Thredds servers and netCDF4 files, and for exporting results to netCDF files.
 
 The easiest might be to install one of [these Scientific Python distributions](http://www.scipy.org/install.html) which include most/all of the above requirements.
-OpenDrift has been tested on various Linux and Mac operating systems, but should also work on Windows. 
+OpenDrift has been tested on various Linux, Mac and Windows operating systems.
 
 #### Testing
 To test that OpenDrift works as expected, run the script 'testall' in the root folder. The last line of the output should report that all tests have been executed successfully.
@@ -50,7 +49,7 @@ For a demonstration of various capabilities, run some of the executable example 
 These examples will automatically download required wind and ocean current input data. Some examples use sample netCDF files provided in the test_data folder.
 If this works well, you may play with the model by editing the example scripts.
 
-[Here](demonstration) is an example of running the model.
+[Here is a detailed explanation of the steps involved when running the model](demonstration).
 
 ### License
 OpenDrift is licensed under [GPL v2.0](https://www.gnu.org/licenses/gpl-2.0.txt) 
