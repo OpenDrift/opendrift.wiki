@@ -121,7 +121,7 @@ o.add_reader([reader_basemap, reader_norkyst, reader_arctic20])
 ```
 The order will decide if several readers provide the same variable. In the above example, current will be obtained from the Reader **reader_norkyst** whenever possible, or else from the Reader **reader_arctic**. The landmask will be taken from the basemap reader since this is listed first, even if the other readers would also contain a landmask (e.g. a coarse raster used by the ocean model).
 
-When later running a simulation, the readers will first read data from file/URL, and then interpolate onto the element positions. The default horizontal interpolation method is 'ndimage', which is fast, but do not interpolate/fill holes (e.g. islands in a coarse ocean model, appears as a large square) or extrapolate towards the (basemap) coastline. The alternative 2D interpolation method 'linearND' may be activated by specifying
+When later running a simulation, the readers will first read data from file/URL, before interpolating onto the element positions. The default horizontal interpolation method is 'ndimage', which is fast, but does not interpolate/fill holes (e.g. islands in a coarse ocean model may appears as a large square of no values) or extrapolate towards the (basemap) coastline. The alternative 2D interpolation method 'linearND' may be activated by specifying
 ```
 >>> reader_norkyst.interpolation = 'linearND'
 ```
