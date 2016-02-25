@@ -4,9 +4,9 @@ The best way to get familiar with OpenDrift is to run and examine/edit the examp
 
 ### 1. Import a specific **model** for the relevant application
 
-The first step is to decide which model to use, based on your application. All available models are stored in the subfolder **models**. The .py files in this folder (except files starting with test_) are Python "modules" containing a class which is a subclass (specialisation) of the generic class "OpenDriftSimulation".
+The first step is to decide which model to use, based on your application. All available models are stored in the subfolder **models**. The .py files in this folder (except files starting with test_) are Python "modules" containing a class which is a subclass (specialisation) of the generic class [**OpenDriftSimulation**](https://github.com/knutfrode/opendrift/blob/master/models/opendrift.py#L47).
 
-The most basic model **OceanDrift** is suitable for passive tracers (substances with no properties except for position, flowing with the ocean current) or objects at the ocean surface which may be subjection to an additional wind drag. OceanDrift may be imported with the command:
+The most basic model, **OceanDrift**, is suitable for passive tracers (substances with no properties except for position, flowing with the ocean current) or objects at the ocean surface which may be subjection to an additional wind drag. OceanDrift may be imported with the command:
 ```
 >>> from models.oceandrift import OceanDrift
 ```
@@ -21,11 +21,11 @@ For oil drift applications, import the OpenOil model by the command:
 >>> from models.openoil import OpenOil
 ```
 
-After importing a model (class), a simulation instance (object) is created by:
+A simulation instance (object) is created by calling the imported class:
 ```
 >>> o = OpenOil(loglevel=0)
 ```
-The argument loglevel is optional, and 0 (debug mode) means that a lot of diagnostic information is displayed to the terminal during the run. This may be useful if something goes wrong. Use a value of 20 to get only a minimum of information, or a value of 50 for no output at all.
+The argument loglevel is optional, and 0 (debug mode, default) means that a lot of diagnostic information is displayed to the terminal during the run. This may be useful if something goes wrong. Use a value of 20 to get only a minimum of information, or a value of 50 for no output at all.
 
 The current implementation of the **OpenOil** module is shown [here](https://github.com/knutfrode/opendrift/blob/master/models/openoil.py). The more minimalistic **OceanDrift** model is shown [here](https://github.com/knutfrode/opendrift/blob/master/models/oceandrift.py)
 
@@ -37,8 +37,8 @@ A specific model implementation does not need to worry about map projections, ve
 With OpenDrift it is fairly easy to [make your own model/class](https://github.com/knutfrode/opendrift/wiki/How-to-write-a-new-module) by simply defining element properties and an update function to describe the desired advection and other processes.
 
 ### 2. Adding **Readers**
-Readers are independent objects which provide the variables (e.g. current, wind, temperature...) needed by the model to update particle properties. Readers normally read from a file (hence the name...) or from a remote URL, or use some analytical function such as [this eddy reader](https://github.com/knutfrode/opendrift/blob/master/readers/reader_ArtificialOceanEddy.py).
-Different reader classes exist for different file formats. E.g. for data following the NetCDF CF-convention, use the following class:
+Readers are independent objects which provide the variables (e.g. current, wind, temperature...) needed by the model to update particle properties. Readers normally read from a file (hence the name) or from a remote URL, or use some analytical function such as [this eddy reader](https://github.com/knutfrode/opendrift/blob/master/readers/reader_ArtificialOceanEddy.py).
+Different reader classes exist for different file types. E.g. for data following the NetCDF CF-convention, use the following class:
 ```
 >>> from readers import reader_netCDF_CF_generic
 ```
@@ -92,28 +92,33 @@ The variables required by a specific model (e.g. wind, current...) are given in 
 It is necessary to add readers for all required variables, unless they have been given a fallback (default) value:
 ```>>> o.fallback_values
 {'y_wind': 0, 'sea_ice_area_fraction': 0, 'y_sea_water_velocity': 0, 'sea_surface_wave_significant_height': 0, 'x_sea_water_velocity': 0, 'sea_surface_wave_to_direction': 0, 'x_wind': 0}```
+The fallback values will also be used for elements which moves out of the coverage of a reader in space and time, and there is no other reader which provides the given variable.
 
-
-
-Most modules will need a landmask, for detecting stranding towards a coastline.  A landmask may e.g. be taken from the Python Basemap library (GSHHS coastline):
+Most applications will need a landmask, for stranding towards a coastline. A landmask may e.g. be taken from the Python Basemap library (GSHHS coastline), which is available through a dedicated Reader class:
 ```
 reader_basemap = reader_basemap_landmask.Reader(
                     llcrnrlon=2, llcrnrlat=59,
                     urcrnrlon=8, urcrnrlat=63,
                     resolution='h', projection='merc')
 ```
-The readers can then be added to the module object, where the order will decide if several readers provide the same variable:
+
+After Readers are created, they are added to the module object:
 ```
 o.add_reader([reader_basemap, reader_norkyst, reader_arctic20])
 ```
+The order will decide if several readers provide the same variable. In the above example, current will be obtained from the Reader **reader_norkyst** whenever possible, or else from the Reader **reader_arctic**.
 
-### 3. **seed** particles with given properties at desired positions (point, line, cone, contour from satellite image...)
+
+
+### 3. Seeding elements
+
+This simplest example will seed (release) a single element at a given position and time:
 ```
-time = datetime(2015,4,3,6,0,0)
-o.seed_elements(lon=4.3, lat=60, radius=1000, number=1000, time=time)
+o.seed_elements(lon=4.3, lat=60, time=datetime(2015,4,3,6,0,0))
 ```
 
-Run the script [example_seed_demonstration.py](https://github.com/knutfrode/opendrift/blob/master/example_seed_demonstration.py) for a demonstration of various ways to seed elements.
+
+Run the script [example_seed_demonstration.py](https://github.com/knutfrode/opendrift/blob/master/example_seed_demonstration.py) or [relative](master/example_seed_demonstration.py) for a demonstration of various ways to seed elements.
 
 ### 4. Call "o.run()" to start the model run:
 The following tasks are performed iteratively with a given time step:
