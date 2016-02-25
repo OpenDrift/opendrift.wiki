@@ -52,7 +52,8 @@ reader_arctic20 = reader_netCDF_CF_generic.Reader('http://thredds.met.no/thredds
 ```
 
 The reader can be inspected with
-``` >>> print reader_arctic20
+```
+>>> print reader_arctic20
 ===========================
 Reader: arctic20_thredds
 Projection: 
