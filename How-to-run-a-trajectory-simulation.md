@@ -193,19 +193,28 @@ The output may be saved to a file, if specifying ```outfile=<filename>```.
 Currently only one output format is supported: the [NetCDF CF convention on Trajectory data](http://cfconventions.org/cf-conventions/v1.6.0/cf-conventions.html#_trajectory_data). "Writers" for other output formats may be written, and stored in the subfolder **export**.
 
 By default, all element properties (posision (lon/lat/z), density etc) and all environment variables (current, wind etc) are saved to the file (and stored in an array ```o.history``` in memory, for plotting and analysis). To reduce the memory need and file size, one can either:
- * save only a subset of the variables/parameters as the list ```export_variables```
+ * save only a subset of the variables/parameters as ```export_variables``` [list of strings]
  * save data only at a specified time interval by providing ```time_step_output``` [seconds, or timedelta]. time_step_output must be larger or equal than the calculaton time step, and must be an integer multiple of this.
-```
->>>
-```
 
-The following tasks are performed iteratively with a given time step:
-  * use readers to retrieve environment data
-  * update/propagate particles
-  * deactivate stranded particles
-
-After the "run", status can be inspected:
+The following call will run a simulation from the first seedint time until the end of the reader_norkyst reader (current data) with a calculation time step of 15 minutes, but output (saved) only every hour. Only the properties 'density' and 'water_content' are saved to the file 'openoil.nc' (in addition to the obligatory element properties 'lon' and 'lat', and the internal parameters 'ID' and 'status')
 ```
+>>> o.run(end_time=reader_norkyst.end_time, time_step=900,
+          time_step_output=3600, outfile='openoil.nc',
+          export_variables=['density', 'water_content'])
+```
+During a model run, the following tasks are performed iteratively at the given calculation time step:
+  * Readers are called successively to retrieve all required environment variables, and interpolate onto the element positions.
+  * Element properties and positions are updated according to the model specific function ```update()```
+  * Elements are deactivated if any required_variables are missing (and there is no fallback_value), or by any other reason as specified in the relevant ```update()``` function
+
+The run continues until one of the following conditions are met:
+ * All elements have been deactivated
+ * The given end time has been reached (as given by ```end_time```, ```duration``` or ```steps```)
+ * Anything crashes during the simulation, for any given reason (which is displayed to the terminal)
+
+After the run, the status can be inspected:
+```
+>>> print o
 ===========================
 Model:	OpenOil
 	83 active Oil particles  (17 deactivated)
@@ -233,7 +242,9 @@ Time spent:
 ===========================
 
 ```
-A figure is plotted with the command "o.plot()"
+
+A map showing the trajectories is plotted with the command ```o.plot()```
+
 
 ![](https://dl.dropboxusercontent.com/u/15885758/opendrift_sample_plot.png)
 Green stars mark initial (seeding) positions, red stars are stranded elements, and blue elements are still active at end of simulation.
