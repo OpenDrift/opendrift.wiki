@@ -196,20 +196,21 @@ By default, all element properties (posision (lon/lat/z), density etc) and all e
  * save only a subset of the variables/parameters as ```export_variables``` [list of strings]
  * save data only at a specified time interval by providing ```time_step_output``` [seconds, or timedelta]. time_step_output must be larger or equal than the calculaton time step, and must be an integer multiple of this.
 
-The following call will run a simulation from the first seedint time until the end of the reader_norkyst reader (current data) with a calculation time step of 15 minutes, but output (saved) only every hour. Only the properties 'density' and 'water_content' are saved to the file 'openoil.nc' (in addition to the obligatory element properties 'lon' and 'lat', and the internal parameters 'ID' and 'status')
+The following call will run a simulation from the first seeding time until the end of the reader_norkyst reader (current data) with a calculation time step of 15 minutes, but output (saved) only every hour. The properties 'density' and 'water_content' are saved to the file 'openoil.nc' (in addition to the obligatory element properties 'lon' and 'lat', and the internal parameters 'ID' and 'status')
 ```
 >>> o.run(end_time=reader_norkyst.end_time, time_step=900,
           time_step_output=3600, outfile='openoil.nc',
           export_variables=['density', 'water_content'])
 ```
-During a model run, the following tasks are performed iteratively at the given calculation time step:
+
+During a model run, the following actions are performed repeatedly at the given calculation time step:
   * Readers are called successively to retrieve all required environment variables, and interpolate onto the element positions.
-  * Element properties and positions are updated according to the model specific function ```update()```
-  * Elements are deactivated if any required_variables are missing (and there is no fallback_value), or by any other reason as specified in the relevant ```update()``` function
+  * Element properties and positions are updated by the model specific function ```update()```
+  * Elements are deactivated if any required_variables are missing (and there is no fallback_value), or by any other reason as specified in the relevant ```update()``` function (e.g. stranding towards coast, or "evaporated").
 
 The run continues until one of the following conditions are met:
  * All elements have been deactivated
- * The given end time has been reached (as given by ```end_time```, ```duration``` or ```steps```)
+ * The specified end time has been reached (as given by ```end_time```, ```duration``` or ```steps```)
  * Anything crashes during the simulation, for any given reason (which is displayed to the terminal)
 
 After the run, the status can be inspected:
