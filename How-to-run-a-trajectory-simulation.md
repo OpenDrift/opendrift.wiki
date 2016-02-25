@@ -110,7 +110,7 @@ Most applications will need a landmask, for stranding towards a coastline. A lan
 ```
 The longitude-latitude boundaries of the basemap reader should cover the area where the elements could possibly be advected during the run.
 
-After Readers are created, they must be added to the module object:
+After Readers are created, they must be added to the model instance:
 ```
 o.add_reader([reader_basemap, reader_norkyst, reader_arctic20])
 ```
@@ -122,7 +122,7 @@ The order will decide if several readers provide the same variable. In the above
 Before starting a model run, some elements must be seeded (released).
 The simplest case is to seed a single element at a given position and time:
 ```
->>> o.seed_elements(lon=4.3, lat=60, time=datetime(2015,4,3,6,0,0))
+>>> o.seed_elements(lon=4.3, lat=60, time=datetime(2016,2,25,18,0,0))
 ```
 The time may be defined explicitly as in the above example, or one may e.g. use the starting time of one of the available readers (e.g. time=reader_norkyst.start_time).
 To seed 100 elements within a radius of 1000 m:
@@ -136,8 +136,9 @@ All seeded elements will get the default values of any properties as defined in 
 This will give all 100 oil elements (if o is an OpenOil instance) a density of 900 kg/m3, instead of the default value of 880 kg/m3. To assign unique values to each element, the properties may be given as an array with length equal the number of elements:
 ```
 >>> from numpy import random
->>> density = random.uniform(880, 920, 100)
->>> o.seed_elements(lon=4.3, lat=60, number=100, radius=1000, density=density, time=time=reader_norkyst.start_time)
+>>> o.seed_elements(lon=4.3, lat=60, number=100, radius=1000,
+                    density=random.uniform(880, 920, 100),
+                    time=time=reader_norkyst.start_time)
 ```
 
 The properties of the seeded elements may be displayed with:
