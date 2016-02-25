@@ -168,6 +168,7 @@ Specific OpenDrift models may have additional seed-functions. E.g. OpenOil conta
 
 Run the script [example_seed_demonstration.py](https://github.com/knutfrode/opendrift/blob/master/example_seed_demonstration.py) for a demonstration of various ways to seed elements.
 
+The seed functions may also be called repeatedly before starting the simulation, try [example_grid_time.py](https://github.com/knutfrode/opendrift/blob/master/example_grid_time.py) for an example of this.
 
 ### 4. Running the model
 
