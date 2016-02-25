@@ -253,11 +253,17 @@ Time spent:
 
 A map showing the trajectories is plotted with the command ```o.plot()```
 
+The trajectories may be colored by eny of the element properties by giving the keyword linecolor to the plot function, e.g.
+```
+>>> o.plot(linecolor='z')
+```
+Which will color lines according to depth:
+![](https://dl.dropboxusercontent.com/s/3bncjqcgh1s4dn1/OpenDrift_linecolorZ.png)
 
-![](https://dl.dropboxusercontent.com/u/15885758/opendrift_sample_plot.png)
-Green stars mark initial (seeding) positions, red stars are stranded elements, and blue elements are still active at end of simulation.
+Green stars mark initial (seeding) positions, and blue elements are still active at end of simulation.
 
 Typing "o.animation()" will show an animation of the last run.
+
 See the Gallery-items in the menu at the top right of this page for some example of output figures and animations.
 
 The output is saved (if desired) to a file. An example output file is available [here](https://dl.dropboxusercontent.com/u/15885758/openoil.nc), following the 
