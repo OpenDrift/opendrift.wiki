@@ -103,7 +103,7 @@ It is necessary to add readers for all required variables, unless they have been
  'sea_surface_wave_significant_height': 0, 'x_sea_water_velocity': 0,
  'sea_surface_wave_to_direction': 0, 'x_wind': 0}
 ```
-The fallback values will also be used for elements which moves out of the coverage of a reader in space and time, and there is no other reader which provides the given variable.
+The fallback values will also be used for elements which move out of the coverage of a reader in space and time, if there is no other readers which provides the given variable.
 
 Most applications will need a landmask, for stranding towards a coastline. A landmask may e.g. be taken from the Python Basemap library (GSHHS coastline), which is available through a dedicated Reader class:
 ```
