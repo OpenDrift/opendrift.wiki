@@ -10,15 +10,15 @@ The first step is to decide which model to use, based on your application, and i
 First make sure you are located within the main opendrift folder, or alternatively add this folder to your PYTHONPATH.
 E.g. for Search and Rescue applications, the Leeway model (class) may be imported with the command:
 ```
-from models.leeway import Leeway
+>>> from models.leeway import Leeway
 ```
 For the application of oil drift, import the OpenOil model by the command:
 ```
-from models.openoil import OpenOil
+>>> from models.openoil import OpenOil
 ```
 After importing a model (class), a simulation instance (object) is created by:
 ```
-o = OpenOil(loglevel=0)
+>>> o = OpenOil(loglevel=0)
 ```
 The argument loglevel is optional, and 0 (debug) means that a lot of diagnostic information is displayed to the terminal during the run. Use a value of 20 to get only a minimum of information, or a value of 50 for no output at all.
 
