@@ -46,7 +46,8 @@ reader_norkyst = reader_netCDF_CF_generic.Reader('norkyst800_16Nov2015.nc')
 ```
 To generate a reader for data on a Thredds server (here the same reader class may be used, as files are still CF-compliant):
 ```
-reader_arctic20 = reader_netCDF_CF_generic.Reader('http://thredds.met.no/thredds/dodsC/sea/arctic20km/1h/aggregate_be')
+reader_arctic20 = reader_netCDF_CF_generic.Reader(
+  'http://thredds.met.no/thredds/dodsC/sea/arctic20km/1h/aggregate_be')
 ```
 
 The reader can be inspected with
@@ -90,13 +91,17 @@ Adding the option -p to the above command will also plot the geographical covera
 The variables (e.g. wind, current...) required by a specific model are given in the list "required_variables" in the model class implementation, and may be listed by:
 ```
 >>> o.required_variables
-['x_sea_water_velocity', 'y_sea_water_velocity', 'sea_surface_wave_significant_height', 'sea_surface_wave_to_direction', 'sea_ice_area_fraction', 'x_wind', 'y_wind', 'land_binary_mask']
+['x_sea_water_velocity', 'y_sea_water_velocity',
+ 'sea_surface_wave_significant_height', 'sea_surface_wave_to_direction',
+ 'sea_ice_area_fraction', 'x_wind', 'y_wind', 'land_binary_mask']
 ```
 
 It is necessary to add readers for all required variables, unless they have been given a fallback (default) value:
 ```
 >>> o.fallback_values
-{'y_wind': 0, 'sea_ice_area_fraction': 0, 'y_sea_water_velocity': 0, 'sea_surface_wave_significant_height': 0, 'x_sea_water_velocity': 0, 'sea_surface_wave_to_direction': 0, 'x_wind': 0}
+{'y_wind': 0, 'sea_ice_area_fraction': 0, 'y_sea_water_velocity': 0,
+ 'sea_surface_wave_significant_height': 0, 'x_sea_water_velocity': 0,
+ 'sea_surface_wave_to_direction': 0, 'x_wind': 0}
 ```
 The fallback values will also be used for elements which moves out of the coverage of a reader in space and time, and there is no other reader which provides the given variable.
 
@@ -127,11 +132,13 @@ The simplest case is to seed a single element at a given position and time:
 The time may be defined explicitly as in the above example, or one may e.g. use the starting time of one of the available readers (e.g. time=reader_norkyst.start_time).
 To seed 100 elements within a radius of 1000 m:
 ```
->>> o.seed_elements(lon=4.3, lat=60, number=100, radius=1000, time=time=reader_norkyst.start_time)
+>>> o.seed_elements(lon=4.3, lat=60, number=100, radius=1000,
+                    time=time=reader_norkyst.start_time)
 ```
 All seeded elements will get the default values of any properties as defined in the model implementation, or the properties may be specified (overridden) with a name-value pair:
 ```
->>> o.seed_elements(lon=4.3, lat=60, number=100, radius=1000, density=900, time=time=reader_norkyst.start_time)
+>>> o.seed_elements(lon=4.3, lat=60, number=100, radius=1000,
+                    density=900, time=time=reader_norkyst.start_time)
 ```
 This will give all 100 oil elements (if o is an OpenOil instance) a density of 900 kg/m3, instead of the default value of 880 kg/m3. To assign unique values to each element, the properties may be given as an array with length equal the number of elements:
 ```
