@@ -83,7 +83,9 @@ Variables:
 ```
 The suitability of a file or URL may also be tested from the command line:
 
-```$ ./scripts/readerinfo.py <filename/URL>```
+```
+$ ./scripts/readerinfo.py <filename/URL>
+```
 Adding the option -p to the above command will also plot the geographical coverage. From Python the same plot can be obtained with the command ```reader_arctic20.plot()```
 
 The variables required by a specific model (e.g. wind, current...) are given in the list "required_variables" in the model class implementation, and may be listed by:
