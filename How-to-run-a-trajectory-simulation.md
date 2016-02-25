@@ -4,13 +4,14 @@ The best way to get familiar with OpenDrift is to run and examine/edit the examp
 
 ### 1. Import a specific **model** for the relevant application
 
-The first step is to decide which model to use, based on your application. All available models are stored in the subfolder **models**. The .py files in this folder (except files starting with test_***) are Python "modules", and they all contain a class which is a subclass of the generic class "OpenDriftSimulation"
+The first step is to decide which model to use, based on your application. All available models are stored in the subfolder **models**. The .py files in this folder (except files starting with test_) are Python "modules" containing a class which is a subclass (specialisation) of the generic class "OpenDriftSimulation".
 
-The most basic model **OceanDrift** is suitable for passive tracers (substances with no properties except for position, flowing with the ocean current) or objects at the ocean surface which may be subjection to an additional wind drag. 
-Before importing a model, first make sure you are located within the main opendrift folder, or alternatively add this folder to your PYTHONPATH. The OceanDrift model may be then imported with the command:
+The most basic model **OceanDrift** is suitable for passive tracers (substances with no properties except for position, flowing with the ocean current) or objects at the ocean surface which may be subjection to an additional wind drag. OceanDrift may be imported with the command:
 ```
 >>> from models.oceandrift import OceanDrift
 ```
+Make sure you are located within the main opendrift folder, or alternatively add this folder to your PYTHONPATH. 
+
 For Search and Rescue applications, the Leeway model (class) may be imported with the command:
 ```
 >>> from models.leeway import Leeway
@@ -26,9 +27,9 @@ After importing a model (class), a simulation instance (object) is created by:
 ```
 The argument loglevel is optional, and 0 (debug mode) means that a lot of diagnostic information is displayed to the terminal during the run. This may be useful if something goes wrong. Use a value of 20 to get only a minimum of information, or a value of 50 for no output at all.
 
-The current implementation of the "OpenOil" module is shown [here](https://github.com/knutfrode/opendrift/blob/master/models/openoil.py).
+The current implementation of the **OpenOil** module is shown [here](https://github.com/knutfrode/opendrift/blob/master/models/openoil.py). The more minimalistic **OceanDrift** model is shown [here](https://github.com/knutfrode/opendrift/blob/master/models/oceandrift.py)
 
-This model uses the particle type **Oil** (subclass of [LagrangianArray](https://github.com/knutfrode/opendrift/blob/master/elements/elements.py)), which defines some properties specific to oil (e.g. density, viscosity...).
+This model uses the element type **Oil** (subclass of [LagrangianArray](https://github.com/knutfrode/opendrift/blob/master/elements/elements.py)), which defines some properties specific to oil (e.g. density, viscosity...). The element class may be defined in the same module/file as the trajectory model class (as in this case), or imported from the various element types in the subfolder [elements](https://github.com/knutfrode/opendrift/tree/master/elements) (for possible re-use by other models).
 
 Any **model** contains at least the function **update()** which is called at each step of the model run to update the positions and properties of particles (added when seeding, see below) using environmental data (wind, current, temperature...) provided by some **readers** (below).
 A specific model implementation does not need to worry about map projections, vector orientations, how data are obtained, etc - it will focus on the advection/physical/chemical processes only.
@@ -36,7 +37,7 @@ A specific model implementation does not need to worry about map projections, ve
 With OpenDrift it is fairly easy to [make your own model/class](https://github.com/knutfrode/opendrift/wiki/How-to-write-a-new-module) by simply defining element properties and an update function to describe the desired advection and other processes.
 
 ### 2. Adding **Readers**
-Readers are independent objects which can provide the variables needed by the model (to update particle properties), normally by reading from a file (possible remote URL) or by some analytical function.
+Readers are independent objects which provide the variables (e.g. current, wind, temperature...) needed by the model to update particle properties. Readers normally read from a file (hence the name...) or from a remote URL, or use some analytical function such as [this eddy reader](https://github.com/knutfrode/opendrift/blob/master/readers/reader_ArtificialOceanEddy.py).
 Different reader classes exist for different file formats. E.g. for data following the NetCDF CF-convention, use the following class:
 ```
 >>> from readers import reader_netCDF_CF_generic
@@ -45,13 +46,13 @@ A Reader instance may then be created to obtain data from a local file:
 ```
 reader_norkyst = reader_netCDF_CF_generic.Reader('norkyst800_16Nov2015.nc')
 ```
-To generate a reader for data on a Thredds server:
+To generate a reader for data on a Thredds server (here the same reader class may be used, as files are still CF-compliant):
 ```
 reader_arctic20 = reader_netCDF_CF_generic.Reader('http://thredds.met.no/thredds/dodsC/sea/arctic20km/1h/aggregate_be')
 ```
 
-The reader can be "inspected" with ">>> print reader_arctic20":
-```
+The reader can be inspected with
+``` >>> print reader_arctic20
 ===========================
 Reader: arctic20_thredds
 Projection: 
@@ -83,10 +84,16 @@ The suitability of a file or URL may also be tested from the command line:
 
 ```$ ./scripts/readerinfo.py <filename/URL>```
 
-It is necessary to add readers for all the variables required by the specific model.
+
 The variables required by a specific model (e.g. wind, current...) are given in the list "required_variables" in the model class implementation, and may be listed by:
 ```>>> o.required_variables
 ['x_sea_water_velocity', 'y_sea_water_velocity', 'sea_surface_wave_significant_height', 'sea_surface_wave_to_direction', 'sea_ice_area_fraction', 'x_wind', 'y_wind', 'land_binary_mask']```
+
+It is necessary to add readers for all required variables, unless they have been given a fallback (default) value:
+```>>> o.fallback_values
+{'y_wind': 0, 'sea_ice_area_fraction': 0, 'y_sea_water_velocity': 0, 'sea_surface_wave_significant_height': 0, 'x_sea_water_velocity': 0, 'sea_surface_wave_to_direction': 0, 'x_wind': 0}```
+
+
 
 Most modules will need a landmask, for detecting stranding towards a coastline.  A landmask may e.g. be taken from the Python Basemap library (GSHHS coastline):
 ```
