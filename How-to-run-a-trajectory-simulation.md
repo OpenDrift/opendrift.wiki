@@ -154,7 +154,8 @@ The properties of the seeded elements may be displayed with:
 
 Elements may be seeded along a line (or cone) between two points by specifying ```cone=True```. lon and lat must then be two element arrays, indicating start and end points. An uncertainty radius may also be given as a two element array, thus tracing out a cone (where a line is a special case with same radius at both ends):
 ```
-o.seed_elements(lon=[4, 4.8], lat=[60, 61], number=1000, radius=[0, 5000], cone=True, time=reader_norkyst.start_time)
+o.seed_elements(lon=[4, 4.8], lat=[60, 61], number=1000, radius=[0, 5000],
+                cone=True, time=reader_norkyst.start_time)
 ```
 
 If time is also given as a two element list (of datetime objects), elements are seeded linearly in time (here over a 5 hour interval):
