@@ -178,7 +178,21 @@ The seed functions may also be called repeatedly before starting the simulation,
 
 ### 4. Configuration
 
-TBD
+OpenDrift allows for configuration of the model using the package [ConfigObj](http://www.voidspace.org.uk/python/configobj.html). The properties which can be configured can be listed by the command:
+```
+>>> print OpenOil.configspec
+```
+Parameters may be set with commands like:
+```
+>>> o.config['drift']['scheme'] = 'runge-kutta'
+```
+This example specifies that the Runge-Kutta propagation scheme shall be used for the run, instead of the default Euler-scheme.
+
+The following command specifies that the elements at the ocean surface shall drift with 2 % of the wind speed (in addition to the current):
+```
+>>> o.config['drift']['wind_drift_factor'] = .02
+```
+See the example-files for more examples of configuration.
 
 ### 5. Running the model
 
@@ -201,7 +215,9 @@ The duration of the simulation may be specified by providing one (and only one) 
  * end_time [datetime.datetime] The end time of the simulation
 
 The output may be saved to a file, if specifying ```outfile=<filename>```.
-Currently only one output format is supported: the [NetCDF CF convention on Trajectory data](http://cfconventions.org/cf-conventions/v1.6.0/cf-conventions.html#_trajectory_data). "Writers" for other output formats may be written, and stored in the subfolder **export**.
+Currently only one output format is supported: the [NetCDF CF convention on Trajectory data](http://cfconventions.org/cf-conventions/v1.6.0/cf-conventions.html#_trajectory_data).
+A sample output NetCDF file is available [here](https://dl.dropboxusercontent.com/s/qcsyqh5eyazyo1h/openoil.nc)
+"Writers" for other output formats must be stored in the subfolder **export**.
 
 By default, all element properties (position (lon/lat/z), density etc) and all environment variables (current, wind etc) are saved to the file, and are stored in an array ```o.history``` in memory for plotting and analysis. There are two ways to reduce the memory consumption and file size:
  * save only a subset of the variables/parameters as ```export_variables``` [list of strings]
@@ -276,9 +292,9 @@ Green stars mark initial (seeding) positions, and blue elements are still active
 Typing "o.animation()" will show an animation of the last run.
 
 Specific models may define specific plotting functions.
+
 One example is ```OpenOil.plot_oil_budget()``` which plots the oil mass budget of a simulation.
-The examples example_codegg.py and example_oil3d_verticalmixing.py shows examples of calling the function plot_vertical_distribution() to show a histogram of the element depths, with an interactive time slider.
 
-See the Gallery-items in the menu at the top right of this page for some example of output figures and animations.
+The examples example_codegg.py and example_oil3d_verticalmixing.py demonstrate the function plot_vertical_distribution() to show a histogram of the element depths, with an interactive time slider.
 
-A sample output NetCDF file is available [here](https://dl.dropboxusercontent.com/s/qcsyqh5eyazyo1h/openoil.nc)
+See the Gallery-items in the menu at the top right of this page for some examples of output figures and animations.
