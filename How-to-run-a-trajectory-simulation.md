@@ -119,7 +119,7 @@ After Readers are created, they must be added to the model instance:
 ```
 o.add_reader([reader_basemap, reader_norkyst, reader_arctic20])
 ```
-The order will decide if several readers provide the same variable. In the above example, current will be obtained from the Reader **reader_norkyst** whenever possible, or else from the Reader **reader_arctic**. The landmask will be taken from the basemap reader since this is listed first, even if the other readers also contains a landmask (a coarse raster used by the ocean model).
+The order will decide if several readers provide the same variable. In the above example, current will be obtained from the Reader **reader_norkyst** whenever possible, or else from the Reader **reader_arctic**. The landmask will be taken from the basemap reader since this is listed first, even if the other readers would also contain a landmask (e.g. a coarse raster used by the ocean model).
 
 
 ### 3. Seeding elements
