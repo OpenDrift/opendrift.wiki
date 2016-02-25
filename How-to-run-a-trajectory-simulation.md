@@ -202,6 +202,11 @@ The following call will run a simulation from the first seeding time until the e
           time_step_output=3600, outfile='openoil.nc',
           export_variables=['density', 'water_content'])
 ```
+The saved output may later be imported with the commands:
+```
+>>> o = OpenOil()
+>>> o.io_import_file(<filename>)
+```
 
 During a model run, the following actions are performed repeatedly at the given calculation time step:
   * Readers are called successively to retrieve all required environment variables, and interpolate onto the element positions.
@@ -213,7 +218,9 @@ The run continues until one of the following conditions are met:
  * The specified end time has been reached (as given by ```end_time```, ```duration``` or ```steps```)
  * Anything crashes during the simulation, for any given reason (which is displayed to the terminal)
 
-After the run, the status can be inspected:
+### 5. Plotting and analysing the results
+
+After the run(or after importing from a file), the status can be inspected:
 ```
 >>> print o
 ===========================
