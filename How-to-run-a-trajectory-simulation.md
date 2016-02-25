@@ -113,15 +113,28 @@ The order will decide if several readers provide the same variable. In the above
 
 ### 3. Seeding elements
 
-This simplest example will seed (release) a single element at a given position and time:
+Before starting a model run, some elements must be seeded (released).
+This simplest example will seed a single element at a given position and time:
+```>>> o.seed_elements(lon=4.3, lat=60, time=datetime(2015,4,3,6,0,0))```
+The time may be defined explicitly as in the above example, or one may e.g. use the starting time of one of the created readers (e.g. time=reader_norkyst.start_time).
+To seed 100 elements within a radius of 1000 m:
+```>>> o.seed_elements(lon=4.3, lat=60, number=100, radius=1000, time=time=reader_norkyst.start_time)```
+All seeded elements will get the default values of any properties as defined in the model implementation, or the properties may be specified (overridden) with a name-value pair:
+```>>> o.seed_elements(lon=4.3, lat=60, number=100, radius=1000, density=900, time=time=reader_norkyst.start_time)```
+This will give all 100 oil elements (if o is an OpenOil instance) a density of 900 kg/m3, instead of the default value of 880 kg/m3. To assign unique values to each element, the properties may be given as an array with length equal the number of elements:
 ```
-o.seed_elements(lon=4.3, lat=60, time=datetime(2015,4,3,6,0,0))
-```
+>>> from numpy import random
+>>> density = random.uniform(880, 920, 100)
+>>> o.seed_elements(lon=4.3, lat=60, number=100, radius=1000, density=density, time=time=reader_norkyst.start_time)```
+
+The properties of the seeded elements may be displayed with:
+```>>> o.elements_scheduled```
+
+Run the script [example_seed_demonstration.py](https://github.com/knutfrode/opendrift/blob/master/example_seed_demonstration.py) for a demonstration of various ways to seed elements.
 
 
-Run the script [example_seed_demonstration.py](https://github.com/knutfrode/opendrift/blob/master/example_seed_demonstration.py) or [relative](master/example_seed_demonstration.py) for a demonstration of various ways to seed elements.
+### 4. Start the model run
 
-### 4. Call "o.run()" to start the model run:
 The following tasks are performed iteratively with a given time step:
   * use readers to retrieve environment data
   * update/propagate particles
