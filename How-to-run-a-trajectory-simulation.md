@@ -192,7 +192,7 @@ The duration of the simulation may be specified by providing one (and only one) 
 The output may be saved to a file, if specifying ```outfile=<filename>```.
 Currently only one output format is supported: the [NetCDF CF convention on Trajectory data](http://cfconventions.org/cf-conventions/v1.6.0/cf-conventions.html#_trajectory_data). "Writers" for other output formats may be written, and stored in the subfolder **export**.
 
-By default, all element properties (posision (lon/lat/z), density etc) and all environment variables (current, wind etc) are saved to the file (and stored in an array ```o.history``` in memory, for plotting and analysis). To reduce the memory need and file size, one can either:
+By default, all element properties (position (lon/lat/z), density etc) and all environment variables (current, wind etc) are saved to the file, and are stored in an array ```o.history``` in memory for plotting and analysis. There are two ways to reduce the memory consumption and file size:
  * save only a subset of the variables/parameters as ```export_variables``` [list of strings]
  * save data only at a specified time interval by providing ```time_step_output``` [seconds, or timedelta]. time_step_output must be larger or equal than the calculaton time step, and must be an integer multiple of this.
 
@@ -209,9 +209,9 @@ The saved output may later be imported with the commands:
 ```
 
 During a model run, the following actions are performed repeatedly at the given calculation time step:
-  * Readers are called successively to retrieve all required environment variables, and interpolate onto the element positions.
-  * Element properties and positions are updated by the model specific function ```update()```
-  * Elements are deactivated if any required_variables are missing (and there is no fallback_value), or by any other reason as specified in the relevant ```update()``` function (e.g. stranding towards coast, or "evaporated").
+  1) Readers are called successively to retrieve all required environment variables, and interpolate onto the element positions.
+  2) Element properties and positions are updated by the model specific function ```update()```
+  3) Elements are deactivated if any required_variables are missing (and there is no fallback_value), or by any other reason as specified in the relevant ```update()``` function (e.g. stranding towards coast, or "evaporated").
 
 The run continues until one of the following conditions are met:
  * All elements have been deactivated
@@ -220,7 +220,7 @@ The run continues until one of the following conditions are met:
 
 ### 5. Plotting and analysing the results
 
-After the run(or after importing from a file), the status can be inspected:
+After the run (or after importing from a file), the status can be inspected:
 ```
 >>> print o
 ===========================
