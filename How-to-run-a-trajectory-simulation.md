@@ -8,6 +8,10 @@ The best way to get familiar with OpenDrift is to run and examine/edit the examp
 The first step is to decide which model to use, based on your application, and import this model into Python. All available models are stored in the subfolder **models**. The .py files in this folder (except files starting with test_***) are Python "modules", and they all contain a class which is a subclass of the generic class "OpenDriftSimulation"
 
 First make sure you are located within the main opendrift folder, or alternatively add this folder to your PYTHONPATH.
+The simplest and most basic model **OceanDrift** is suitable for passive tracers (substances floating with the ocean current) or objects at the ocean surface which may be subjection to an additional wind drag. The OceanDrift model may be imported with the command:
+```
+>>> from models.oceandrift import OceanDrift
+```
 E.g. for Search and Rescue applications, the Leeway model (class) may be imported with the command:
 ```
 >>> from models.leeway import Leeway
@@ -20,13 +24,15 @@ After importing a model (class), a simulation instance (object) is created by:
 ```
 >>> o = OpenOil(loglevel=0)
 ```
-The argument loglevel is optional, and 0 (debug) means that a lot of diagnostic information is displayed to the terminal during the run. Use a value of 20 to get only a minimum of information, or a value of 50 for no output at all.
+The argument loglevel is optional, and 0 (debug mode) means that a lot of diagnostic information is displayed to the terminal during the run. This may be useful if something goes wrong. Use a value of 20 to get only a minimum of information, or a value of 50 for no output at all.
 
 The current implementation of the "OpenOil" module is shown [here](https://github.com/knutfrode/opendrift/blob/master/models/openoil.py).
 
-This model uses particle type "Oil", which has specific properties defined.
-Any "model" contains at least the function "update()" which updates positions/properties of particles (added by "seeder") using environmental data (provided by some "readers").
-The "model" does not need to worry about map projections, vector orientations, how data are obtained, etc - it will focus on the physical/chemical processes only.
+This model uses the particle type **Oil** (subclass of [LagrangianArray](https://github.com/knutfrode/opendrift/blob/master/elements/elements.py)), which has specific properties defined.
+
+Any **model** contains at least the function **update()** which updates positions/properties of particles (added when seeding, see below) using environmental data (wind, current, temperature...) provided by some **readers** (below).
+A specific model implementation does not need to worry about map projections, vector orientations, how data are obtained, etc - it will focus on the advection/physical/chemical processes only.
+
 With OpenDrift it is fairly easy to [make your own model/class](https://github.com/knutfrode/opendrift/wiki/How-to-write-a-new-module) by simply defining element properties and an update function to describe the desired advection and other processes.
 
 ### 2. import and add **readers** which can provide the variables needed by the model (to update particle properties)
