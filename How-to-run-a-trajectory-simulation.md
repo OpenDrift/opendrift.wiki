@@ -108,7 +108,7 @@ It is necessary to add readers for all required variables, unless they have been
  'sea_surface_wave_significant_height': 0, 'x_sea_water_velocity': 0,
  'sea_surface_wave_to_direction': 0, 'x_wind': 0}
 ```
-The fallback values will also be used for elements which move out of the coverage of a reader in space or time, if there is no other readers which provides the given variable.
+The fallback values will also be used for elements which move out of the coverage of a reader in space or time, if there is no other readers which provides the given variable. In the above example, all required_variables have also been given a default value (0). It is thus possible to run a simulation without providing any readers, but elements will then also not move.
 
 Most applications will need a landmask, for stranding towards a coastline. A high resolution landmask may e.g. be taken from the Python Basemap library (GSHHS coastline), which is available through a dedicated Reader class:
 ```
