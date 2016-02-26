@@ -293,7 +293,7 @@ Green stars mark initial (seeding) positions, and blue elements are still active
 
 An animation comparing two runs is obtained by:
 ```
-o.animation(compare=o2, legend=['Current + 3 % wind drift', 'Current only'])
+>>> o.animation(compare=o2, legend=['Current + 3 % wind drift', 'Current only'])
 ```
 
 where o2 is another simulation object (or filename of saved run). The legend items correspond to the first (o) and second (o2) simulations.
