@@ -128,6 +128,8 @@ When later running a simulation, the readers will first read data from file/URL,
 This method will interpolate/extrapolate to fill holes in the data blocks, but takes significantly longer time.
 See the module [interpolation.py](https://github.com/knutfrode/opendrift/blob/master/readers/interpolation.py) for the implementation of the various horizontal and vertical interpolation methods.
 
+Readers also take care of reprojecting from their native map projection to a common projection (as different readers may have different projection). This allows OpenDrift to use raw output from ocean/wave/atmosphere models, without the need to preprocess large amounts of data. Vectors (wind, current) are also rotated to the common grid. By default, the common grid is taken from the first added reader, so that data from this reader must not be reprojected/rotated.
+
 ### 3. Seeding elements
 
 Before starting a model run, some elements must be seeded (released).
