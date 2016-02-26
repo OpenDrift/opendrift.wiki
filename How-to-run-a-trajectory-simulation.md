@@ -216,8 +216,8 @@ The duration of the simulation may be specified by providing one (and only one) 
 
 The output may be saved to a file, if specifying ```outfile=<filename>```.
 Currently only one output format is supported: the [NetCDF CF convention on Trajectory data](http://cfconventions.org/cf-conventions/v1.6.0/cf-conventions.html#_trajectory_data).
-A sample output NetCDF file is available [here](https://dl.dropboxusercontent.com/s/qcsyqh5eyazyo1h/openoil.nc)
-"Writers" for other output formats must be stored in the subfolder **export**.
+A sample output NetCDF file is available [here](https://dl.dropboxusercontent.com/s/qcsyqh5eyazyo1h/openoil.nc). 
+It is possible to make "writers" for other output formats, and these must be stored in the subfolder **export**.
 
 By default, all element properties (position (lon/lat/z), density etc) and all environment variables (current, wind etc) are saved to the file, and are stored in an array ```o.history``` in memory for plotting and analysis. There are two ways to reduce the memory consumption and file size:
  * save only a subset of the variables/parameters as ```export_variables``` [list of strings]
