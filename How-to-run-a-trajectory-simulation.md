@@ -289,11 +289,9 @@ which will color lines according to depth (z):
 
 Green stars mark initial (seeding) positions, and blue elements are still active at end of simulation.
 
-Typing "o.animation()" will show an animation of the last run.
+```o.animation()``` will show an animation of the last run.
 
-Specific models may define specific plotting functions.
-
-One example is ```OpenOil.plot_oil_budget()``` which plots the oil mass budget of a simulation.
+Specific models may define specific plotting functions. One example is ```OpenOil.plot_oil_budget()``` which plots the oil mass budget of a simulation.
 
 The examples example_codegg.py and example_oil3d_verticalmixing.py demonstrate the function plot_vertical_distribution() to show a histogram of the element depths, with an interactive time slider.
 
