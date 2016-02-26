@@ -173,11 +173,11 @@ If time is also given as a two element list (of datetime objects), elements are 
                     time=[norkyst.start_time, norkyst.start_time+timedelta(hours=5)])
 ```
 
-Specific OpenDrift models may have additional seed-functions. E.g. OpenOil contains a function (seed_from_gml) to seed from a GML-file created from satellite detected oil slicks. The Leeway model overloads the generic seed_elements since it needs to read some object properties from a text-file.
-
-Run the script [example_seed_demonstration.py](https://github.com/knutfrode/opendrift/blob/master/example_seed_demonstration.py) for a demonstration of various ways to seed elements.
+Specific OpenDrift models may have additional seed-functions. E.g. OpenOil contains a function (seed_from_gml) to seed oil elements within contours from satellite detected oil slicks read from a GML-file. The Leeway model overloads the generic seed_elements function since it needs to read some object properties from a text-file.
 
 The seed functions may also be called repeatedly before starting the simulation, try [example_grid_time.py](https://github.com/knutfrode/opendrift/blob/master/example_grid_time.py) for an example of this.
+
+Run the script [example_seed_demonstration.py](https://github.com/knutfrode/opendrift/blob/master/example_seed_demonstration.py) for a demonstration of various ways to seed elements.
 
 ### 4. Configuration
 
