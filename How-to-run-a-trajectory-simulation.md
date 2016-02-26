@@ -42,12 +42,12 @@ Different reader classes exist for different file types. E.g. for data following
 ```
 A Reader instance may then be created to obtain data from a local file:
 ```
-reader_norkyst = reader_netCDF_CF_generic.Reader('norkyst800_16Nov2015.nc')
+>>> reader_norkyst = reader_netCDF_CF_generic.Reader('norkyst800_16Nov2015.nc')
 ```
 To generate a reader for data on a Thredds server (here the same reader class may be used, as files are still CF-compliant):
 ```
-reader_arctic20 = reader_netCDF_CF_generic.Reader(
-  'http://thredds.met.no/thredds/dodsC/sea/arctic20km/1h/aggregate_be')
+>>> reader_arctic20 = reader_netCDF_CF_generic.Reader(
+      'http://thredds.met.no/thredds/dodsC/sea/arctic20km/1h/aggregate_be')
 ```
 
 The reader can be inspected with
@@ -80,7 +80,7 @@ Variables:
 ===========================
 
 ```
-The suitability of a file or URL may also be tested from the command line:
+The suitability of a file or URL may also be tested from the Linux/DOS command line:
 
 ```
 $ ./scripts/readerinfo.py <filename/URL>
@@ -117,7 +117,7 @@ The longitude-latitude boundaries of the basemap reader should cover the area wh
 
 After Readers are created, they must be added to the model instance:
 ```
-o.add_reader([reader_basemap, reader_norkyst, reader_arctic20])
+>>> o.add_reader([reader_basemap, reader_norkyst, reader_arctic20])
 ```
 The order will decide if several readers provide the same variable. In the above example, current will be obtained from the Reader **reader_norkyst** whenever possible, or else from the Reader **reader_arctic**. The landmask will be taken from the basemap reader since this is listed first, even if the other readers would also contain a landmask (e.g. a coarse raster used by the ocean model).
 
@@ -160,14 +160,14 @@ The properties of the seeded elements may be displayed with:
 
 Elements may be seeded along a line (or cone) between two points by specifying ```cone=True```. lon and lat must then be two element arrays, indicating start and end points. An uncertainty radius may also be given as a two element array, thus tracing out a cone (where a line is a special case with same radius at both ends):
 ```
-o.seed_elements(lon=[4, 4.8], lat=[60, 61], number=1000, radius=[0, 5000],
-                cone=True, time=reader_norkyst.start_time)
+>>> o.seed_elements(lon=[4, 4.8], lat=[60, 61], number=1000, radius=[0, 5000],
+                    cone=True, time=reader_norkyst.start_time)
 ```
 
 If time is also given as a two element list (of datetime objects), elements are seeded linearly in time (here over a 5 hour interval):
 ```
-o.seed_elements(lon=[4, 4.8], lat=[60, 61], number=1000, radius=[0, 5000], cone=True,
-                time=[norkyst.start_time, norkyst.start_time+timedelta(hours=5)])
+>>> o.seed_elements(lon=[4, 4.8], lat=[60, 61], number=1000, radius=[0, 5000], cone=True,
+                    time=[norkyst.start_time, norkyst.start_time+timedelta(hours=5)])
 ```
 
 Specific OpenDrift models may have additional seed-functions. E.g. OpenOil contains a function (seed_from_gml) to seed from a GML-file created from satellite detected oil slicks. The Leeway model overloads the generic seed_elements since it needs to read some object properties from a text-file.
@@ -289,7 +289,7 @@ which will color lines according to depth (z):
 
 Green stars mark initial (seeding) positions, and blue elements are still active at end of simulation.
 
-```o.animation()``` will show an animation of the last run.
+```>>> o.animation()``` will show an animation of the last run.
 
 Specific models may define specific plotting functions. One example is ```OpenOil.plot_oil_budget()``` which plots the oil mass budget of a simulation.
 
