@@ -105,7 +105,7 @@ It is necessary to add readers for all required variables, unless they have been
 ```
 The fallback values will also be used for elements which move out of the coverage of a reader in space and time, if there is no other readers which provides the given variable.
 
-Most applications will need a landmask, for stranding towards a coastline. A landmask may e.g. be taken from the Python Basemap library (GSHHS coastline), which is available through a dedicated Reader class:
+Most applications will need a landmask, for stranding towards a coastline. A high resolution landmask may e.g. be taken from the Python Basemap library (GSHHS coastline), which is available through a dedicated Reader class:
 ```
 >>> from readers import reader_basemap_landmask
 >>> reader_basemap = reader_basemap_landmask.Reader(
@@ -113,7 +113,7 @@ Most applications will need a landmask, for stranding towards a coastline. A lan
                        urcrnrlon=8, urcrnrlat=63,
                        resolution='h', projection='merc')
 ```
-The longitude-latitude boundaries of the basemap reader should cover the area where the elements could possibly be advected during the run.
+The longitude-latitude boundaries of the basemap reader should cover the area where the elements could possibly be advected during the run. The resolution may be either 'f' (full, but may take several seconds to generate), 'h' (high), 'i' (intermediate), 'l' (low) 'c' (crude). Use coarser coastline if covering a larger area, and vice versa.
 
 After Readers are created, they must be added to the model instance:
 ```
