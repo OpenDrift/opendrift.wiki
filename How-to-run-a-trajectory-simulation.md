@@ -324,7 +324,7 @@ An animation comparing two runs is obtained by:
 where o2 is another simulation object (or filename of saved simulation). The legend items correspond to the first (o) and second (o2) simulations. The two runs must have identical time steps and start time.
 
 The animation may be saved to file if providing the keyword ```filename```. Supported output is animated GIF (if file suffix is .gif, and if imagemagick is available) or otherwise mp4 (file suffix .mp4).
-The quality of mp4-files is quite low with older versions of Matplotlib, as bitrate may not be set manually. With newer versions of Matplotlib, the animate function might need some updates to work properly (please [report](https://github.com/knutfrode/opendrift/issues) any errors).
+The quality of mp4-files is quite low with older versions of Matplotlib, as bitrate may not be set manually. With newer versions of Matplotlib, the animate function might however need some updates to work properly (please [report](https://github.com/knutfrode/opendrift/issues) any errors).
 
 Specific models may define specific plotting functions. One example is ```OpenOil.plot_oil_budget()``` which plots the oil mass budget of a simulation.
 The examples example_codegg.py and example_oil3d_verticalmixing.py demonstrate the function plot_vertical_distribution() to show a histogram of the element depths, with an interactive time slider.
