@@ -135,6 +135,16 @@ See the module [interpolation.py](https://github.com/knutfrode/opendrift/blob/ma
 
 Readers also take care of reprojecting all data from their native map projection to a common projection, which is generally necessary as different readers may have different projection. This allows OpenDrift to use raw output from ocean/wave/atmosphere models, without the need to preprocess large amounts of data. Vectors (wind, current) are also rotated to the common calculation projection. By default, the common projection is taken from the first added reader, so that data from this reader must not be reprojected/rotated.
 
+In addition to providing variables interpolated to the element positions, readers may also provide vertical profiles (e.g. from a 3D ocean model) at the positions of all elements, if ```required_profiles``` has been specified in the model. E.g. from the model [pelagicegg](https://github.com/knutfrode/opendrift/blob/master/models/pelagicegg.py#L82):
+```
+required_profiles = ['sea_water_temperature',
+                     'sea_water_salinity',
+                     'ocean_vertical_diffusivity']
+required_profiles_z_range = [-120, 0]  # The depth range (in m) which
+                                       # profiles shall cover
+```
+Vertical profiles may be used by the model (```update()``` function) to calculate vertical mixing. See [example_codegg.py](https://github.com/knutfrode/opendrift/blob/master/example_codegg.py) for a demonstration.
+
 ### 3. Seeding elements
 
 Before starting a model run, some elements must be seeded (released).
