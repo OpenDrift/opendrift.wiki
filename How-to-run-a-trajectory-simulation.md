@@ -221,7 +221,7 @@ It is possible to make "writers" for other output formats, and these must be sto
 
 By default, all element properties (position (lon/lat/z), density etc) and all environment variables (current, wind etc) are saved to the file, and are stored in an array ```o.history``` in memory for plotting and analysis. There are two ways to reduce the memory consumption and file size:
  * save only a subset of the variables/parameters as ```export_variables``` [list of strings]
- * save data only at a specified time interval by providing ```time_step_output``` [seconds, or timedelta]. time_step_output must be larger or equal than the calculaton time step, and must be an integer multiple of this.
+ * save data only at a specified time interval by providing ```time_step_output``` [seconds, or timedelta]. time_step_output must be larger or equal to the calculation time step, and must be an integer multiple of this.
 
 The following call will run a simulation from the first seeding time until the end of the reader_norkyst reader (current data) with a calculation time step of 15 minutes, but output (saved) only every hour. The properties 'density' and 'water_content' are saved to the file 'openoil.nc' (in addition to the obligatory element properties 'lon' and 'lat', and the internal parameters 'ID' and 'status')
 ```
