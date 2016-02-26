@@ -87,6 +87,11 @@ $ ./scripts/readerinfo.py <filename/URL>
 ```
 Adding the option -p to the above command will also plot the geographical coverage. From Python the same plot can be obtained with the command ```reader_arctic20.plot()```
 
+The coverage of the NorKyst model data on the met.no Thredds server may e.g. be plotted with the following command:
+```
+$ ./scripts/readerinfo.py http://thredds.met.no/thredds/dodsC/sea/norkyst800m/1h/aggregate_be -p
+```
+![](https://www.dropbox.com/s/wb1ztfct47eooy0/norkyst_coverage.png?raw=1)
 
 The variables (e.g. wind, current...) required by a specific model are given in the list "required_variables" in the model class implementation, and may be listed by:
 ```
