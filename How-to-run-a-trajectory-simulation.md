@@ -280,11 +280,11 @@ Time spent:
 
 A map showing the trajectories is plotted with the command ```o.plot()```
 
-The trajectories may be colored by eny of the element properties by giving the keyword linecolor to the plot function, e.g.
+The trajectories may be colored by any of the element properties by giving the keyword linecolor to the plot function, e.g.
 ```
 >>> o.plot(linecolor='z')
 ```
-Which will color lines according to depth (z):
+which will color lines according to depth (z):
 ![](https://dl.dropboxusercontent.com/s/3bncjqcgh1s4dn1/OpenDrift_linecolorZ.png)
 
 Green stars mark initial (seeding) positions, and blue elements are still active at end of simulation.
