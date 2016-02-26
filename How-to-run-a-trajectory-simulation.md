@@ -168,7 +168,8 @@ Elements may be seeded along a line (or cone) between two points by specifying `
 
 If time is also given as a two element list (of datetime objects), elements are seeded linearly in time (here over a 5 hour interval):
 ```
->>> o.seed_elements(lon=[4, 4.8], lat=[60, 61], number=1000, radius=[0, 5000], cone=True,
+>>> o.seed_elements(lon=[4, 4.8], lat=[60, 61],
+                    number=1000, radius=[0, 5000], cone=True,
                     time=[norkyst.start_time, norkyst.start_time+timedelta(hours=5)])
 ```
 
