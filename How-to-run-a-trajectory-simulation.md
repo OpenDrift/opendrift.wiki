@@ -291,6 +291,11 @@ Green stars mark initial (seeding) positions, and blue elements are still active
 
 ```>>> o.animation()``` will show an animation of the last run.
 
+An animation comparing two runs is obtained by:
+```o.animation(compare=o2, legend=['Current + 3 % wind drift', 'Current only'])```
+ where o2 is another simulation object (or filename of saved run). The legend items correspond to the first (o) and second (o2) simulations.
+The animation may be saved to file if providing the keyword ```filename```. Supported output is animated GIF (if file suffix is .gif, and if imagemagick is available) or otherwise mp4 (file suffix .mp4). The quality of mp4-files is quite low with older versions of matplotlib, as bitrate keyword is not available. With newer versions of Matlotlib, the animate function might need some update (please [report](https://github.com/knutfrode/opendrift/issues) any errors).
+
 Specific models may define specific plotting functions. One example is ```OpenOil.plot_oil_budget()``` which plots the oil mass budget of a simulation.
 
 The examples example_codegg.py and example_oil3d_verticalmixing.py demonstrate the function plot_vertical_distribution() to show a histogram of the element depths, with an interactive time slider.
