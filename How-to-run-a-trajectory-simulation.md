@@ -292,6 +292,13 @@ which will color lines according to depth (z):
 
 Green stars mark initial (seeding) positions, and blue elements are still active at end of simulation.
 
+A variable field from any of the readers may be used as background to the plot by providing the variable name as the keyword string ```background```. Vector fields (winds, current) may also be plotted by giving the x- and y-components in a two element list:
+```
+>>> o.plot(background=['x_sea_water_velocity', 'y_sea_water_velocity'])
+```
+This may be useful for visualising where the model (reader) eventually may be missing data (white areas on the plot below).
+![](https://www.dropbox.com/s/91pco06cwkuhtyp/OpenDrift_background.png?raw=1)
+
 ```>>> o.animation()``` will show an animation of the last run.
 
 An animation comparing two runs is obtained by:
