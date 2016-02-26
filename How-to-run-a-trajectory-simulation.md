@@ -95,7 +95,7 @@ readerinfo.py http://thredds.met.no/thredds/dodsC/sea/norkyst800m/1h/aggregate_b
 
 The variables (e.g. wind, current...) required by a specific model are given in the list "required_variables" in the model class implementation, and may be listed by:
 ```
->>> o.required_variables
+>>> print OpenOil.required_variables
 ['x_sea_water_velocity', 'y_sea_water_velocity',
  'sea_surface_wave_significant_height', 'sea_surface_wave_to_direction',
  'sea_ice_area_fraction', 'x_wind', 'y_wind', 'land_binary_mask']
@@ -103,7 +103,7 @@ The variables (e.g. wind, current...) required by a specific model are given in 
 Variable names follow the CF-convention, ensuring that any reader may be used by any model, although developed independently.
 It is necessary to add readers for all required variables, unless they have been given a fallback (default) value:
 ```
->>> o.fallback_values
+>>> print OpenOil.fallback_values
 {'y_wind': 0, 'sea_ice_area_fraction': 0, 'y_sea_water_velocity': 0,
  'sea_surface_wave_significant_height': 0, 'x_sea_water_velocity': 0,
  'sea_surface_wave_to_direction': 0, 'x_wind': 0}
