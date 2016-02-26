@@ -113,7 +113,7 @@ Most applications will need a landmask, for stranding towards a coastline. A hig
                        urcrnrlon=8, urcrnrlat=63,
                        resolution='h', projection='merc')
 ```
-The longitude-latitude boundaries of the basemap reader should cover the area where the elements could possibly be advected during the run. The resolution may be either 'f' (full, but may take several seconds to generate), 'h' (high), 'i' (intermediate), 'l' (low) 'c' (crude). Use coarser coastline if covering a larger area, and vice versa.
+The longitude-latitude boundaries of the basemap reader should cover the area where the elements could possibly be advected during the run. The resolution may be either 'f' (full, but may take several seconds to generate), 'h' (high), 'i' (intermediate), 'l' (low) or 'c' (crude). Use coarser coastline if covering a larger area, and vice versa.
 
 After Readers are created, they must be added to the model instance:
 ```
