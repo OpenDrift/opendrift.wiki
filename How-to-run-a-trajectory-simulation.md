@@ -95,7 +95,7 @@ The variables (e.g. wind, current...) required by a specific model are given in 
  'sea_surface_wave_significant_height', 'sea_surface_wave_to_direction',
  'sea_ice_area_fraction', 'x_wind', 'y_wind', 'land_binary_mask']
 ```
-
+Variable names follow the CF-convention, ensuring that any reader may be used by any model, although developed independently.
 It is necessary to add readers for all required variables, unless they have been given a fallback (default) value:
 ```
 >>> o.fallback_values
