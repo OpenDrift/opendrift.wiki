@@ -314,7 +314,7 @@ A variable field from any of the readers may be used as background to the plot b
 This may be useful for visualising where the model (reader) eventually may be missing data (white areas on the plot below). Note that the "holes" may be filled/interpolated by setting the reader interpolation to 'linearND' (see above).
 ![](https://www.dropbox.com/s/91pco06cwkuhtyp/OpenDrift_background.png?raw=1)
 
-```>>> o.animation()``` will show an animation of the last run. You might need to install [ffmpeg](https://ffmpeg.org/download.html) or [mencoder](http://www.mplayerhq.hu/design7/dload.html) for this to work, if not already available on your system.
+```>>> o.animation()``` will show an animation of the last run.
 
 An animation comparing two runs is obtained by:
 ```
@@ -323,7 +323,7 @@ An animation comparing two runs is obtained by:
 
 where o2 is another simulation object (or filename of saved simulation). The legend items correspond to the first (o) and second (o2) simulations. The two runs must have identical time steps and start time.
 
-The animation may be saved to file if providing the keyword ```filename```. Supported output is animated GIF (if file suffix is .gif, and if imagemagick is available) or otherwise mp4 (file suffix .mp4).
+The animation may be saved to file if providing the keyword ```filename```. Supported output is animated GIF (if file suffix is .gif, and if imagemagick is available) or otherwise mp4 (file suffix .mp4). For mp4 you might need to install [ffmpeg](https://ffmpeg.org/download.html) or [mencoder](http://www.mplayerhq.hu/design7/dload.html) if not already available on your system.
 The quality of mp4-files is quite low with older versions of Matplotlib, as bitrate may not be set manually. With newer versions of Matplotlib, the animate function might however need some updates to work properly (please [report](https://github.com/knutfrode/opendrift/issues) any errors).
 When exporting animation to mp4, an additional parameter ```fps``` may be provided to specify the number of frames per seconds (speed of animation), default is 20 frames/second.
 
