@@ -314,7 +314,7 @@ A variable field from any of the readers may be used as background to the plot b
 This may be useful for visualising where the model (reader) eventually may be missing data (white areas on the plot below). Note that the "holes" may be filled/interpolated by setting the reader interpolation to 'linearND' (see above).
 ![](https://www.dropbox.com/s/91pco06cwkuhtyp/OpenDrift_background.png?raw=1)
 
-```>>> o.animation()``` will show an animation of the last run.
+```>>> o.animation()``` will show an animation of the last run. You might need to install [ffmpeg](https://ffmpeg.org/download.html) first.
 
 An animation comparing two runs is obtained by:
 ```
