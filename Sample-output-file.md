@@ -5,7 +5,7 @@ Here is a plot of this sample:
 
 Contents as given by "ncdump -h":
 
-    netcdf openoil_sample_output {
+>    netcdf openoil_sample_output {
 dimensions:
     trajectory = 100 ;
     time = 56 ;
