@@ -22,7 +22,7 @@ As GitHub wiki does not support wide tables, here is a separate table with addit
 Model | Other processes  | Purpose/comment
 --- | --- | --- |
 **OceanDrift** | None | Basic model for e.g. drifters|
-**OpenOil** | Oil weathering (evaporation, emulsification, presently very simple, to be improved) | 2D oil model|
+**OpenOil** | Oil weathering (evaporation and emulsification, but presently very simple, to be improved) | 2D oil model|
 **OpenOil3D** | Oil weathering | 3D oil model|
-**Leeway** | jibing (shifting orientation) 4% probability | Search and rescue |
-**PelagicEgg** | Biological behaviour | Fish eggs |
+**Leeway** | Jibing (shifting orientation) 4% probability per hour | Search and rescue |
+**PelagicEgg** | Biological behaviour (TBD)| Fish eggs |
