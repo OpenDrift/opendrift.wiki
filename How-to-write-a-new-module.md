@@ -9,6 +9,22 @@ A purpose specific trajectory model is made by subclassing **OpenDriftSimulation
 The method **update()** will in principle do three different things, regardless of the specific application:
 
 ### 1. Moving elements
+
+The positions of elements are stored as the element properties ```longitude``` and ```latitude```. These properties might in principle be modified directly within the update() method, however, it is both safer and simpler to rather use the built in convenience methods, such as
+
+    self.update_positions(x_velocity, y_velocity)
+
+This method takes care of e.g. rotation of vectors from the specific x-y coordinate system of the simulation (Pyproj projection) to determine the correct update of the position (longitude and latitude), also taking the simulation time_step into account.
+The ```x_velocity``` and ```y_velocity``` might be any velocity provided by the readers (currents, wind, stokes drift...) possibly scaled by the model application (e.g. 0.02 times the wind, which is often used for wind drift at ocean surface).
+
+By inheritance, models may also reuse higher level advection methods inherited from their superclasses. E.g. the model [OceanDrift](https://github.com/knutfrode/opendrift/blob/master/models/oceandrift.py) uses very simple methods which takes care of everything needed for a correct and efficient advection:
+
+    # Simply move particles with ambient current
+    self.advect_ocean_current()
+
+    # Advect particles due to wind drag (according to specified wind_drift_factor)
+    self.advect_wind()
+
 ### 2. Modifying element properties
 ### 3. Deactivating elements
 
