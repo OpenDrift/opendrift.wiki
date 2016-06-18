@@ -25,6 +25,9 @@ By inheritance, models may also reuse higher level advection methods inherited f
     # Advect particles due to wind drag (according to specified wind_drift_factor)
     self.advect_wind()
 
+Notice that these (convenience) methods are inherited in the specific model [OceanDrift](https://github.com/knutfrode/opendrift/blob/master/models/oceandrift.py) from the generic model [OpenDrift](https://github.com/knutfrode/opendrift/blob/master/models/opendrift.py), which again inherits them from the helper class [PhysicsMethods](https://github.com/knutfrode/opendrift/blob/master/models/physics_methods.py).
+
+
 ### 2. Modifying element properties
 ### 3. Deactivating elements
 
