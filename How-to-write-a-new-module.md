@@ -30,7 +30,7 @@ The most common reason to deactivate elements, is that they have hit land ('stra
 All present modules check stranding in a very primitive way:
 
     self.deactivate_elements(self.environment.land_binary_mask == 1,
-                                reason='stranded')```
+                                reason='stranded')
 
 This method is simple and fast, but if the internal time step is large (e.g. several hours) elements may "jump far onto land", or even jump across small islands. A more sophisticated method would be to check if a line between previous and present position would intersect a coast contour. However as this may be very heavy for large number of elements, the present advice is rather to keep the internal time step at an hour or less, although the output_time_step may be larger, as described [here](https://github.com/knutfrode/opendrift/wiki/How-to-run-a-trajectory-simulation#5-running-the-model). 
 Due to internal caching (e.g. storing and reusing interpolators and blocks of data), it is often possible to run with a smaller internal time_step at little additional cost.
