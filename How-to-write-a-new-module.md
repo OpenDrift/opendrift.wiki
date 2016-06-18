@@ -14,7 +14,7 @@ The method **update()** will in principle do three different things, regardless 
 
 Deactivation of elements must always be done with the special class method ```deactivate_elements(indices, reason)```
 Elements may be deactivated for any reason as determined by the model developer, and an arbitrary text string is provided as explanation. E.g. if one want to deactivate all elements whose mass is below, say 0.5 kg:
-```>>> self.deactivate_elements(self.elements.mass < 0.5, reason='vanished')
+    self.deactivate_elements(self.elements.mass < 0.5, reason='vanished')
 
 ```self.elements.mass``` is a numpy array with one value per element/particle, and thus ```self.elements.mass < 0.5``` returns the indices of the elements for which the mass is below 0.5 kg (units are specified in element type declaration above).
 The text string ```reason``` serves as an explanation of why the element was deactivated, and is used e.g. for labeling figures and when analysing results. The element property ```status``` will be updated accordingly, as the element is deactivated. All elements have status 0 (integer) as default, meaning ```active```. Each time (in method **update()**) a new deactivation reason is used, the string (reason) is added to the list ```status_categories```. The list of deactivation reason is also added to the metadata in exported netCDF files, e.g:
