@@ -16,7 +16,7 @@ Surface Stokes Drift must be obtained from a wave model, whereas the depth depen
 
 Vertical entrainment, mixing and refloating is largely following [Tkalich and Chan (2003)](http://www.sciencedirect.com/science/article/pii/S0025326X02001789) and [Röhrs et al. (2014)](http://onlinelibrary.wiley.com/doi/10.4319/lo.2014.59.4.1213/abstract)
 
-All models are subclasses of [**OpenDrift**](https://github.com/knutfrode/opendrift/blob/master/models/opendrift.py), and inherits all core functionality from there. The OpenDrift class itself has no specification of advection or other processes, and can thus not be used directly.
+All models are subclasses of [**OpenDrift**](https://github.com/knutfrode/opendrift/blob/master/models/opendrift.py), or [**OpenDrift3D**](https://github.com/knutfrode/opendrift/blob/master/models/opendrift3D.py) and inherits all core functionality from there. The OpenDrift class itself has no specification of advection or other processes, and can thus not be used directly.
 
 ***
 As GitHub wiki does not support wide tables, here is a separate table with additional comments:
