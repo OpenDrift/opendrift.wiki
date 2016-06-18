@@ -37,4 +37,4 @@ Due to internal caching (e.g. storing and reusing interpolators and blocks of da
 
 ***
 
-The best way to get started in developing a new model, is to copy and modify an existing working model/module (e.g. [openoil](https://github.com/knutfrode/opendrift/blob/master/models/openoil.py)) or look at the [model_template](https://github.com/knutfrode/opendrift/blob/master/models/model_template.py) which contains instructions/comments.
+The best way to get started in developing a new model, is to copy and modify an existing working model/module (e.g. [oceandrift](https://github.com/knutfrode/opendrift/blob/master/models/oceandrift.py)) or look at the [model_template](https://github.com/knutfrode/opendrift/blob/master/models/model_template.py) which contains instructions/comments.
