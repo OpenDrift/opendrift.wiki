@@ -4,11 +4,11 @@ The table below shows an overview of the advection processes within the main mod
 
 Model | Move with currents | Wind drift | Stokes drift  |  Vertical motion |
 --- | --- | --- | --- | --- | --- | --- |
-**OceanDrift** | yes | yes (optional wind_drift_factor) | no | no |
-**OpenOil** | yes | yes (optional wind_drift_factor) | no | no |
-**OpenOil3D** | yes | yes (optional wind_drift_factor) | yes | wave entrainment, turbulence, buoyancy| 
-**Leeway** | yes | yes, at an angle. category-based empirical empirical wind_drift_factor | no (included in wind drift) | no | 
-**PelagicEgg** | yes | no | yes | turbulence, buoyancy | 
+[**OceanDrift**](https://github.com/knutfrode/opendrift/blob/master/models/oceandrift.py) | yes | yes (optional wind_drift_factor) | no | no |
+[**OpenOil**](https://github.com/knutfrode/opendrift/blob/master/models/openoil.py) | yes | yes (optional wind_drift_factor) | no | no |
+[**OpenOil3D**](https://github.com/knutfrode/opendrift/blob/master/models/openoil3D.py) | yes | yes (optional wind_drift_factor) | yes | wave entrainment, turbulence, buoyancy| 
+[**Leeway**](https://github.com/knutfrode/opendrift/blob/master/models/leeway.py) | yes | yes, at an angle. category-based empirical empirical wind_drift_factor | no (included in wind drift) | no | 
+[**PelagicEgg**](https://github.com/knutfrode/opendrift/blob/master/models/pelagicegg.py) | yes | no | yes | turbulence, buoyancy | 
 
 Direct wind drift is only applied to elements/particles at the very surface. Elements may be seeded with a user defined property ```wind_drift_factor``` (default is typically 0.02, i.e. 2%) which determines the fraction of wind speed at which elements will be advected.
 
