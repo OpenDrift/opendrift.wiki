@@ -10,7 +10,7 @@ The method **update()** will in principle do three different things, regardless 
 
 ### 1. Moving elements
 
-The positions of elements are stored as the element properties ```longitude``` and ```latitude```. These properties might in principle be modified directly within the update() method, however, it is both safer and simpler to rather use the built in convenience methods, such as
+The positions of elements are stored as the element properties ```longitude``` and ```latitude``` with units of degrees, as well as the vertical coordinate ```z``` with units of meters, negative in the ocean. These properties might in principle be modified directly within the update() method, however, it is both safer and simpler to rather use the built in convenience methods, such as
 
     self.update_positions(x_velocity, y_velocity)
 
@@ -26,9 +26,21 @@ By inheritance, models may also reuse higher level advection methods inherited f
     self.advect_wind()
 
 Notice that these (convenience) methods are inherited in the specific model [OceanDrift](https://github.com/knutfrode/opendrift/blob/master/models/oceandrift.py) from the generic model [OpenDrift](https://github.com/knutfrode/opendrift/blob/master/models/opendrift.py), which again inherits them from the helper class [PhysicsMethods](https://github.com/knutfrode/opendrift/blob/master/models/physics_methods.py).
-
+Reusing functionality by inheritance makes it simpler and faster to develop and maintain new models and functionality.
+The vertical coordinate (z) is modified e.g. by turbulence scheme [in 3D models](https://github.com/knutfrode/opendrift/wiki/How-to-choose-which-model-to-use).
 
 ### 2. Modifying element properties
+
+Element properties may be modified freely and directly within the method **update()**. The main "resources" available are the Python recarrays:
+ * ```self.elements``` which has any element properties (mass, length, orientation, age...) as attributes, and
+ * ```self.environment``` which has any environment variables (x_wind, y_wind, sea_water_temperature) as attributes.
+
+E.g. if one (for some reason) would like to set the length of the elements equal to half of the seawater temperature:
+
+    self.elements.length = self.environment.sea_water_temperature / 2
+
+Inheritance is also used for modifying properties, e.g. [OpenOil3D](https://github.com/knutfrode/opendrift/blob/master/models/openoil3d.py) which inherits the full oil weathering from [OpenOil](https://github.com/knutfrode/opendrift/blob/master/models/openoil.py), and simply calls the method self.oil_weathering() within its own **update()** method (in addition to the vertical advection not found in the 3D version OpenOil).
+
 ### 3. Deactivating elements
 
 Deactivation of elements must always be done with the special class method ```deactivate_elements(indices, reason)```
