@@ -67,7 +67,7 @@ This method is simple and fast, but if the internal time step is large (e.g. sev
 A more sophisticated method would be to check if a line between previous and present position would intersect a coast contour, however, this has not yet been implemented. Also, as this may be very heavy for large number of elements, the present advice is rather to keep the internal time step at an hour or less, although the output_time_step may be larger, as described [here](https://github.com/knutfrode/opendrift/wiki/How-to-run-a-trajectory-simulation#5-running-the-model). 
 Due to internal caching (e.g. storing and reusing interpolators and blocks of data), it is often possible to run a simulation with a smaller internal time_step at little additional cost.
 
-It might also sometimes be desirable to not deactivate elements hitting lang, but rather keep elements at shore until they are possibly advected offshore again. Please contact knutfd@met.no if any such specific behaviour is desired.
+It might also sometimes be desirable to not deactivate elements hitting lang, but rather keep elements at shore (previous position) until they are possibly advected offshore again. Please contact knutfd@met.no if any such specific behaviour is desired.
 ***
 
 The best way to get started in developing a new model, is to copy and modify an existing working model/module (e.g. [oceandrift](https://github.com/knutfrode/opendrift/blob/master/models/oceandrift.py)) or look at the [model_template](https://github.com/knutfrode/opendrift/blob/master/models/model_template.py) which contains instructions/comments.
