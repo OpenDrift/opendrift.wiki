@@ -1,4 +1,4 @@
-The main class of the OpenDrift framework is the "OpenDriftSimulation" class in the module "openDriftSimulation.py", stored in the folder "models".
+The main class of the OpenDrift framework is the **OpenDriftSimulation** class in the module [openDriftSimulation.py](https://github.com/knutfrode/opendrift/blob/master/models/opendrift.py), stored in the folder [models](https://github.com/knutfrode/opendrift/blob/master/models/).
 
 A purpose specific trajectory model is made by subclassing "OpenDriftSimulation", mainly by:
 * defining (or importing/reusing) a particle/element type (e.g. oil particle, larvae particle...) with its properties.
