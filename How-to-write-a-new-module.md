@@ -12,7 +12,28 @@ The method **update()** will in principle do three different things, regardless 
 ### 2. Modifying element properties
 ### 3. Deactivating elements
 
+Deactivation of elements must always be done with the special class method ```deactivate_elements(indices, reason)```
+Elements may be deactivated for any reason as determined by the model developer, and an arbitrary text string is provided as explanation. E.g. if one want to deactivate all elements whose mass is below, say 0.5 kg:
+```>>> self.deactivate_elements(self.elements.mass < 0.5, reason='vanished')
+
+```self.elements.mass``` is a numpy array with one value per element/particle, and thus ```self.elements.mass < 0.5``` returns the indices of the elements for which the mass is below 0.5 kg (units are specified in element type declaration above).
+The text string ```reason``` serves as an explanation of why the element was deactivated, and is used e.g. for labeling figures and when analysing results. The element property ```status``` will be updated accordingly, as the element is deactivated. All elements have status 0 (integer) as default, meaning ```active```. Each time (in method **update()**) a new deactivation reason is used, the string (reason) is added to the list ```status_categories```. The list of deactivation reason is also added to the metadata in exported netCDF files, e.g:
+
+    int status(trajectory, time) ;
+		    status:flag_values = 0, 1, 2 ;
+		    status:flag_meanings = "active evaporated stranded" ;
+
+where one can see that elements have been deactivated for two different reasons ('evaporated' **1**, and 'stranded' **2**).
+
+The most common reason to deactivate elements, is that they have hit land ('stranded'). To check if elements have hit land, a landmask must be provided by one of the readers, and provided e.g. as the environment variable ```land_binary_mask```.
+All present modules check stranding in a very primitive way:
+
+    self.deactivate_elements(self.environment.land_binary_mask == 1,
+                                reason='stranded')```
+
+This method is simple and fast, but if the internal time step is large (e.g. several hours) elements may "jump far onto land", or even jump across small islands. A more sophisticated method would be to check if a line between previous and present position would intersect a coast contour. However as this may be very heavy for large number of elements, the present advice is rather to keep the internal time step at an hour or less, although the output_time_step may be larger, as described [here](https://github.com/knutfrode/opendrift/wiki/How-to-run-a-trajectory-simulation#5-running-the-model). 
+Due to internal caching (e.g. storing and reusing interpolators and blocks of data), it is often possible to run with a smaller internal time_step at little additional cost.
 
 ***
 
-The best way to get started is to copy and modify an existing working model/module (e.g. [openoil](https://github.com/knutfrode/opendrift/blob/master/models/openoil.py)) or look at the [model_template](https://github.com/knutfrode/opendrift/blob/master/models/model_template.py) which contains instructions/comments.
+The best way to get started in developing a new model, is to copy and modify an existing working model/module (e.g. [openoil](https://github.com/knutfrode/opendrift/blob/master/models/openoil.py)) or look at the [model_template](https://github.com/knutfrode/opendrift/blob/master/models/model_template.py) which contains instructions/comments.
