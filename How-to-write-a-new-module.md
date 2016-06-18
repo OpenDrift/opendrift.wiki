@@ -14,6 +14,7 @@ The method **update()** will in principle do three different things, regardless 
 
 Deactivation of elements must always be done with the special class method ```deactivate_elements(indices, reason)```
 Elements may be deactivated for any reason as determined by the model developer, and an arbitrary text string is provided as explanation. E.g. if one want to deactivate all elements whose mass is below, say 0.5 kg:
+
     self.deactivate_elements(self.elements.mass < 0.5, reason='vanished')
 
 ```self.elements.mass``` is a numpy array with one value per element/particle, and thus ```self.elements.mass < 0.5``` returns the indices of the elements for which the mass is below 0.5 kg (units are specified in element type declaration above).
