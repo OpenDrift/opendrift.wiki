@@ -34,7 +34,9 @@ The latest version of OpenDrift can be downloaded from [here](https://github.com
 ```git clone https://github.com/knutfrode/opendrift.git```
 
 OpenDrift and its dependencies is installed with the command:
+
 ```python setup.py develop --user```
+
 The ```-user``` flag can be omitted if you want OpenDrift to be available for other users on the same machine.
 
 The [Basemap](http://matplotlib.org/basemap/) package must be installed separately. The recommended way is to first install [Miniconda](http://conda.pydata.org/miniconda.html), and then install Basemap with the command
