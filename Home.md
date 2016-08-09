@@ -33,13 +33,13 @@ The latest version of OpenDrift can be downloaded from [here](https://github.com
 
 ```git clone https://github.com/knutfrode/opendrift.git```
 
-Core OpenDrift requires [Python version 2.7](https://www.python.org/downloads/) and [SciPy](http://www.scipy.org/install.html).
+OpenDrift and its dependencies is installed with the command:
+```python setup.py develop --user```
+The ```-user``` flag can be omitted if you want OpenDrift to be available for other users on the same machine.
 
-No installation is required for OpenDrift, but the following Python packages are required for some features:
-  - [Basemap](http://matplotlib.org/basemap/) for plotting and default landmask
-  - [python-netcdf4](https://pypi.python.org/pypi/netCDF4) for obtaining driver data from Thredds servers and netCDF4 files, and for exporting results to netCDF files.
+The [Basemap](http://matplotlib.org/basemap/) package must be installed separately. The recommended way is to first install [Miniconda](http://conda.pydata.org/miniconda.html), and then install Basemap with the command
+```conda install basemap```
 
-The easiest might be to install one of [these Scientific Python distributions](http://www.scipy.org/install.html) which include most/all of the above requirements.
 OpenDrift has been tested on various Linux, Mac and Windows operating systems.
 
 #### Testing
