@@ -47,8 +47,7 @@ OpenDrift has been tested on various Linux, Mac and Windows operating systems.
 #### Testing
 To test that OpenDrift works as expected, run the script 'testall' in the root folder. The last line of the output should report that all tests have been executed successfully.
  
-For a demonstration of various capabilities, run some of the executable example scripts located in the opendrift folder (example.py, example_leeway.py etc).
-These examples will automatically download required wind and ocean current input data. Some examples use sample netCDF files provided in the test_data folder.
+For a demonstration of various capabilities, run some of the executable example scripts located in the subfolder examples. Some of the scripts use sample netCDF files provided in the test_data folder, and others obtain data from online resources (Thredds).
 If this works well, you may play with the model by editing the example scripts.
 
 [Here is a detailed explanation of the steps involved when running the model](How-to-run-a-trajectory-simulation).
