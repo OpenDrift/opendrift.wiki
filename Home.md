@@ -35,11 +35,14 @@ The latest version of OpenDrift can be downloaded from [here](https://github.com
 
 OpenDrift and its dependencies is installed with the command:
 
-```python setup.py develop --user```
+```cd opendrift
+python setup.py develop --user```
 
 The ```--user``` flag can be omitted if you want OpenDrift to be available for other users on the same machine.
+To be able to run the commandline scripts, add the folder scrips to your PATH, e.g in .bashrc:
+```export PATH=$PATH:$OPENDRIFT_FOLDER/opendrift/scripts/```
 
-The [Basemap](http://matplotlib.org/basemap/) package must be installed separately. The recommended way is to first install [Miniconda](http://conda.pydata.org/miniconda.html), and then install Basemap with the command
+The [Basemap](http://matplotlib.org/basemap/) package might need to be installed separately. The recommended way is to first install [Miniconda](http://conda.pydata.org/miniconda.html), and then install Basemap with the command
 ```conda install basemap```
 
 OpenDrift has been tested on various Linux, Mac and Windows operating systems.
@@ -47,7 +50,7 @@ OpenDrift has been tested on various Linux, Mac and Windows operating systems.
 #### Testing
 To test that OpenDrift works as expected, run the script 'testall' in the root folder. The last line of the output should report that all tests have been executed successfully.
  
-For a demonstration of various capabilities, run some of the executable example scripts located in the subfolder examples. Some of the scripts use sample netCDF files provided in the test_data folder, and others obtain data from online resources (Thredds).
+For a demonstration of various capabilities, run some of the executable example scripts located in the subfolder ```examples```. Some of the scripts use sample netCDF files provided in the test_data folder, and others obtain data from online resources (Thredds).
 If this works well, you may play with the model by editing the example scripts.
 
 [Here is a detailed explanation of the steps involved when running the model](How-to-run-a-trajectory-simulation).
