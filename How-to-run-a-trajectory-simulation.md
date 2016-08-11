@@ -8,17 +8,17 @@ The first step is to decide which model to use, based on your application. All a
 
 The most basic model, [OceanDrift](https://github.com/knutfrode/opendrift/blob/master/models/oceandrift.py#L22), is suitable for passive tracers (substances with no properties except for position, flowing with the ocean current) or objects at the ocean surface which may be subject to an additional wind drag. **OceanDrift** may be imported with the command:
 ```
->>> from models.oceandrift import OceanDrift
+>>> from opendrift.models.oceandrift import OceanDrift
 ```
 Make sure you are located within the main opendrift folder, or alternatively add this folder to your PYTHONPATH. 
 
 For Search and Rescue applications, the [Leeway](https://github.com/knutfrode/opendrift/blob/master/models/leeway.py#L68) model (class) may be imported with the command:
 ```
->>> from models.leeway import Leeway
+>>> from opendrift.models.leeway import Leeway
 ```
 For oil drift applications, import the [OpenOil](https://github.com/knutfrode/opendrift/blob/master/models/openoil.py#L67) model by the command:
 ```
->>> from models.openoil import OpenOil
+>>> from opendrift.models.openoil import OpenOil
 ```
 
 A simulation instance (object) is created by calling the imported class:
@@ -38,7 +38,7 @@ With OpenDrift it is fairly easy to [make your own model/class](https://github.c
 Readers are independent Python objects which provide the variables (e.g. current, wind, temperature...) needed by the model to update particle properties. Readers normally read from a file (hence the name) or from a remote URL, or use some analytical function such as [this idealistic eddy](https://github.com/knutfrode/opendrift/blob/master/readers/reader_ArtificialOceanEddy.py).
 Different reader classes exist for different file types. E.g. for data following the NetCDF CF-convention, use the following class:
 ```
->>> from readers import reader_netCDF_CF_generic
+>>> from opendrift.readers import reader_netCDF_CF_generic
 ```
 A Reader instance may then be created to obtain data from a local file:
 ```
@@ -112,7 +112,7 @@ The fallback values will also be used for elements which move out of the coverag
 
 Most applications will need a landmask, for stranding towards a coastline. A high resolution landmask may e.g. be taken from the Python Basemap library (GSHHS coastline), which is available through a dedicated Reader class:
 ```
->>> from readers import reader_basemap_landmask
+>>> from opendrift.readers import reader_basemap_landmask
 >>> reader_basemap = reader_basemap_landmask.Reader(
                        llcrnrlon=2, llcrnrlat=59,
                        urcrnrlon=8, urcrnrlat=63,
