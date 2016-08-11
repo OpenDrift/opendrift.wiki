@@ -4,19 +4,19 @@ The best way to get familiar with OpenDrift is to run and examine/edit the examp
 
 ### 1. Import a specific **model** for the relevant application
 
-The first step is to decide which model to use, based on your application. All available models are stored in the subfolder [models](https://github.com/knutfrode/opendrift/tree/master/models). The .py files in this folder (except files starting with test_) are Python "modules" containing a class which is a subclass (specialisation) of the generic class [OpenDriftSimulation](https://github.com/knutfrode/opendrift/blob/master/models/opendrift.py#L47).
+The first step is to decide which model to use, based on your application. All available models are stored in the subfolder [models](https://github.com/knutfrode/opendrift/tree/master/opendrift/models). The .py files in this folder (except files starting with test_) are Python "modules" containing a class which is a subclass (specialisation) of the generic class [OpenDriftSimulation](https://github.com/knutfrode/opendrift/blob/master/opendrift/models/basemodel.py#L47).
 
-The most basic model, [OceanDrift](https://github.com/knutfrode/opendrift/blob/master/models/oceandrift.py#L22), is suitable for passive tracers (substances with no properties except for position, flowing with the ocean current) or objects at the ocean surface which may be subject to an additional wind drag. **OceanDrift** may be imported with the command:
+The most basic model, [OceanDrift](https://github.com/knutfrode/opendrift/blob/master/opendrift/models/oceandrift.py#L22), is suitable for passive tracers (substances with no properties except for position, flowing with the ocean current) or objects at the ocean surface which may be subject to an additional wind drag. **OceanDrift** may be imported with the command:
 ```
 >>> from opendrift.models.oceandrift import OceanDrift
 ```
 Make sure you are located within the main opendrift folder, or alternatively add this folder to your PYTHONPATH. 
 
-For Search and Rescue applications, the [Leeway](https://github.com/knutfrode/opendrift/blob/master/models/leeway.py#L68) model (class) may be imported with the command:
+For Search and Rescue applications, the [Leeway](https://github.com/knutfrode/opendrift/blob/master/opendrift/models/leeway.py#L68) model (class) may be imported with the command:
 ```
 >>> from opendrift.models.leeway import Leeway
 ```
-For oil drift applications, import the [OpenOil](https://github.com/knutfrode/opendrift/blob/master/models/openoil.py#L67) model by the command:
+For oil drift applications, import the [OpenOil](https://github.com/knutfrode/opendrift/blob/master/opendrift/models/openoil.py#L67) model by the command:
 ```
 >>> from opendrift.models.openoil import OpenOil
 ```
@@ -27,7 +27,7 @@ A simulation instance (object) is created by calling the imported class:
 ```
 The argument loglevel is optional, and 0 (debug mode, default) means that a lot of diagnostic information is displayed to the terminal during the run. This may be useful if something goes wrong. Use a value of 20 to get only a minimum of information, or a value of 50 for no output at all.
 
-**OpenOil** uses the element type [Oil](https://github.com/knutfrode/opendrift/blob/master/models/openoil.py#L27) (subclass of [LagrangianArray](https://github.com/knutfrode/opendrift/blob/master/elements/elements.py)), which defines some properties specific to oil (e.g. density, viscosity...). The element class may be defined in the same module/file as the trajectory model class, as in this case, or imported from the various element types in the subfolder [elements](https://github.com/knutfrode/opendrift/tree/master/elements), for possible re-use by other models.
+**OpenOil** uses the element type [Oil](https://github.com/knutfrode/opendrift/blob/master/opendrift/models/openoil.py#L27) (subclass of [LagrangianArray](https://github.com/knutfrode/opendrift/blob/master/opendrift/elements/elements.py)), which defines some properties specific to oil (e.g. density, viscosity...). The element class may be defined in the same module/file as the trajectory model class, as in this case, or imported from the various element types in the subfolder [elements](https://github.com/knutfrode/opendrift/tree/master/opendrift/elements), for possible re-use by other models.
 
 Any **model** contains at least the function **update()** which is called at each step of the model run to update the positions and properties of particles (added when seeding, see below) using environmental data (wind, current, temperature...) provided by some **readers** (below).
 A specific model implementation does not need to worry about map projections, vector orientations, how data are obtained, etc - it will focus on the advection/physical/chemical processes only.
@@ -35,7 +35,7 @@ A specific model implementation does not need to worry about map projections, ve
 With OpenDrift it is fairly easy to [make your own model/class](https://github.com/knutfrode/opendrift/wiki/How-to-write-a-new-module) by simply defining element properties and an update function to describe the desired advection and other processes.
 
 ### 2. Adding **Readers**
-Readers are independent Python objects which provide the variables (e.g. current, wind, temperature...) needed by the model to update particle properties. Readers normally read from a file (hence the name) or from a remote URL, or use some analytical function such as [this idealistic eddy](https://github.com/knutfrode/opendrift/blob/master/readers/reader_ArtificialOceanEddy.py).
+Readers are independent Python objects which provide the variables (e.g. current, wind, temperature...) needed by the model to update particle properties. Readers normally read from a file (hence the name) or from a remote URL, or use some analytical function such as [this idealistic eddy](https://github.com/knutfrode/opendrift/blob/master/opendrift/readers/reader_ArtificialOceanEddy.py).
 Different reader classes exist for different file types. E.g. for data following the NetCDF CF-convention, use the following class:
 ```
 >>> from opendrift.readers import reader_netCDF_CF_generic
@@ -131,11 +131,11 @@ When later running a simulation, the readers will first read data from file/URL,
 >>> reader_norkyst.interpolation = 'linearND'
 ```
 This method will interpolate/extrapolate to fill holes in the data blocks, but takes significantly longer time.
-See the module [interpolation.py](https://github.com/knutfrode/opendrift/blob/master/readers/interpolation.py) for the implementation of the various horizontal and vertical interpolation methods.
+See the module [interpolation.py](https://github.com/knutfrode/opendrift/blob/master/opendrift/readers/interpolation.py) for the implementation of the various horizontal and vertical interpolation methods.
 
 Readers also take care of reprojecting all data from their native map projection to a common projection, which is generally necessary as different readers may have different projection. This allows OpenDrift to use raw output from ocean/wave/atmosphere models, without the need to preprocess large amounts of data. Vectors (wind, current) are also rotated to the common calculation projection. By default, the common projection is taken from the first added reader, so that data from this reader must not be reprojected/rotated.
 
-In addition to providing variables interpolated to the element positions, readers may also provide vertical profiles (e.g. from a 3D ocean model) at the positions of all elements, if ```required_profiles``` has been specified in the model. E.g. from the model [pelagicegg](https://github.com/knutfrode/opendrift/blob/master/models/pelagicegg.py#L82):
+In addition to providing variables interpolated to the element positions, readers may also provide vertical profiles (e.g. from a 3D ocean model) at the positions of all elements, if ```required_profiles``` has been specified in the model. E.g. from the model [pelagicegg](https://github.com/knutfrode/opendrift/blob/master/opendrift/models/pelagicegg.py#L82):
 ```
 required_profiles = ['sea_water_temperature',
                      'sea_water_salinity',
@@ -143,7 +143,7 @@ required_profiles = ['sea_water_temperature',
 required_profiles_z_range = [-120, 0]  # The depth range (in m) which
                                        # profiles shall cover
 ```
-Vertical profiles may be used by the model (```update()``` function) to calculate vertical mixing. See [example_codegg.py](https://github.com/knutfrode/opendrift/blob/master/example_codegg.py) for a demonstration.
+Vertical profiles may be used by the model (```update()``` function) to calculate vertical mixing. See [example_codegg.py](https://github.com/knutfrode/opendrift/blob/master/examples/example_codegg.py) for a demonstration.
 
 ### 3. Seeding elements
 
@@ -190,9 +190,9 @@ If time is also given as a two element list (of datetime objects), elements are 
 
 Specific OpenDrift models may have additional seed-functions. E.g. OpenOil contains a function (seed_from_gml) to seed oil elements within contours from satellite detected oil slicks read from a GML-file. The Leeway model overloads the generic seed_elements function since it needs to read some object properties from a text-file.
 
-The seed functions may also be called repeatedly before starting the simulation, try [example_grid_time.py](https://github.com/knutfrode/opendrift/blob/master/example_grid_time.py) for an example of this.
+The seed functions may also be called repeatedly before starting the simulation, try [example_grid_time.py](https://github.com/knutfrode/opendrift/blob/master/examples/example_grid_time.py) for an example of this.
 
-Run the script [example_seed_demonstration.py](https://github.com/knutfrode/opendrift/blob/master/example_seed_demonstration.py) for a demonstration of various ways to seed elements.
+Run the script [example_seed_demonstration.py](https://github.com/knutfrode/opendrift/blob/master/examples/example_seed_demonstration.py) for a demonstration of various ways to seed elements.
 
 ### 4. Configuration
 
