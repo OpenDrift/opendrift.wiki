@@ -1,4 +1,4 @@
-The main class of the OpenDrift framework is the **OpenDriftSimulation** class in the module [openDriftSimulation.py](https://github.com/knutfrode/opendrift/blob/master/models/opendrift.py), stored in the folder [models](https://github.com/knutfrode/opendrift/blob/master/models/).
+The main class of the OpenDrift framework is the **OpenDriftSimulation** class in the module [openDriftSimulation.py](https://github.com/knutfrode/opendrift/blob/master/opendrift/models/opendrift.py), stored in the folder [models](https://github.com/knutfrode/opendrift/blob/master/opendrift/models/).
 
 A purpose specific trajectory model is made by subclassing **OpenDriftSimulation** (or any of its subclasses/models), mainly by:
 * defining (or importing/reusing) a particle/element type (e.g. oil particle, larvae particle...), by specifying names and default values of the (additional) properties the elements shall have.
@@ -17,7 +17,7 @@ The positions of elements are stored as the element properties ```longitude``` a
 This method takes care of e.g. rotation of vectors from the specific x-y coordinate system of the simulation (Pyproj projection) to determine the correct update of the position (longitude and latitude), also taking the simulation time_step into account.
 The ```x_velocity``` and ```y_velocity``` might be any velocity provided by the readers (currents, wind, stokes drift...) possibly scaled by the model application (e.g. 0.02 times the wind, which is often used for wind drift at ocean surface).
 
-By inheritance, models may also reuse higher level advection methods inherited from their superclasses. E.g. the model [OceanDrift](https://github.com/knutfrode/opendrift/blob/master/models/oceandrift.py) uses very simple methods which takes care of everything needed for a correct and efficient advection:
+By inheritance, models may also reuse higher level advection methods inherited from their superclasses. E.g. the model [OceanDrift](https://github.com/knutfrode/opendrift/blob/master/opendrift/models/oceandrift.py) uses very simple methods which takes care of everything needed for a correct and efficient advection:
 
     # Simply move particles with ambient current
     self.advect_ocean_current()
@@ -25,7 +25,7 @@ By inheritance, models may also reuse higher level advection methods inherited f
     # Advect particles due to wind drag (according to specified wind_drift_factor)
     self.advect_wind()
 
-Notice that these (convenience) methods are inherited in the specific model [OceanDrift](https://github.com/knutfrode/opendrift/blob/master/models/oceandrift.py) from the generic model [OpenDrift](https://github.com/knutfrode/opendrift/blob/master/models/opendrift.py), which again inherits them from the helper class [PhysicsMethods](https://github.com/knutfrode/opendrift/blob/master/models/physics_methods.py).
+Notice that these (convenience) methods are inherited in the specific model [OceanDrift](https://github.com/knutfrode/opendrift/blob/master/opendrift/models/oceandrift.py) from the generic model [OpenDrift](https://github.com/knutfrode/opendrift/blob/master/opendrift/models/opendrift.py), which again inherits them from the helper class [PhysicsMethods](https://github.com/knutfrode/opendrift/blob/master/opendrift/models/physics_methods.py).
 Reusing functionality by inheritance makes it simpler and faster to develop and maintain new models and functionality.
 The vertical coordinate (z) is modified e.g. by turbulence scheme [in 3D models](https://github.com/knutfrode/opendrift/wiki/How-to-choose-which-model-to-use).
 
@@ -39,7 +39,7 @@ E.g. if one (for some reason) would like to set the length of the elements equal
 
     self.elements.length = self.environment.sea_water_temperature / 2
 
-Inheritance is also used for modifying properties, e.g. [OpenOil3D](https://github.com/knutfrode/opendrift/blob/master/models/openoil3D.py) which inherits the full oil weathering from [OpenOil](https://github.com/knutfrode/opendrift/blob/master/models/openoil.py), and simply calls the method self.oil_weathering() within its own **update()** method (in addition to the vertical advection not found in the 3D version OpenOil).
+Inheritance is also used for modifying properties, e.g. [OpenOil3D](https://github.com/knutfrode/opendrift/blob/master/opendrift/models/openoil3D.py) which inherits the full oil weathering from [OpenOil](https://github.com/knutfrode/opendrift/blob/master/opendrift/models/openoil.py), and simply calls the method self.oil_weathering() within its own **update()** method (in addition to the vertical advection not found in the 3D version OpenOil).
 
 ### 3. Deactivating elements
 
