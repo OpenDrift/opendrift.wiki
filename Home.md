@@ -35,7 +35,7 @@ The latest version of OpenDrift can be downloaded from [here](https://github.com
 
 OpenDrift and its dependencies is installed with the command:
 
-```cd opendrift
+```cd opendrift; 
 python setup.py develop --user```
 
 The ```--user``` flag can be omitted if you want OpenDrift to be available for other users on the same machine.
