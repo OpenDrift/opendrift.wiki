@@ -43,6 +43,8 @@ To be able to run the commandline scripts, add the folder scrips to your PATH, e
 
 ```export PATH=$PATH:$OPENDRIFT_FOLDER/opendrift/scripts/```
 
+>**NOTE: If you installed OpenDrift before August 2016 and are using Git, it is recommended to delete the complete opendrift folder, and download and install again as explained above. Otherwise problems might arise due to old files remaining after "git pull".**
+
 The [Basemap](http://matplotlib.org/basemap/) package might need to be installed separately. The recommended way is to first install [Miniconda](http://conda.pydata.org/miniconda.html), and then install Basemap with the command
 ```conda install basemap```
 
