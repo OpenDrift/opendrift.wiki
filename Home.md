@@ -1,4 +1,4 @@
-## OpenDrift
+![Image](https://github.com/knutfrode/opendrift/blob/master/docs/opendrift_logo.png)
 
 OpenDrift is a software for modeling the trajectories and fate of objects or substances drifting in the ocean, or even in the atmosphere.
 
