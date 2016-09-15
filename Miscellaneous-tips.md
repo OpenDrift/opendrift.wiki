@@ -1,7 +1,7 @@
 ### Increasing performance
 
-OpenDrift is fairly optimised Python code, but simulations may take long time (even several days) if performing simulations with many particles (~millions) over many time steps (thousands).
-We hope to parallelise OpenDrift in the near future, for improved performance on machines with many cores. In the meantime, the following can be done to increase performance or decrease memory and disk usage:
+OpenDrift is fairly optimised Python code, but simulations may take long time (even several days) if many elements (~millions) and many time steps (~thousands).
+We hope to parallelise OpenDrift in the near future, to improve performance on machines with many cores. In the meantime, the following can be done to increase performance or decrease memory and disk usage:
 
 * Decrease the number of particles to a minimum
 * Use as large time steps as possible. When calling method run(), one can specify '```time_step```' which is the internal time step for calculation, and ```'time_step_output'``` which is the steps at which data are stored in memory (and possibly written to file)
@@ -11,3 +11,4 @@ We hope to parallelise OpenDrift in the near future, for improved performance on
 * Interpolating reader data from 2D/3D blocks to the element positions can take considerable time if elements are spread over a large geographial region. For a given reader, the interpolation can be specified as ```<reader>.interpolation='nearest'``` (which is default) for a very fast nearest neighbour interpolation. The drawback is that there is no interpolation towards coast or islands. Specifying ```<reader>.interpolation='linearND'``` solves this issue, but takes considerably longer time.
 * For the 3D models, vertical mixing takes considerable time. If not needed, this can be switched off by setting  ```o.config['processes']['turbulentmixing'] = True```
   * Also the mixing time step can be adjusted by ```o.config['turbulentmixing']['timestep'] = <number of seconds>```
+* Quasi-parallelisation can be done by splitting the initial elements up in geographical sub-regions, and running simulations in parallel for each subset.
