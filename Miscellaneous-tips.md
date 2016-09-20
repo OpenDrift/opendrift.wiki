@@ -9,6 +9,6 @@ We hope to parallelise OpenDrift in the near future, to improve performance on m
   * specifying ```'export_step_interval'``` to e.g. 100 in run()
   * limit the number of variables saved to disk (and stored in memory) by providing a list of needed variables as the list 'export_variables' when calling run()
 * Interpolating reader data from 2D/3D blocks to the element positions can take considerable time if elements are spread over a large geographial region. For a given reader, the interpolation can be specified as ```<reader>.interpolation='nearest'``` (which is default) for a very fast nearest neighbour interpolation. The drawback is that there is no interpolation towards coast or islands. Specifying ```<reader>.interpolation='linearND'``` solves this issue, but takes considerably longer time.
-* For the 3D models, vertical mixing takes considerable time. If not needed, this can be switched off by setting  ```o.config['processes']['turbulentmixing'] = True```
+* For the 3D models, vertical mixing takes considerable time. If not needed, this can be switched off by setting  ```o.config['processes']['turbulentmixing'] = False```
   * Also the mixing time step can be adjusted by ```o.config['turbulentmixing']['timestep'] = <number of seconds>```
 * Quasi-parallelisation can be done by splitting the initial elements up in geographical sub-regions, and running simulations in parallel for each subset.
