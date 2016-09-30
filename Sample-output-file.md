@@ -5,4 +5,4 @@ The same sample file is also available on a Thredds server: [HTML](http://thredd
 Here is a plot of this sample:
 ![](https://258b85fb964b39724973b441000978adf18bc801.googledrive.com/host/0B2jJyde278m3Y1o0TzlIZUJxTWc/openoil_sample_plot.png)
 
-[Contents](https://258b85fb964b39724973b441000978adf18bc801.googledrive.com/host/0B2jJyde278m3Y1o0TzlIZUJxTWc/openoil_ncdump.txt) as given by "ncdump -h"
+[Contents](https://googledrive.com/host/0B2jJyde278m3Y1o0TzlIZUJxTWc/openoil_ncdump.txt) as given by "ncdump -h"
