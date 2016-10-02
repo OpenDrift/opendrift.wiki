@@ -2,3 +2,8 @@ OpenOil is an oil drift module bundled within the OpenDrift framework. There is 
 
 ![Drift](https://dl.dropboxusercontent.com/u/15885758/opendrift/OpenOil/openoil3d_drift.png)
 
+![Oil budget](https://dl.dropboxusercontent.com/u/15885758/opendrift/OpenOil/openoil3d_oil_budget.png)
+
+![Average water content](https://dl.dropboxusercontent.com/u/15885758/opendrift/OpenOil/openoil3d_water_fraction.png)
+
+[NetCDF output](https://dl.dropboxusercontent.com/u/15885758/opendrift/OpenOil/openoil3d.nc) from this example.
