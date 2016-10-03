@@ -1,4 +1,4 @@
-OpenOil is an oil drift module bundled within the OpenDrift framework. There is both a 2D-version, and 3D-version which includes turbulent vertical mixing. 
+OpenOil is an oil drift module bundled within the OpenDrift framework. There is both a [2D-version](https://github.com/knutfrode/opendrift/blob/master/opendrift/models/openoil.py), and [3D-version](https://github.com/knutfrode/opendrift/blob/master/opendrift/models/openoil3D.py) which adds turbulent vertical mixing. 
 
 The oil weathering calculations is based on the [NOAA-ERR-ERD OilLibrary](https://github.com/NOAA-ORR-ERD/OilLibrary) package, which must be installed as a dependency.
 
