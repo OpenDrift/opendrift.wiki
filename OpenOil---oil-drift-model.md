@@ -13,6 +13,9 @@ The oil budget consists of the following categories:
 - submerged: the sum of variable ```mass_oil``` for all elements not stranded where z < 0
 - stranded: the sum of variable ```mass_oil``` for all elements which are stranded
 
-![Average water content](https://dl.dropboxusercontent.com/u/15885758/opendrift/OpenOil/openoil3d_water_fraction.png)
+![Average water content fraction](https://dl.dropboxusercontent.com/u/15885758/opendrift/OpenOil/openoil3d_water_fraction.png)
+
+Note that ```mass_oil``` is the mass of pure oil. The mass of oil emulsion (oil containing entrained water droplets) can be calculated as:
+ - ```mass_emulsion = mass_oil / (1 - water_fraction)```
 
 [NetCDF output](https://dl.dropboxusercontent.com/u/15885758/opendrift/OpenOil/openoil3d.nc) from this example.
