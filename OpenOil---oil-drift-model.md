@@ -17,6 +17,7 @@ The oil budget consists of the following categories:
 
 Note that ```mass_oil``` is the mass of pure oil. The mass of oil emulsion (oil containing entrained water droplets) can be calculated as:
  - ```mass_emulsion = mass_oil / (1 - water_fraction)```
+
 I.e. water_fraction = 0 means pure oil, water_fraction = 0.5 means mixture of 50% oil and 50% water, and water_fraction = 0.9 (which is maximum) means 10% oil and 90% water.
 
 
