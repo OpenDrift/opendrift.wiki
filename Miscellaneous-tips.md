@@ -13,6 +13,6 @@ We hope to parallelise OpenDrift in the near future, to improve performance on m
   * The mixing can also be significantly speeded up by using constant TS-profiles during the iterations, by specifying ```o.config['turbulentmixing']['TSprofiles'] = False```
   * The mixing may also be speeded up by setting a larger vertical resolution, which further allows for a larger time step (order dz^2).
     * mixing vertical resolution can be adjusted by ```o.config['turbulentmixing']['verticalresolution'] = 2 # meters```
-    * mixing time step can be adjusted by ```o.config['turbulentmixing']['timestep'] = 100  # seconds```
-    * The time step should be small enough to avoid debug-warnings like ```WARNING! some elements have p+q>1``` A vertical resolution of 2 m seems to allow for a time step of ~100 seconds.
+    * mixing time step can be adjusted by ```o.config['turbulentmixing']['timestep'] = 4  # seconds```
+    * The time step should be small enough to avoid debug-warnings like ```WARNING! some elements have p+q>1``` A vertical resolution of 2 m seems to allow for a time step of ~4 seconds.
 * Quasi-parallelisation can be done by splitting the initial elements up in geographical sub-regions, and running simulations in parallel for each subset.
