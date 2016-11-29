@@ -44,8 +44,6 @@ To be able to run the commandline scripts, add the folder scrips to your PATH, e
 
 ```export PATH=$PATH:$OPENDRIFT_FOLDER/opendrift/scripts/```
 
->**NOTE: If you installed OpenDrift before August 2016 and are using Git, it is recommended to delete the complete opendrift folder, and download and install again as explained above. Otherwise problems might arise due to old files remaining after "git pull".**
-
 The [Basemap](http://matplotlib.org/basemap/) package might need to be installed separately. The recommended way is to first install [Miniconda](http://conda.pydata.org/miniconda.html), and then install Basemap with the command
 ```conda install basemap```
 
@@ -64,5 +62,6 @@ OpenDrift is licensed under [GPL v2.0](https://www.gnu.org/licenses/gpl-2.0.txt)
 
 ### Contact
 
-OpenDrift is under development at [MET Norway](http://www.met.no) in cooperation with [Institute of Marine Research](http://www.imr.no).
-Please contact knutfd@met.no for any questions, or create an [issue](https://github.com/knutfrode/opendrift/issues).
+Please [create an issue](https://github.com/knutfrode/opendrift/issues) or contact knutfd@met.no for any questions.
+
+[Click here](https://github.com/OpenDrift/opendrift/issues/32) if you want to receive emails about important changes or releases.
