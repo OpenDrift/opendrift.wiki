@@ -30,9 +30,9 @@ See [Requirements](Background-requirements) and [Data model](data-model) for mor
 OpenDrift is still in early development phase, and should be used with care for real studies and applications.
 
 ### Download and installation
-The latest version of OpenDrift can be downloaded from [here](https://github.com/knutfrode/opendrift/archive/master.zip) or with Git:
+The latest version of OpenDrift can be downloaded from [here](https://github.com/OpenDrift/opendrift/archive/master.zip) or with Git:
 
-```git clone https://github.com/knutfrode/opendrift.git```
+```git clone https://github.com/OpenDrift/opendrift.git```
 
 OpenDrift and its dependencies is installed with the command:
 
