@@ -44,6 +44,6 @@ After each wave breaking event, a new diameter will be chosen between these conf
 o.config['turbulentmixing']['droplet_diameter_min_wavebreaking'] = 1e-6
 o.config['turbulentmixing']['droplet_diameter_max_wavebreaking'] = 1e-3
 ```
-In this case a logarithmic distribution is used, with more of the smaller droplets.
+In this case a logarithmic distribution is used, with more of the smaller droplets. The limits above can also be calculated dynamically from oil viscosity, but this is not yet implemented.
 
 The limits above may be modified by the user, but *before* the time of seeding.
