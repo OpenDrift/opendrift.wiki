@@ -26,7 +26,7 @@ I.e. ```water_fraction = 0``` means pure oil, ```water_fraction = 0.5``` means m
 # Oil properties affecting the drift
 
 The vertical motion of oil (droplets) is affected by oil density and droplet diameters.
-When using the NOAA oil weathering model (```o = OpenOil3D(weathering_model='noaa')```), the density is obtained from the NOAA database according to the oiltype selected when seeding. This value can not be overridden by the user, and it will also change during the simulation due to oil weathering processes (evaporation and emulsification). When using the default weathering model (```o = OpenOil3D()```) parameter ```density``` may be set when seeding (default is 880 kg/m3).
+When using the NOAA oil weathering model (```o = OpenOil3D(weathering_model='noaa')```), the density is obtained from the NOAA database according to the oiltype selected when seeding. This value can not be overridden by the user, and it will also change during the simulation due to oil weathering processes (evaporation and emulsification). When using the default weathering model (```o = OpenOil3D()```) parameter ```'density'``` may be set when seeding (default is 880 kg/m3).
 
 The droplet diameter may be given explicitly when seeding, e.g.:
 ```
@@ -34,7 +34,7 @@ o.seed_elements(4, 60, number=100, time=datetime.now(), diameter=1e-5)
 ```
 In this case, the diameter will not change during the simulation, which is useful e.g. for sensitivity tests.
 
-If a constant droplet diameter is not given by the user, it will be chosen randomly within given config limits for a subsea spill, and modified after any later wave breaking event. Oil droplets seeded under sea surface (```z < 0```) will be assigned diameters between the following limits, typical for a subsea blowout (Johansen, 2000):
+If a constant droplet diameter is not given by the user, it will be chosen randomly within given config limits for a subsea spill ('blowout'), and modified after any later wave breaking event. Oil droplets seeded under sea surface (```z < 0```) will be assigned diameters between the following limits, typical for a subsea blowout (Johansen, 2000):
 ```
 o.config['input']['spill']['droplet_diameter_min_subsea'] = 0.0005  # 0.5 mm
 o.config['input']['spill']['droplet_diameter_max_subsea'] = 0.005   # 5 mm
