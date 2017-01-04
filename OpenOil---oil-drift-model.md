@@ -32,4 +32,18 @@ The droplet diameter may be given explicitly when seeding, e.g.:
 ```
 o.seed_elements(4, 60, number=100, time=datetime.now(), diameter=1e-5)
 ```
-In this case, the diameter will not change during 
+In this case, the diameter will not change during the simulation, which is useful e.g. for sensitivity tests.
+
+If a constant droplet diameter is not given by the user, it will be chosen randomly within given config limits for a subsea spill, and modified after any later wave breaking event. Oil droplets seeded under sea surface (```z < 0```) will be assigned diameters between the following limits, typical for a subsea blowout (Johansen, 2000):
+```
+o.config['input']['spill']['droplet_diameter_min_subsea'] = 0.0005  # 0.5 mm
+o.config['input']['spill']['droplet_diameter_max_subsea'] = 0.005   # 5 mm
+```
+After each wave breaking event, a new diameter will be chosen between these config limits:
+```
+o.config['turbulentmixing']['droplet_diameter_min_wavebreaking'] = 1e-6
+o.config['turbulentmixing']['droplet_diameter_max_wavebreaking'] = 1e-3
+```
+In this case a logarithmic distribution is used, with more of the smaller droplets.
+
+The limits above may be modified by the user, but *before* the time of seeding.
