@@ -26,6 +26,7 @@ I.e. ```water_fraction = 0``` means pure oil, ```water_fraction = 0.5``` means m
 # Oil properties affecting the drift
 
 The vertical motion of oil (droplets) is affected by oil density and droplet diameters.
+
 When using the NOAA oil weathering model (```o = OpenOil3D(weathering_model='noaa')```), the density is obtained from the NOAA database according to the oiltype selected when seeding. This value can not be overridden by the user, and it will also change during the simulation due to oil weathering processes (evaporation and emulsification). When using the default weathering model (```o = OpenOil3D()```) parameter ```'density'``` may be set when seeding (default is 880 kg/m3).
 
 The droplet diameter may be given explicitly when seeding, e.g.:
