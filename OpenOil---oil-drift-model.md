@@ -46,7 +46,7 @@ o.config['turbulentmixing']['droplet_diameter_min_wavebreaking'] = 1e-5
 o.config['turbulentmixing']['droplet_diameter_max_wavebreaking'] = 1e-3
 o.config['turbulentmixing']['droplet_size_exponent] = 0
 ```
-In this case a logarithmic distribution is used, with N ~ d**s, where s is the droplet_size_exponent
+In this case a logarithmic distribution is used, with N ~ d^s, where s is the droplet_size_exponent
 droplet_size_exponent of 0 (default gives uniform distribution). A value of -2.3 corresponds to the empirical number distribution as found by Delivgne and Sweeney, and exponent of 0.7 is the corresponding volume distribution (number distribution multiplied by diameter**3, since volume is proportial to diameter**3).
 
 The droplet size limits can also be calculated dynamically from oil viscosity, but this is not yet implemented.
