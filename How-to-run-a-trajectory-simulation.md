@@ -198,17 +198,17 @@ Run the script [example_seed_demonstration.py](https://github.com/knutfrode/open
 
 OpenDrift allows for configuration of the model using the package [ConfigObj](http://www.voidspace.org.uk/python/configobj.html). The properties which can be configured can be listed by the command:
 ```
->>> print OpenOil.configspec
+>>> o.list_configspec()
 ```
 Parameters may be set with commands like:
 ```
->>> o.config['drift']['scheme'] = 'runge-kutta'
+>>> o.set_config('drift:scheme', 'runge-kutta')
 ```
 This example specifies that the Runge-Kutta propagation scheme shall be used for the run, instead of the default Euler-scheme.
 
 The following command specifies that the elements at the ocean surface shall drift with 2 % of the wind speed (in addition to the current):
 ```
->>> o.config['drift']['wind_drift_factor'] = .02
+>>> o.set_config('drift:wind_drift_factor', .02)
 ```
 See the example-files for more examples of configuration.
 
