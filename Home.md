@@ -60,6 +60,12 @@ If this works well, you may play with the model by editing the example scripts.
 ### License
 OpenDrift is licensed under [GPL v2.0](https://www.gnu.org/licenses/gpl-2.0.txt) 
 
+### Citation
+
+If you have found OpenDrift useful for your study, please cite it as:
+
+```Dagestad K.-F., Röhrs J., Breivik Ø., Aadlandsvik B., OpenDrift: a generic framework for trajectory modeling, Manuscript for submission to Geoscientific Model Development, planned sumbmitted Feb 2017.```
+
 ### Contact
 
 Please [create an issue](https://github.com/knutfrode/opendrift/issues) or contact knutfd@met.no for any questions.
