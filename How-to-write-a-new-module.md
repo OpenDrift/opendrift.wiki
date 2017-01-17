@@ -1,3 +1,5 @@
+The best way to get started in developing a new model, is to copy and modify an existing working model/module (e.g. [oceandrift](https://github.com/knutfrode/opendrift/blob/master/opendrift/models/oceandrift.py)) or look at the [model_template](https://github.com/knutfrode/opendrift/blob/master/opendrift/models/model_template.py) which contains instructions/comments. A general explanation is also given here:
+
 The main class of the OpenDrift framework is the **OpenDriftSimulation** class in the module [basemodel.py](https://github.com/knutfrode/opendrift/blob/master/opendrift/models/basemodel.py), stored in the folder [models](https://github.com/knutfrode/opendrift/blob/master/opendrift/models/).
 
 A purpose specific trajectory model is made by subclassing **OpenDriftSimulation** (or any of its subclasses/models), mainly by:
@@ -56,18 +58,3 @@ The text string ```reason``` serves as an explanation of why the element was dea
 		    status:flag_meanings = "active evaporated stranded" ;
 
 where one can see that elements have been deactivated for two different reasons ('evaporated' **1**, and 'stranded' **2**).
-
-The most common reason to deactivate elements, is that they have hit land ('stranded'). To check if elements have hit land, a landmask must be provided by one of the readers, and provided e.g. as the environment variable ```land_binary_mask```.
-All present modules check stranding in a very primitive way:
-
-    self.deactivate_elements(self.environment.land_binary_mask == 1,
-                                reason='stranded')
-
-This method is simple and fast, but if the internal time step is large (e.g. several hours) elements may "jump far onto land", or even jump across small islands.
-A more sophisticated method would be to check if a line between previous and present position would intersect a coast contour, however, this has not yet been implemented. Also, as this may be very heavy for large number of elements, the present advice is rather to keep the internal time step at an hour or less, although the output_time_step may be larger, as described [here](https://github.com/knutfrode/opendrift/wiki/How-to-run-a-trajectory-simulation#5-running-the-model). 
-Due to internal caching (e.g. storing and reusing interpolators and blocks of data), it is often possible to run a simulation with a smaller internal time_step at little additional cost.
-
-It might also sometimes be desirable to not deactivate elements hitting lang, but rather keep elements at shore (previous position) until they are possibly advected offshore again. Please contact knutfd@met.no if any such specific behaviour is desired.
-***
-
-The best way to get started in developing a new model, is to copy and modify an existing working model/module (e.g. [oceandrift](https://github.com/knutfrode/opendrift/blob/master/opendrift/models/oceandrift.py)) or look at the [model_template](https://github.com/knutfrode/opendrift/blob/master/opendrift/models/model_template.py) which contains instructions/comments.
