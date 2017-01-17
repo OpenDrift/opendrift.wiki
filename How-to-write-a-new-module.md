@@ -1,4 +1,5 @@
-The best way to get started in developing a new model, is to copy and modify an existing working model/module (e.g. [oceandrift](https://github.com/knutfrode/opendrift/blob/master/opendrift/models/oceandrift.py)) or look at the [model_template](https://github.com/knutfrode/opendrift/blob/master/opendrift/models/model_template.py) which contains instructions/comments. A general explanation is also given here:
+The best way to get started in developing a new model, is to copy and modify an existing working model/module (e.g. [oceandrift](https://github.com/knutfrode/opendrift/blob/master/opendrift/models/oceandrift.py)) or look at the [model_template](https://github.com/knutfrode/opendrift/blob/master/opendrift/models/model_template.py) which contains instructions/comments. A general explanation is given below.
+
 
 The main class of the OpenDrift framework is the **OpenDriftSimulation** class in the module [basemodel.py](https://github.com/knutfrode/opendrift/blob/master/opendrift/models/basemodel.py), stored in the folder [models](https://github.com/knutfrode/opendrift/blob/master/opendrift/models/).
 
