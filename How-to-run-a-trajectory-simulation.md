@@ -210,6 +210,12 @@ The following command specifies that the elements at the ocean surface shall dri
 ```
 >>> o.set_config('drift:wind_drift_factor', .02)
 ```
+The configuration value is retrieved by
+```
+>>> wind_drift_factor = o.get_config('drift:wind_drift_factor')
+```
+
+
 See the example-files for more examples of configuration.
 
 ### 5. Running the model
