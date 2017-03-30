@@ -1,1 +1,1 @@
-[See animation](https://drive.google.com/file/d/0B9b2EoMeF6AEZjRCTzV2RUJuWkk/view?usp=sharing)
+[See animation](https://dl.dropboxusercontent.com/s/3y31ldw25clnsb9/opendrift_grid.gif?dl=0)
