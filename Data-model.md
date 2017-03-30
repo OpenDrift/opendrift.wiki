@@ -22,7 +22,7 @@ A subclass of OpenDriftSimulation defines (or imports/reuses) a particle type, a
 
 A class diagram and a more detailed description of the classes is given below.
 
-![](https://github.com/knutfrode/opendrift/blob/master/doc/opendrift_UML.png)
+![](https://github.com/knutfrode/opendrift/blob/master/docs/opendrift_UML.png)
 
 ***
 
