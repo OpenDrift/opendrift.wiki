@@ -3,7 +3,7 @@ OpenDrift contains a few specific models for several applications such as oil dr
 The table below shows an overview of the advection processes within the main models:
 
 Model | Move with currents | Wind drift | Stokes drift  |  Vertical motion |
---- | --- | --- | --- | --- | --- | --- |
+--- | --- | --- | --- | --- |
 [**OceanDrift**](https://github.com/knutfrode/opendrift/blob/master/opendrift/models/oceandrift.py) | yes | yes (optional wind_drift_factor) | no | no |
 [**OpenOil**](https://github.com/knutfrode/opendrift/blob/master/opendrift/models/openoil.py) | yes | yes (optional wind_drift_factor) | no | no |
 [**OpenOil3D**](https://github.com/knutfrode/opendrift/blob/master/opendrift/models/openoil3D.py) | yes | yes (optional wind_drift_factor) | yes | wave entrainment, turbulence, buoyancy| 
