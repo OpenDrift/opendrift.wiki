@@ -6,6 +6,8 @@ OpenDrift is open source, and is programmed in Python. As the software is very g
 See [Requirements](Background-requirements) and [Data model](data-model) for more detailed information.
 
 ![OpenDrift animation](https://dl.dropboxusercontent.com/u/15885758/opendrift/opendrift.gif)
+![OpenDrift animation](https://dl.dropboxusercontent/s/u9apyh7ci1mdowg/opendrift.gif?dl=0)
+https://www.dropbox.com/s/u9apyh7ci1mdowg/opendrift.gif?dl=0
 
 ### Some key features:
 * Open source, GPL v2 license, providing full transparency - no black boxes
