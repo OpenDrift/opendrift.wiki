@@ -5,7 +5,7 @@ The table below shows an overview of the advection processes within the main mod
 Model | Move with currents | Wind drift | Stokes drift  |  Vertical motion |
 --- | --- | --- | --- | --- |
 [**OceanDrift**](https://github.com/knutfrode/opendrift/blob/master/opendrift/models/oceandrift.py) | yes | yes (optional wind_drift_factor) | no | no |
-[**OceanDrift**](https://github.com/knutfrode/opendrift/blob/master/opendrift/models/oceandrift3d.py) | yes | yes (optional wind_drift_factor) | yes | yes |
+[**OceanDrift3D**](https://github.com/knutfrode/opendrift/blob/master/opendrift/models/oceandrift3D.py) | yes | yes (optional wind_drift_factor) | yes | yes |
 [**OpenOil**](https://github.com/knutfrode/opendrift/blob/master/opendrift/models/openoil.py) | yes | yes (optional wind_drift_factor) | no | no |
 [**OpenOil3D**](https://github.com/knutfrode/opendrift/blob/master/opendrift/models/openoil3D.py) | yes | yes (optional wind_drift_factor) | yes | wave entrainment, turbulence, buoyancy| 
 [**Leeway**](https://github.com/knutfrode/opendrift/blob/master/opendrift/models/leeway.py) | yes | yes, at an angle. category-based empirical empirical wind_drift_factor | no (included in wind drift) | no | 
