@@ -7,3 +7,5 @@ Here is a plot of the oil budget:
 ![](https://www.dropbox.com/s/wtk5fzo59iym4r6/openoil_sample_oil_budget.png?raw=1)
 
 [Contents](https://www.dropbox.com/s/f3enqepjhpbq1yt/openoil_sample_output_ncdump.txt?raw=1) as given by "ncdump -h"
+
+The sample output above is created by [this example script.](https://github.com/OpenDrift/opendrift/blob/master/examples/example_openoil_sample_output.py)
