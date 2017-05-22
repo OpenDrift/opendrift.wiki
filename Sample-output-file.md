@@ -1,8 +1,9 @@
-A sample outfile compliant with the [NetCDF CF-conventions on trajectories](http://cfconventions.org/Data/cf-conventions/cf-conventions-1.6/build/cf-conventions.html#idp8377728) is available [here](https://dl.dropboxusercontent.com/s/21aa7wf26uqsvye/openoil_sample_output.nc?dl=0) (0.6 MB).
-
-The same sample file is also available on a Thredds server: [HTML](http://thredds.met.no/thredds/dodsC/metusers/knutfd/thredds/openoil_sample_output.nc.html), [Data URL](http://thredds.met.no/thredds/dodsC/metusers/knutfd/thredds/openoil_sample_output.nc)
+A sample outfile compliant with the [NetCDF CF-conventions on trajectories](http://cfconventions.org/Data/cf-conventions/cf-conventions-1.6/build/cf-conventions.html#idp8377728) is available [here](https://www.dropbox.com/s/6zpi5vb1q9j01jr/openoil_sample_output.nc?raw=1).
 
 Here is a plot of this sample:
-![](https://dl.dropboxusercontent.com/s/bfoxv71vyrg855g/openoil_sample_plot.png?dl=0)
+![](https://www.dropbox.com/s/wnqkie0usrnk6qo/openoil_sample_plot.png?raw=1)
 
-[Contents](https://dl.dropboxusercontent.com/s/ef10t4reb623pax/openoil_ncdump.txt.ncdump?dl=0) as given by "ncdump -h"
+Here is a plot of the oil budget:
+![](https://www.dropbox.com/s/wtk5fzo59iym4r6/openoil_sample_oil_budget.png?raw=1)
+
+[Contents](https://www.dropbox.com/s/f3enqepjhpbq1yt/openoil_sample_output_ncdump.txt?raw=1) as given by "ncdump -h"
