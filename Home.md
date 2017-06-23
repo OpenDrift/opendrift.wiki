@@ -49,6 +49,8 @@ To be able to run the commandline scripts, add the folder scrips to your PATH, e
 The [Basemap](http://matplotlib.org/basemap/) package might need to be installed separately. The recommended way is to first install [Miniconda](http://conda.pydata.org/miniconda.html), and then install Basemap with the command
 ```conda install basemap```
 
+Note that OpenDrift (as well as some of the requirements) does not support Python3, thus Miniconda2 and not Miniconda3 should be used.
+
 OpenDrift has been tested on various Linux, Mac and Windows operating systems.
 
 #### Testing
@@ -70,7 +72,7 @@ If you have found OpenDrift useful for your study, please cite it as:
 
 A Journal paper is also in preparation:
 
-```Dagestad K.-F., Röhrs J., Breivik Ø., Aadlandsvik B., OpenDrift: a generic framework for trajectory modeling, Manuscript for submission to Geoscientific Model Development, planned sumbmitted June 2017.```
+```Dagestad K.-F., Röhrs J., Breivik Ø., Aadlandsvik B., OpenDrift: a generic framework for trajectory modeling, Manuscript for submission to Geoscientific Model Development, planned sumbmitted August 2017.```
 
 ### Contact
 
