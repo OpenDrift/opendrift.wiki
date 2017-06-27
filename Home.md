@@ -46,8 +46,8 @@ To be able to run the commandline scripts, add the folder scrips to your PATH, e
 
 ```export PATH=$PATH:$OPENDRIFT_FOLDER/opendrift/scripts/```
 
-The [Basemap](http://matplotlib.org/basemap/) package might need to be installed separately. The recommended way is to first install [Miniconda](http://conda.pydata.org/miniconda.html), and then install Basemap with the command
-```conda install basemap```
+The recommended way is to first install [Miniconda](http://conda.pydata.org/miniconda.html), and then install requirements with the command
+```conda install --yes hdf4 numpy scipy matplotlib basemap netcdf4 configobj```
 
 Note that OpenDrift (as well as some of the requirements) does not support Python3, thus Miniconda2 and not Miniconda3 should be used.
 
