@@ -1,13 +1,24 @@
 OpenDrift comes with a basic Graphical User Interface, which can be started with the command:
 ```
-$ ./opendrift_gui.py  # either from scripts-folder, or after including this folder in your PATH-variable 
+$ ./opendrift_gui.py
 ```
+This command must be run either from scripts-folder, or after including this folder in your PATH-variable 
+On Windows, the opendrift_gui.py script may be launched by a double-click.
 
 ![](https://www.dropbox.com/s/2mueczna0jz7epv/OpenDrift_GUI_screenshot.png?raw=1)
 
-Presently, only the Leeway model (Search and Rescue) and OpenOil (oil drift) is supported by the GUI.
+Presently, only the Leeway model (Search and Rescue) and OpenOil (oil drift) are available in the GUI.
 
 The first step is to select either Leeway or OpenOil from the upper menu.
 Based on this choice, the second dropdown-meny will allow to choose either
   * an oiltype (from [NOAA OilLibrary](https://github.com/NOAA-ORR-ERD/OilLibrary)), or
   * a [Leeway object category](https://www.dropbox.com/s/d5jhwo6y5zldxgh/Drivbanehjelp.pdf?raw=1).
+
+The following steps are the same for both models:
+
+* Choose a start point for the seeding (initialisation) of particles. Latitude and longitude must be given in decimal degrees, and negative longitudes correspond to west of Greenwich.
+* The radius is an uncertainty radius (standard deviation, given in meters) around the given location within which alle the (5000) elements will be seeded.
+* Optional:
+  * the end time can be changed if a continuous release of particles over a time span is desired, simulating e.g. a leaking well, 
+  * the end position can be changed if particles shall be released between the start and end positions, simulating e.g. a ship track.
+  * or a combination of both.
