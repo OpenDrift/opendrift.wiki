@@ -53,4 +53,4 @@ The following sources are used for current, wind and waves, in prioritised order
   * ```Oil budget``` (oil drift only): the time-history of the oil budget is shown 
   * MET Norway only: a button ```Show in Diana``` will launch the Diana analysis tool.
     * Note that this is local Diana, not VGL-version.
-    * The present and previous simulations may be viewed by opening ```Felt -> OpenDrift VpV``` and then selecting ```Leeway``` or ```Oljedrift```. Note that the simulations will be sorted by the starting-time of each simulations, not the time at which the simulation was performed!  
+    * The present and previous simulations may be viewed by opening ```Felt -> OpenDrift VpV``` and then selecting ```Leeway``` or ```Oljedrift```. Note that the simulations will be sorted by the starting-time of the simulations, not the time at which the simulation was performed. 
