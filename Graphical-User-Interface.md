@@ -30,7 +30,7 @@ The following steps are the same for both models:
 * For the coastline [(GSHHS)](http://www.soest.hawaii.edu/wessel/gshhg/), either ```full``` or ```high``` may be chosen. High resolution will be sufficient in most cases, but full resolution might be needed within fjords or in areas with many small islands. Note that full resolution will increase the runtime, in particular for longer simulations.
 
 ## Simulation time
-* Simulations may by run forwards or backwards (backtracking, to check from which the object or oil has drifted)
+* Simulations may by run forwards or backwards (backtracking, to check from where the object or oil has drifted)
 * The simulation duration is given in hours. Note that simulations longer than 100 hours may take significant time (> 10 minutes), especially for oil drift.
 
 The following sources are used for current, wind and waves, in prioritised order:
@@ -43,4 +43,9 @@ The following sources are used for current, wind and waves, in prioritised order
   * Global ECMWF wind at 8 km resolution (only available internally at MET Norway)
 * **Waves**:
   * MET Norway MyWaveWAM model at 8 km resolution, covering the North Atlantic.
-  
+
+## Simulation and analysis  
+The simulation is started by clicking ```PEIS PAO```, which is vossamaol for ```START```.
+The simulation will take from less than a minute for a short (12 hours) Leeway simulation. Oil drift simulations takes more time, due to heavy vertical turbulence calculations. 
+A progress-bar is not yet available in the GUI, but is planned for the near future.
+
