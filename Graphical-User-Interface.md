@@ -45,7 +45,12 @@ The following sources are used for current, wind and waves, in prioritised order
   * MET Norway MyWaveWAM model at 8 km resolution, covering the North Atlantic.
 
 ## Simulation and analysis  
-The simulation is started by clicking ```PEIS PAO```, which is vossamaol for ```START```.
-The simulation will take from less than a minute for a short (12 hours) Leeway simulation. Oil drift simulations takes more time, due to heavy vertical turbulence calculations. 
-A progress-bar is not yet available in the GUI, but is planned for the near future.
-
+* The simulation is started by clicking ```PEIS PAO```, which is vossamaol for ```START```.
+* The simulation will take from less than a minute for a short (12 hours) Leeway simulation. Oil drift simulations takes more time, due to heavy vertical turbulence calculations. 
+  * A progress-bar is not yet available in the GUI, but is planned for the near future.
+* After the simulation, the result may be analysed with buttons appearing at the bottom:
+  * ```Animation```: an animation of the simulation is shown
+  * ```Oil budget``` (oil drift only): the time-history of the oil budget is shown 
+  * MET Norway only: a button ```Show in Diana``` will launch the Diana analysis tool.
+    * Note that this is local Diana, not VGL-version.
+    * The present and previous simulations may be viewed by opening ```Felt -> OpenDrift VpV``` and then selecting ```Leeway``` or ```Oljedrift```. Note that the simulations will be sorted by the starting-time of each simulations, not the time at which the simulation was performed!  
