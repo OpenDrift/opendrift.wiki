@@ -22,3 +22,5 @@ The following steps are the same for both models:
   * the end time can be changed if a continuous release of particles over a time span is desired, simulating e.g. a leaking well, 
   * the end position can be changed if particles shall be released between the start and end positions, simulating e.g. a ship track.
   * or a combination of both.
+* Note that whenever the start position or time is updated, the end position/time will be copied/overwritten.
+
