@@ -7,6 +7,7 @@ On Windows, the opendrift_gui.py script may be launched by a double-click.
 
 ![](https://www.dropbox.com/s/2mueczna0jz7epv/OpenDrift_GUI_screenshot.png?raw=1)
 
+## Choosing a model and object/oiltype
 Presently, only the Leeway model (Search and Rescue) and OpenOil (oil drift) are available in the GUI.
 
 The first step is to select either Leeway or OpenOil from the upper menu.
@@ -16,6 +17,7 @@ Based on this choice, the second dropdown-meny will allow to choose either
 
 The following steps are the same for both models:
 
+## Seeding of particles
 * Choose a start point for the seeding (initialisation) of particles. Latitude and longitude must be given in decimal degrees, and negative longitudes correspond to west of Greenwich.
 * The radius is an uncertainty radius (standard deviation, given in meters) around the given location within which alle the (5000) elements will be seeded.
 * Optional:
@@ -24,7 +26,10 @@ The following steps are the same for both models:
   * or a combination of both.
 * Note that whenever the start position or time is updated, the end position/time will be copied/overwritten.
 
+## Coastline resolution
 * For the coastline [(GSHHS)](http://www.soest.hawaii.edu/wessel/gshhg/), either ```full``` or ```high``` may be chosen. High resolution will be sufficient in most cases, but full resolution might be needed within fjords or in areas with many small islands. Note that full resolution will increase the runtime, in particular for longer simulations.
+
+## Simulation time
 * Simulations may by run forwards or backwards (backtracking, to check from which the object or oil has drifted)
 * The simulation duration is given in hours. Note that simulations longer than 100 hours may take significant time (> 10 minutes), especially for oil drift.
 
