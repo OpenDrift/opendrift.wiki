@@ -40,9 +40,12 @@ The following sources are used for current, wind and waves, in prioritised order
   * Global Hycom model at 10 km resolution. Coverage from 2016 until present (no forecast).
 * **Wind**:
   * MET Norway MEPS (Arome) model covering Norway, Sweden at 2.5 km resolution. Coverage from a few hours back until about 60 hours into the future.
-  * Global ECMWF wind at 8 km resolution (only available internally at MET Norway)
+  * Global ECMWF wind at 8 km resolution (only available internally at MET Norway). Coverage from 14 days back in time until 10 days into the future.
 * **Waves**:
   * MET Norway MyWaveWAM model at 8 km resolution, covering the North Atlantic.
+
+The forcing data are obtained/downloaded from remote servers (Thredds, OPeNDAP) during the simulation.
+Possibility to modify/configure the forcing data is planned for the near future.
 
 ## Simulation and analysis  
 * The simulation is started by clicking ```PEIS PAO```, which is vossamaol for ```START```.
