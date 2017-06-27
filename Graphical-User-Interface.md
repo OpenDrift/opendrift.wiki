@@ -28,11 +28,14 @@ The following steps are the same for both models:
 * Simulations may by run forwards or backwards (backtracking, to check from which the object or oil has drifted)
 * The simulation duration is given in hours. Note that simulations longer than 100 hours may take significant time (> 10 minutes), especially for oil drift.
 
-The following sources are used for wind, waves and currents, in prioritised order:
-* current:
+The following sources are used for current, wind and waves, in prioritised order:
+* **Current**:
   * MET Norway NorKyst ROMS model covering the full Norwegian coastline at 800 m resolution. Coverage from June 2016 until about 60 hours into the future
   * MET Norway Nordic4 ROMS model covering the North Atlantic 4 km resolution. Coverage from June 2016 until about 5 days into the future
   * Global Hycom model at 10 km resolution. Coverage from 2016 until present (no forecast).
-* Wind:
+* **Wind**:
   * MET Norway MEPS (Arome) model covering Norway, Sweden at 2.5 km resolution. Coverage from a few hours back until about 60 hours into the future.
+  * Global ECMWF wind at 8 km resolution (only available internally at MET Norway)
+* **Waves**:
+  * MET Norway MyWaveWAM model at 8 km resolution, covering the North Atlantic.
   
