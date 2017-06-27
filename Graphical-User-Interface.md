@@ -24,4 +24,6 @@ The following steps are the same for both models:
   * or a combination of both.
 * Note that whenever the start position or time is updated, the end position/time will be copied/overwritten.
 
-* For the coastline [(GSHHS)](http://www.soest.hawaii.edu/wessel/gshhg/), either ```full``` or ```high``` may be chosen. High resolution will be sufficient in most cases, but full resolution might be needed within fjords or in an area with several small islands. Note that full resolution will increase the runtime, in particular for longer simulations.
+* For the coastline [(GSHHS)](http://www.soest.hawaii.edu/wessel/gshhg/), either ```full``` or ```high``` may be chosen. High resolution will be sufficient in most cases, but full resolution might be needed within fjords or in areas with many small islands. Note that full resolution will increase the runtime, in particular for longer simulations.
+* Simulations may by run forwards or backwards (backtracking, to check from which the object or oil has drifted)
+* The simulation duration is given in hours. Note that simulations longer than 100 hours may take significant time (> 10 minutes), especially for oil drift.
