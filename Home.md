@@ -46,14 +46,20 @@ To be able to run the commandline scripts, add the folder scrips to your PATH, e
 
 ```export PATH=$PATH:$OPENDRIFT_FOLDER/opendrift/scripts/```
 
-If the above installation command does not work on your machine, the recommended way is to first install [Miniconda](http://conda.pydata.org/miniconda.html), and then install requirements with the command
+If some of the requirements should be missing, the recommendation is to first install [Miniconda](http://conda.pydata.org/miniconda.html), and then install requirements with the command:
+
 ```conda install --yes hdf4 numpy scipy matplotlib basemap netcdf4 configobj```
-Note that OpenDrift (as well as some of the requirements) does not support Python3, thus Miniconda2 and not Miniconda3 should be used. 
+
+Note that OpenDrift (as well as some of the requirements) does not support Python3, thus Miniconda2 and not Miniconda3 should be used. After this, OpenDrift can be installed with commands given above.
 
 OpenDrift has been tested on various Linux, Mac and Windows operating systems.
 
 #### Testing
-To test that OpenDrift works as expected, run the script ```testall``` in the root folder. The last line of the output should report that all tests have been executed successfully.
+To test that OpenDrift works as expected, run the script ```testall``` in the root folder. On Windows, tests can be run from dos prompt in the main opendrift-folder with the following command:
+```
+python -m unittest discover tests -p test_*.py
+```
+The last line of the output should report that all tests have been executed successfully.
  
 For a demonstration of various capabilities, run some of the executable example scripts located in the subfolder ```examples```. Some of the scripts use sample netCDF files provided in the test_data folder, and others obtain data from online resources (Thredds).
 If this works well, you may play with the model by editing the example scripts.
