@@ -52,7 +52,7 @@ Possibility to modify/configure the forcing data is planned for the near future.
 * The simulation will take from less than a minute for a short (12 hours) Leeway simulation and up to 10 minutes or more for a long (100 hours) oil drift simulation. Oil drift simulations takes more time due to heavy vertical turbulence calculations. 
   * A progress-bar is not yet available in the GUI, but is planned for the near future.
 * After the simulation, the result may be analysed with buttons appearing at the bottom:
-  * ```Animation```: an animation of the simulation is shown
+  * ```Animation```: an animation of the simulation is shown. There is presently no possibility to save this animation to file from the GUI.
   * ```Oil budget``` (oil drift only): the time-history of the [oil budget](https://github.com/OpenDrift/opendrift/wiki/OpenOil---oil-drift-model) is shown 
   * MET Norway only: a button ```Show in Diana``` will launch the Diana analysis tool.
     * Note that this is local Diana, not VGL-version.
