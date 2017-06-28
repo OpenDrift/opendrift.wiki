@@ -33,17 +33,18 @@ The following steps are the same for both models:
 * Simulations may by run forwards or backwards (backtracking, to check from where the object or oil has drifted)
 * The simulation duration is given in hours. Note that simulations longer than 100 hours may take significant time (> 10 minutes), especially for oil drift.
 
+## Forcing data
 The following sources are used for current, wind and waves, in prioritised order:
 * **Current**:
-  * MET Norway NorKyst ROMS model covering the full Norwegian coastline at 800 m resolution. Coverage from 14 Sept 2016 until about 60 hours into the future
-  * MET Norway Nordic4 ROMS model covering the North Atlantic 4 km resolution. Coverage from 19 Sept 2016 until about 5 days into the future
+  * MET Norway [NorKyst ROMS model](http://thredds.met.no/thredds/dodsC/sea/norkyst800m/1h/aggregate_be) covering the full Norwegian coastline at 800 m resolution. Coverage from 14 Sept 2016 until about 60 hours into the future
+  * MET Norway [Nordic4 ROMS model](http://thredds.met.no/thredds/dodsC/sea/nordic4km/zdepths1h/aggregate_be) covering the North Atlantic 4 km resolution. Coverage from 19 Sept 2016 until about 5 days into the future
   * [Global Hycom model](http://tds.hycom.org/thredds/dodsC/GLBu0.08/expt_91.2/uv3z) at 10 km resolution. Coverage from two months back in time until present (no forecast).
 * **Wind**:
-  * MET Norway MEPS (Arome) model covering Norway, Sweden at 2.5 km resolution. Coverage from a few hours back until about 60 hours into the future.
-  * MET Norway Arome Arctic model covering the Barents Sea and part of the Arctic at 2.5 km resolution. Coverage from a few hours back until about 60 hours into the future.
+  * MET Norway [MEPS](http://thredds.met.no/thredds/dodsC/meps25files/meps_det_pp_2_5km_latest.nc) (Arome) model covering Norway, Sweden at 2.5 km resolution. Coverage from a few hours back until about 60 hours into the future.
+  * MET Norway [Arome Arctic](http://thredds.met.no/thredds/dodsC/aromearcticlatest/arome_arctic_pp_2_5km_latest.nc) model covering the Barents Sea and part of the Arctic at 2.5 km resolution. Coverage from a few hours back until about 60 hours into the future.
   * [Global NCEP GFS](http://oos.soest.hawaii.edu/thredds/dodsC/hioos/model/atm/ncep_global/NCEP_Global_Atmospheric_Model_best.ncd') winds. Coverage from two months back in time until 7 days into the future.
 * **Waves**:
-  * MET Norway MyWaveWAM model at 8 km resolution, covering the North Atlantic. Coverage from 18 Sept 2016 until about 60 hours into the future.
+  * MET Norway [MyWaveWAM model](http://thredds.met.no/thredds/dodsC/sea/mywavewam4/mywavewam4_be) at 8 km resolution, covering the North Atlantic. Coverage from 18 Sept 2016 until about 60 hours into the future.
   * Whenever wave data is not available, OpenDrift will calculate wave parameters from wind.
 
 The forcing data are obtained/downloaded from remote servers (Thredds, OPeNDAP) during the simulation.
