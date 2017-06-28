@@ -1,4 +1,4 @@
-OpenDrift does not yet come with a graphical user interface, so the only way to operate the model is through a set of Python commands. This is however very simple, and does not require much knowledge of Python.
+OpenDrift does come with a basic [graphical user interface](https://github.com/OpenDrift/opendrift/wiki/Graphical-User-Interface), but the most flexible and powerful way to operate the model is through a set of Python commands. This requires only basic knowledge of Python.
 
 The best way to get familiar with OpenDrift is to run and examine/edit the example-scripts located in the root folder. The main steps involved are explained below.
 
