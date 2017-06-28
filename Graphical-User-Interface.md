@@ -53,7 +53,7 @@ Possibility to modify/configure the forcing data is planned for the near future.
   * A progress-bar is not yet available in the GUI, but is planned for the near future.
 * After the simulation, the result may be analysed with buttons appearing at the bottom:
   * ```Animation```: an animation of the simulation is shown
-  * ```Oil budget``` (oil drift only): the time-history of the oil budget is shown 
+  * ```Oil budget``` (oil drift only): the time-history of the [oil budget](https://github.com/OpenDrift/opendrift/wiki/OpenOil---oil-drift-model) is shown 
   * MET Norway only: a button ```Show in Diana``` will launch the Diana analysis tool.
     * Note that this is local Diana, not VGL-version.
     * The present and previous simulations may be viewed by opening ```Felt -> OpenDrift VpV``` and then selecting ```Leeway``` or ```Oljedrift```. Note that the simulations will be sorted by the starting-time of the simulations, not the time at which the simulation was performed. 
