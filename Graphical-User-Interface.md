@@ -35,14 +35,16 @@ The following steps are the same for both models:
 
 The following sources are used for current, wind and waves, in prioritised order:
 * **Current**:
-  * MET Norway NorKyst ROMS model covering the full Norwegian coastline at 800 m resolution. Coverage from June 2016 until about 60 hours into the future
-  * MET Norway Nordic4 ROMS model covering the North Atlantic 4 km resolution. Coverage from June 2016 until about 5 days into the future
-  * Global Hycom model at 10 km resolution. Coverage from 2016 until present (no forecast).
+  * MET Norway NorKyst ROMS model covering the full Norwegian coastline at 800 m resolution. Coverage from 14 Sept 2016 until about 60 hours into the future
+  * MET Norway Nordic4 ROMS model covering the North Atlantic 4 km resolution. Coverage from 19 Sept 2016 until about 5 days into the future
+  * [Global Hycom model](http://tds.hycom.org/thredds/dodsC/GLBu0.08/expt_91.2/uv3z) at 10 km resolution. Coverage from two months back in time until present (no forecast).
 * **Wind**:
   * MET Norway MEPS (Arome) model covering Norway, Sweden at 2.5 km resolution. Coverage from a few hours back until about 60 hours into the future.
-  * Global ECMWF wind at 8 km resolution (only available internally at MET Norway). Coverage from 14 days back in time until 10 days into the future.
+  * MET Norway Arome Arctic model covering the Barents Sea and part of the Arctic at 2.5 km resolution. Coverage from a few hours back until about 60 hours into the future.
+  * [Global NCEP GFS](http://oos.soest.hawaii.edu/thredds/dodsC/hioos/model/atm/ncep_global/NCEP_Global_Atmospheric_Model_best.ncd') winds. Coverage from two months back in time until 7 days into the future.
 * **Waves**:
-  * MET Norway MyWaveWAM model at 8 km resolution, covering the North Atlantic.
+  * MET Norway MyWaveWAM model at 8 km resolution, covering the North Atlantic. Coverage from 18 Sept 2016 until about 60 hours into the future.
+  * Whenever wave data is not available, OpenDrift will calculate wave parameters from wind.
 
 The forcing data are obtained/downloaded from remote servers (Thredds, OPeNDAP) during the simulation.
 Possibility to modify/configure the forcing data is planned for the near future.
