@@ -45,7 +45,8 @@ The following sources are used for current, wind and waves, in prioritised order
   * [Global NCEP GFS](http://oos.soest.hawaii.edu/thredds/dodsC/hioos/model/atm/ncep_global/NCEP_Global_Atmospheric_Model_best.ncd') winds. Coverage from two months back in time until 7 days into the future.
 * **Waves**:
   * MET Norway [MyWaveWAM model](http://thredds.met.no/thredds/dodsC/sea/mywavewam4/mywavewam4_be) at 8 km resolution, covering the North Atlantic. Coverage from 18 Sept 2016 until about 60 hours into the future.
-  * Whenever wave data is not available, OpenDrift will calculate wave parameters from wind.
+
+Whenever wave data is not available, OpenDrift will calculate wave parameters from wind. Whenever wind or current is missing, OpenDrift will continue with zero winds or currents, as long as other forcing data is available. Coverage can be seen from the text logs; a better visualisation of this is planned for the future.
 
 The forcing data are obtained/downloaded from remote servers (Thredds, OPeNDAP) during the simulation.
 Possibility to modify/configure the forcing data is planned for the near future.
