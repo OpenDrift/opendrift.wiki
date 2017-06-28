@@ -55,6 +55,7 @@ Possibility to modify/configure the forcing data is planned for the near future.
 * The simulation is started by clicking ```PEIS PAO```, which is vossamaol for ```START```.
 * The simulation will take from less than a minute for a short (12 hours) Leeway simulation and up to 10 minutes or more for a long (100 hours) oil drift simulation. Oil drift simulations takes more time due to heavy vertical turbulence calculations. 
   * A progress-bar is not yet available in the GUI, but is planned for the near future.
+  * It is presently not possible to stop an ongoing simulation, except for using a task manager (or ```kill``` command in Linux)
 * After the simulation, the result may be analysed with buttons appearing at the bottom:
   * ```Animation```: an animation of the simulation is shown. There is presently no possibility to save this animation to file from the GUI.
   * ```Oil budget``` (oil drift only): the time-history of the [oil budget](https://github.com/OpenDrift/opendrift/wiki/OpenOil---oil-drift-model) is shown 
