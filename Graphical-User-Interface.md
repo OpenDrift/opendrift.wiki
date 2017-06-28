@@ -25,6 +25,7 @@ The following steps are the same for both models:
   * the end position can be changed if particles shall be released between the start and end positions, simulating e.g. a ship track.
   * or a combination of both.
 * Note that whenever the start position or time is updated, the end position/time will be copied/overwritten.
+* By clicking ```Check seeding``` it is possible to see a plot of the seedig positions before the simulation is started. Note that it takes about 5 seconds to generate this plot, and even 30 seconds if full resolution coastline is chosen.
 
 ## Coastline resolution
 * For the coastline [(GSHHS)](http://www.soest.hawaii.edu/wessel/gshhg/), either ```full``` or ```high``` may be chosen. High resolution will be sufficient in most cases, but full resolution might be needed within fjords or in areas with many small islands. Note that full resolution will increase the runtime, in particular for longer simulations.
