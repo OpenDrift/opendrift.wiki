@@ -21,7 +21,7 @@ See [Requirements](Background-requirements) and [Data model](data-model) for mor
 * May use backup driver models (e.g. current, wind, waves) for robustness if first choice is not available
 * May run backwards in time by simply specifying a negative time step
 * Output saved to CF-compliant netCDF files (but export modules may be written for other formats).
-* Basic graphical user interface (presently supports only OpenOil and Leeway)
+* Basic [graphical user interface](https://github.com/OpenDrift/opendrift/wiki/Graphical-User-Interface) (presently supports only OpenOil and Leeway)
 * Coming soon:
   * Input from ensemble models
 
