@@ -40,7 +40,7 @@ The following sources are used for current, wind and waves, in prioritised order
   * MET Norway [Nordic4 ROMS model](http://thredds.met.no/thredds/dodsC/sea/nordic4km/zdepths1h/aggregate_be) covering the North Atlantic 4 km resolution. Coverage from 19 Sept 2016 until about 5 days into the future
   * [Global Hycom model](http://tds.hycom.org/thredds/dodsC/GLBu0.08/expt_91.2/uv3z) at 10 km resolution. Coverage from two months back in time until present (no forecast).
 * **Wind**:
-  * MET Norway [MEPS](http://thredds.met.no/thredds/dodsC/meps25files/meps_det_pp_2_5km_latest.nc) (Arome) model covering Norway, Sweden at 2.5 km resolution. Coverage from a few hours back until about 60 hours into the future.
+  * MET Norway [MEPS](http://thredds.met.no/thredds/dodsC/meps25files/meps_det_pp_2_5km_latest.nc) (Arome) model covering Norway and Sweden with surrounding ocean at 2.5 km resolution. Coverage from a few hours back until about 60 hours into the future.
   * MET Norway [Arome Arctic](http://thredds.met.no/thredds/dodsC/aromearcticlatest/arome_arctic_pp_2_5km_latest.nc) model covering the Barents Sea and part of the Arctic at 2.5 km resolution. Coverage from a few hours back until about 60 hours into the future.
   * [Global NCEP GFS](http://oos.soest.hawaii.edu/thredds/dodsC/hioos/model/atm/ncep_global/NCEP_Global_Atmospheric_Model_best.ncd') winds. Coverage from two months back in time until 7 days into the future.
 * **Waves**:
