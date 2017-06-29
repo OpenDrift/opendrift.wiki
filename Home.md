@@ -48,7 +48,7 @@ To be able to run the commandline scripts, add the folder scrips to your PATH, e
 
 If some of the requirements should be missing, the recommendation is to first install [Miniconda](http://conda.pydata.org/miniconda.html), and then install requirements with the command:
 
-```conda install --yes hdf4 numpy scipy matplotlib basemap netcdf4 configobj pillow```
+```conda install --yes hdf4 numpy scipy matplotlib basemap netcdf4 configobj pillow gdal```
 
 Note that OpenDrift (as well as some of the requirements) does not support Python3, thus Miniconda2 and not Miniconda3 should be used. After this, OpenDrift can be installed with commands given above.
 
