@@ -74,7 +74,6 @@ OpenDrift is licensed under [GPL v2.0](https://www.gnu.org/licenses/gpl-2.0.txt)
 If you have found OpenDrift useful for your study, please cite it as:
 
 ```Dagestad, K.-F., Röhrs, J., Breivik, Ø., and Ådlandsvik, B.: OpenDrift v1.0: a generic framework for trajectory modeling, Geosci. Model Dev. Discuss., https://doi.org/10.5194/gmd-2017-205, in review, 2017.```
-```
 
 ### Contact
 
