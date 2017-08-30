@@ -73,11 +73,8 @@ OpenDrift is licensed under [GPL v2.0](https://www.gnu.org/licenses/gpl-2.0.txt)
 
 If you have found OpenDrift useful for your study, please cite it as:
 
-```Knut-Frode Dagestad, Johannes Röhrs, Øyvind Breivik, & Bjorn Aadlandsvik. (2017). First release of OpenDrift, an open source framework for ocean trajectory modelling [Data set]. Zenodo. https://doi.org/10.5281/zenodo.582321```
-
-A Journal paper is also in preparation:
-
-```Dagestad K.-F., Röhrs J., Breivik Ø., Aadlandsvik B., OpenDrift: a generic framework for trajectory modeling, Manuscript for submission to Geoscientific Model Development, planned sumbmitted August 2017.```
+```Dagestad, K.-F., Röhrs, J., Breivik, Ø., and Ådlandsvik, B.: OpenDrift v1.0: a generic framework for trajectory modeling, Geosci. Model Dev. Discuss., https://doi.org/10.5194/gmd-2017-205, in review, 2017.```
+```
 
 ### Contact
 
