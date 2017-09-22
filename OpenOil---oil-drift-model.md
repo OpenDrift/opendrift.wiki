@@ -7,6 +7,7 @@ Below is output from running [this example](https://github.com/knutfrode/opendri
 ![Drift](https://dl.dropboxusercontent.com/u/15885758/opendrift/OpenOil/openoil3d_drift.png)
 
 ![Oil budget](https://dl.dropboxusercontent.com/u/15885758/opendrift/OpenOil/openoil3d_oil_budget.png)
+
 The oil budget consists of the following categories:
 - evaporated: the sum of variable ```mass_evaporated``` for all elements
 - surface: the sum of variable ```mass_oil``` for all elements not stranded where z = 0
