@@ -17,7 +17,7 @@ The oil budget consists of the following categories:
 
 The sum (total mass) shall equal the mass released. Note that the mass of oil is conserved, whereas the volume may change with changes in density and water uptake (emulsification). Therefore mass should be used for budgets, eventually converted to volume (by dividing on density) in the final step before presentation.
 
-![Average water content fraction](https://dl.dropboxusercontent.com/u/15885758/opendrift/OpenOil/openoil3d_water_fraction.png)
+![Average water content fraction](https://dl.dropboxusercontent.com/s/a3gps0ganyamvwa/openoil3d_water_fraction.png?dl=0)
 
 Note that ```mass_oil``` is the mass of pure oil. The mass of oil emulsion (oil containing entrained water droplets) can be calculated as:
  - ```mass_emulsion = mass_oil / (1 - water_fraction)```
