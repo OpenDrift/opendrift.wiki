@@ -5,6 +5,7 @@ The oil weathering calculations is based on the [NOAA-ERR-ERD OilLibrary](https:
 Below is output from running [this example](https://github.com/knutfrode/opendrift/blob/master/examples/example_openoil3d.py)
 
 ![Drift](https://dl.dropboxusercontent.com/u/15885758/opendrift/OpenOil/openoil3d_drift.png)
+![Drift](https://www.dropbox.com/s/vcxi83x51c7ho05/openoil3d_oil_budget.png?dl=0)
 
 ![Oil budget](https://dl.dropboxusercontent.com/u/15885758/opendrift/OpenOil/openoil3d_oil_budget.png)
 
