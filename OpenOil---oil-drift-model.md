@@ -10,7 +10,8 @@ Below is output from running [this example](https://github.com/knutfrode/opendri
 The oil budget consists of the following categories:
 - evaporated: the sum of variable ```mass_evaporated``` for all elements
 - surface: the sum of variable ```mass_oil``` for all elements not stranded where z = 0
-- submerged: the sum of variable ```mass_oil``` for all elements not stranded where z < 0
+- submerged: the sum of variable ```mass_oil``` for all elements not stranded or disperged, and where z < 0
+- disperged: the sum of variable ```mass_oil``` for all elements which are disperged
 - stranded: the sum of variable ```mass_oil``` for all elements which are stranded
 
 ![Average water content fraction](https://dl.dropboxusercontent.com/u/15885758/opendrift/OpenOil/openoil3d_water_fraction.png)
