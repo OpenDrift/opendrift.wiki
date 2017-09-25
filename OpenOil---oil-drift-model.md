@@ -9,11 +9,11 @@ Below is output from running [this example](https://github.com/knutfrode/opendri
 ![Oil budget](https://dl.dropboxusercontent.com/s/vcxi83x51c7ho05/openoil3d_oil_budget.png?dl=0)
 
 The oil budget consists of the following categories:
-- evaporated: the sum of variable ```mass_evaporated``` for all elements
 - surface: the sum of variable ```mass_oil``` for all active elements where z = 0
 - submerged: the sum of variable ```mass_oil``` for all active elements where z < 0
-- disperged: the sum of variable ```mass_dispersed``` for all elements
 - stranded: the sum of variable ```mass_oil``` for all elements which are stranded
+- evaporated: the sum of variable ```mass_evaporated``` for all elements
+- disperged: the sum of variable ```mass_dispersed``` for all elements
 
 The sum (total mass) shall equal the mass released. Note that the mass of oil is conserved, whereas the volume may change with changes in density and water uptake (emulsification). Therefore mass should be used for budgets, eventually converted to volume (by dividing on density) in the final step before presentation.
 
