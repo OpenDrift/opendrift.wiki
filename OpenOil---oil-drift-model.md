@@ -12,7 +12,7 @@ The oil budget consists of the following categories:
 - evaporated: the sum of variable ```mass_evaporated``` for all elements
 - surface: the sum of variable ```mass_oil``` for all active elements where z = 0
 - submerged: the sum of variable ```mass_oil``` for all active elements where z < 0
-- disperged: the sum of variable ```mass_oil``` for all elements which are disperged
+- disperged: the sum of variable ```mass_dispersed``` for all elements
 - stranded: the sum of variable ```mass_oil``` for all elements which are stranded
 
 The sum (total mass) shall equal the mass released. Note that the mass of oil is conserved, whereas the volume may change with changes in density and water uptake (emulsification). Therefore mass should be used for budgets, eventually converted to volume (by dividing on density) in the final step before presentation.
