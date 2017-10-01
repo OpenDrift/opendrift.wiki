@@ -44,6 +44,8 @@ python setup.py develop --user
 ```
 
 The ```--user``` flag can be omitted if you want OpenDrift to be available for other users on the same machine.
+By including the keyword ```develop``` it is not necessary to re-install OpenDrift after each update (```git pull```).
+
 To be able to run the commandline scripts, add the folder scrips to your PATH, e.g in .bashrc:
 
 ```export PATH=$PATH:$OPENDRIFT_FOLDER/opendrift/scripts/```
