@@ -27,8 +27,8 @@ A class diagram and a more detailed description of the classes is given below.
 ***
 
 ### Reader
-A "Reader" is a class to read/retrieve input/driver data from a particular source. This can be a specific model (NorKyst800, Arome...) or source of observations (HF-radar, scatterometer...), with a specific file format/type, stored locally or retrieved through web protocols (e.g. OPeNDAP).
-A Reader must contain the following:
+A "Reader" is a class to read/retrieve input/driver data from a particular source, or file format. This can be e.g. CF compliant NetCDF files, a specific model (ROMS) or source of observations (HF-radar, scatterometer...), with a specific file format/type, stored locally or retrieved through web protocols (e.g. OPeNDAP).
+A Reader object must provide the following information, as reader by the class constructor (```__init__```):
 * **proj4** (string)
   * declaring the spatial reference system ("projection") for which data can be requested
 * **xmin, xmax, delta_x, ymin, ymax, delta_y** (floats)
@@ -48,7 +48,7 @@ A Reader must contain the following:
   * output:
     * a dictionary with:
       * key: variable name
-      * value: 3D array (**depth, y, x**), or a scalar/constant. A list of values (3D or scalar) is returned for an ensemble model. Missing values (outside of domain, on land etc should be represented as masked values (masked array).
+      * value: 3D array (**depth, y, x**), or a scalar/constant. A list of values (3D or scalar) is returned for an ensemble model. Missing values (outside of domain, on land etc should be represented as masked values (NaNs or masked array).
     * arrays with corresponding values of depth, y, x
 
 
