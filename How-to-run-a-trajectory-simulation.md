@@ -314,7 +314,7 @@ A variable field from any of the readers may be used as background to the plot b
 ```
 >>> o.plot(background=['x_sea_water_velocity', 'y_sea_water_velocity'])
 ```
-This may be useful for visualising where the model (reader) eventually may be missing data (white areas on the plot below). Note that the "holes" may be filled/interpolated by setting the reader interpolation to 'linearND' (see above).
+This may be useful for visualising where the model (reader) eventually may be missing data (white areas on the plot below). Note that the "holes" will be filled/interpolated during the simulation, with the default interpolation method ('LinearNDFast', see above).
 Contourlines are plotted instead of background color if parameter 'contourlines' is set to True or to a list of values for the contour levels.
 ![](https://www.dropbox.com/s/91pco06cwkuhtyp/OpenDrift_background.png?raw=1)
 
