@@ -1,6 +1,6 @@
 OpenDrift does come with a basic [graphical user interface](https://github.com/OpenDrift/opendrift/wiki/Graphical-User-Interface), but the most flexible and powerful way to operate the model is through a set of Python commands. This requires only basic knowledge of Python.
 
-The best way to get familiar with OpenDrift is to run and examine/edit the example-scripts located in the root folder. The main steps involved are explained below.
+The best way to get familiar with OpenDrift is to run and examine/edit the example-scripts located in the [examples](https://github.com/OpenDrift/opendrift/tree/master/examples) folder. The main steps involved are explained below.
 
 ### 1. Import a specific **model** for the relevant application
 
