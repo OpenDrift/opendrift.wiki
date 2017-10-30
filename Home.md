@@ -46,7 +46,7 @@ python setup.py develop --user
 The ```--user``` flag can be omitted if you want OpenDrift to be available for other users on the same machine.
 By including the keyword ```develop``` it is not necessary to re-install OpenDrift after each update (```git pull```).
 
-To be able to run the commandline scripts, add the folder scrips to your PATH, e.g in .bashrc:
+To be able to run the [commandline scripts](https://github.com/OpenDrift/opendrift/tree/master/opendrift/scripts), add the folder scrips to your PATH, e.g in .bashrc:
 
 ```export PATH=$PATH:$OPENDRIFT_FOLDER/opendrift/scripts/```
 
@@ -67,7 +67,7 @@ python -m unittest discover tests -p test_*.py
 ```
 The last line of the output should report that all tests have been executed successfully.
  
-For a demonstration of various capabilities, run some of the executable example scripts located in the subfolder ```examples```. Some of the scripts use sample netCDF files provided in the test_data folder, and others obtain data from online resources (Thredds).
+For a demonstration of various capabilities, run some of the executable example scripts located in the subfolder [examples](https://github.com/OpenDrift/opendrift/tree/master/opendrift/examples/). Some of the scripts use sample netCDF files provided in the test_data folder, and others obtain data from online resources (Thredds).
 If this works well, you may play with the model by editing the example scripts.
 
 [Here is a detailed explanation of the steps involved when running the model](How-to-run-a-trajectory-simulation).
