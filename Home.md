@@ -67,7 +67,7 @@ python -m unittest discover tests -p test_*.py
 ```
 The last line of the output should report that all tests have been executed successfully.
  
-For a demonstration of various capabilities, run some of the executable example scripts located in the subfolder [examples](https://github.com/OpenDrift/opendrift/tree/master/opendrift/examples/). Some of the scripts use sample netCDF files provided in the test_data folder, and others obtain data from online resources (Thredds).
+For a demonstration of various capabilities, run some of the executable example scripts located in the subfolder [examples](https://github.com/OpenDrift/opendrift/tree/master/examples). Some of the scripts use sample netCDF files provided in the test_data folder, and others obtain data from online resources (Thredds).
 If this works well, you may play with the model by editing the example scripts.
 
 [Here is a detailed explanation of the steps involved when running the model](How-to-run-a-trajectory-simulation).
