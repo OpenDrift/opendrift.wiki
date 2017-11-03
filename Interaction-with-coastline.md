@@ -1,6 +1,6 @@
 OpenDrift supports three different types of interaction with coastline/land:
 
-To deactivate elements hitting the coastline (default for OpenOil):
+To deactivate elements hitting the coastline (default for OpenOil and Leeway):
 ```
 >>> o.set_config('general:coastline_action', 'stranding')
 ```
