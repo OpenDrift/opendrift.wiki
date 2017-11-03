@@ -18,6 +18,3 @@ For no interaction with coastline/land (default for WindBlow):
 ```
 
 ![Animation](https://dl.dropboxusercontent.com/s/kkbyvadkdyem2eu/none.gif?dl=0)
-
-
-Note that if landmask and current are obtained from different readers (e.g. basemap and an ocean model), elements might get trapped at positions where the ocean model has a land pixel (i.e. zero current), if the corresponding point is offshore according to the landmask. For this case, the landmask should be taken from the same source as the current (i.e. a basemap reader should not be added manually). If elements are also moved by wind, this is not a problem, as wind is defined also over land.
