@@ -10,7 +10,8 @@ We hope to parallelise OpenDrift in the near future, to improve performance on m
   * limit the number of variables saved to disk (and stored in memory) by providing a list of needed variables as the list ```'export_variables'``` when calling run()
 * Reading data from local files is faster than from remote servers, e.g. Thredds, although the latter is very convenient.
 * For the 3D models, vertical mixing takes considerable time. If not needed, this can be switched off by setting  ```o.config['processes']['turbulentmixing'] = False```
-  * The mixing can also be significantly speeded up by using constant TS-profiles during the iterations, by specifying ```o.config['turbulentmixing']['TSprofiles'] = False```
+  * An upper limit may be given to the number of iterations per outer timestep, as illustrated in [this example](https://github.com/OpenDrift/opendrift/blob/master/examples/example_verticalmixing.py)
+  * The mixing can also be significantly speeded up by using constant TS-profiles during the iterations, by specifying ```o.config['turbulentmixing']['TSprofiles'] = False``` (which is default)
   * The mixing may also be speeded up by setting a larger vertical resolution, which further allows for a larger time step (order dz^2).
     * mixing vertical resolution can be adjusted by ```o.config['turbulentmixing']['verticalresolution'] = 2 # meters```
     * mixing time step can be adjusted by ```o.config['turbulentmixing']['timestep'] = 4  # seconds```
