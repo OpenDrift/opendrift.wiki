@@ -4,7 +4,7 @@ OpenDrift is fairly optimised Python code, but simulations may take long time (e
 We hope to parallelise OpenDrift in the near future, to improve performance on machines with many cores. In the meantime, the following can be done to increase performance or decrease memory and disk usage:
 
 * Decrease the number of particles to a minimum
-* Use as large time steps as possible. When calling method run(), one can specify '```time_step```' which is the internal time step for calculation, and ```'time_step_output'``` which is the steps at which data are stored in memory (and written to file if ```outfile``` is specified)
+* Not using as larger time steps than necessary. When calling method run(), one can specify '```time_step```' which is the internal time step for calculation, and ```'time_step_output'``` which is the steps at which data are stored in memory (and written to file if ```outfile``` is specified)
 * Reduce memory consumption by either:
   * specifying ```'export_buffer_length'``` in run(). 100 is default, but a smaller value may be specified if there are very many elements (~millions)
   * limit the number of variables saved to disk (and stored in memory) by providing a list of needed variables as the list ```'export_variables'``` when calling run()
