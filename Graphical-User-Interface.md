@@ -2,7 +2,7 @@ OpenDrift comes with a basic Graphical User Interface, which can be started with
 ```
 $ opendrift_gui.py
 ```
-given that the scripts-folder is added to your PATH-variable. Otherwise, the command ```$ python opendrift_gui.py```
+given that the [scripts-folder](https://github.com/OpenDrift/opendrift/tree/master/opendrift/scripts) is added to your PATH-variable. Otherwise, the command ```$ python opendrift_gui.py```
 should be run from within the scripts-folder. On Windows, the opendrift_gui.py script may be launched by a double-click.
 
 ![](https://www.dropbox.com/s/2mueczna0jz7epv/OpenDrift_GUI_screenshot.png?raw=1)
