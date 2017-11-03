@@ -8,7 +8,7 @@ We hope to parallelise OpenDrift in the near future, to improve performance on m
 * Reduce memory consumption by either:
   * specifying ```'export_buffer_length'``` in run(). 100 is default, but a smaller value may be specified if there are very many elements (~millions)
   * limit the number of variables saved to disk (and stored in memory) by providing a list of needed variables as the list ```'export_variables'``` when calling run()
-* Interpolating reader data from 2D/3D blocks to the element positions can take considerable time if elements are spread over a large geographial region. For a given reader, the interpolation can be specified as ```<reader>.interpolation='nearest'``` (which is default) for a very fast nearest neighbour interpolation. The drawback is that there is no interpolation towards coast or islands. Specifying ```<reader>.interpolation='linearND'``` solves this issue, but takes considerably longer time.
+* Reading data from local files is faster than from remote servers, e.g. Thredds, although the latter is very convenient.
 * For the 3D models, vertical mixing takes considerable time. If not needed, this can be switched off by setting  ```o.config['processes']['turbulentmixing'] = False```
   * The mixing can also be significantly speeded up by using constant TS-profiles during the iterations, by specifying ```o.config['turbulentmixing']['TSprofiles'] = False```
   * The mixing may also be speeded up by setting a larger vertical resolution, which further allows for a larger time step (order dz^2).
