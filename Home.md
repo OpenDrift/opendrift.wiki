@@ -24,8 +24,7 @@ A journal paper about OpenDrift is published in [Geoscientific Model Development
 * May run backwards in time by simply specifying a negative time step
 * Output saved to CF-compliant netCDF files (but export modules may be written for other formats).
 * Basic [graphical user interface](https://github.com/OpenDrift/opendrift/wiki/Graphical-User-Interface) (presently supports only OpenOil and Leeway)
-* Coming soon:
-  * Input from ensemble models
+* Input from [ensemble models](https://github.com/OpenDrift/opendrift/blob/master/examples/example_ensemble.py)
 
 
 ### Disclaimer
