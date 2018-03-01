@@ -19,7 +19,7 @@ The following steps are the same for both models:
 
 ## Seeding of particles
 * Choose a start point for the seeding (initialisation) of particles. Latitude and longitude must be given in decimal degrees, and negative longitudes correspond to west of Greenwich.
-* The radius is an uncertainty radius (standard deviation, given in meters) around the given location within which alle the (5000) elements will be seeded.
+* The radius is an uncertainty radius (standard deviation, given in meters) around the given location within which all the (5000) elements will be seeded.
 * Optional:
   * the end time can be changed if a continuous release of particles over a time span is desired, simulating e.g. a leaking well, 
   * the end position can be changed if particles shall be released between the start and end positions, simulating e.g. a ship track.
