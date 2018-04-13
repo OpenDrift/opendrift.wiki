@@ -5,7 +5,7 @@ OpenDrift is a software for modeling the trajectories and fate of objects or sub
 OpenDrift is open source, and is programmed in Python. As the software is very generic, it is rather a "framework" than a "trajectory model" in the traditional sense. Trajectory models for specific purposes (e.g. oil drift, search and rescue, larvae drift etc) may reuse all common functionality from the core model, and need only implement a Python Class describing the purpose-specific processes (physics/biology etc).
 See [Requirements](Background-requirements) and [Data model](data-model) for more detailed information.
 
-A journal paper about OpenDrift is published in [Geoscientific Model Development - Discussions](https://www.geosci-model-dev-discuss.net/gmd-2017-205/)
+A journal paper about OpenDrift is published in [Geoscientific Model Development](https://www.geosci-model-dev.net/11/1405/2018/)
 
 ![OpenDrift animation](https://dl.dropboxusercontent.com/s/u9apyh7ci1mdowg/opendrift.gif?dl=0)
 
@@ -78,7 +78,7 @@ OpenDrift is licensed under [GPL v2.0](https://www.gnu.org/licenses/gpl-2.0.txt)
 
 If you have found OpenDrift useful for your study, please cite it as:
 
-```Dagestad, K.-F., Röhrs, J., Breivik, Ø., and Ådlandsvik, B.: OpenDrift v1.0: a generic framework for trajectory modeling, Geosci. Model Dev. Discuss., https://doi.org/10.5194/gmd-2017-205, in review, 2017.```
+```Dagestad, K.-F., Röhrs, J., Breivik, Ø., and Ådlandsvik, B.: OpenDrift v1.0: a generic framework for trajectory modelling, Geosci. Model Dev., 11, 1405-1420, https://doi.org/10.5194/gmd-11-1405-2018, 2018.```
 
 ### Contact
 
