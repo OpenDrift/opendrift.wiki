@@ -13,6 +13,7 @@ A journal paper about OpenDrift is published in [Geoscientific Model Development
 * Open source, GPL v2 license, providing full transparency - no black boxes
 * Very simple installation, core OpenDrift requires only Python standard libraries
 * Platform independent, runs on Linux, Mac/OS X, Windows
+* Python2 and Python3 compliant
 * Fast - typical simulation time is ~30 seconds for a 66 hour simulation with 1000 particles
 * Modular, may simulate transport and fate of any kind of of particles (oil, ships, persons, icebergs etc.)
   * Simple to make new modules, based on existing modules or blank template
@@ -53,7 +54,8 @@ If some of the requirements should be missing, the recommendation is to first in
 
 ```conda install --yes hdf4 numpy scipy matplotlib basemap netcdf4 configobj pillow gdal pyproj ffmpeg future```
 
-Note that OpenDrift (as well as some of the requirements) does not support Python3, thus Miniconda2 and not Miniconda3 should be used. After this, OpenDrift can be installed with commands given above.
+OpenDrift supports both Python2 and Python3, but the oil drift module (OpenOil) depends on the [NOAA OilLibrary](https://github.com/NOAA-ORR-ERD/OilLibrary) which is not Python3 compliant. Thus if oil drift simulations are of interest, Miniconda2 and not Miniconda3 should be used.
+After installing requirements, OpenDrift can be installed with commands given above.
 
 > Note that there is an [issue](https://github.com/ContinuumIO/anaconda-issues/issues/221) with some versions of GDAL in Conda, resulting in error ```TypeError: in method 'Geometry_Transform', argument 2 of type 'OSRCoordinateTransformationShadow'``` As a workaround, set the environment variable ```GDAL_DATA``` equal to the folder given by ```$gdal-config --datadir```
 
