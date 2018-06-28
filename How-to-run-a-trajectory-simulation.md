@@ -153,6 +153,7 @@ To seed 100 elements within a radius of 1000 m:
 >>> o.seed_elements(lon=4.3, lat=60, number=100, radius=1000,
                     time=reader_norkyst.start_time)
 ```
+Note that the radius is not an absolute boundary within which elements will be seeded, but one standard deviation of a normal distribution in space. Thus about 68% of elements will be seeded within this radius, with more elements near the center.  
 By default, elements are seeded at the surface (z=0), but the depth may be given as a negative scalar (same for all elements), or as a vector of the same length as the number of elements. Elements may also be seeded at the seafloor by specifying ```z='seafloor'```, however, this requires that a reader providing the variable ```sea_floor_depth_below_sea_level``` has been already been added. It is also possible to seed elements a given height above seafloor, e.g. ```z='seafloor+50'``` to seed elements 50m above seafloor.
 
 All seeded elements will get the default values of any properties as defined in the model implementation, or the properties may be specified (overridden) with a name-value pair:
