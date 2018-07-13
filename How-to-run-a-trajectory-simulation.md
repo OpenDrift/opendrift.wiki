@@ -140,6 +140,42 @@ required_profiles_z_range = [-120, 0]  # The depth range (in m) which
 ```
 Vertical profiles may be used by the model (```update()``` function) to calculate vertical mixing. See [example_codegg.py](https://github.com/knutfrode/opendrift/blob/master/examples/example_codegg.py) for a demonstration.
 
+#### 2.1 **Lazy Readers**
+For an operational setup, it is convenient to have a long priority list of available readers/sources, to be sure that the desired location and time is covered by forcing data. However, initialising all readers before the simulation starts may then take some time, especially if the list of readers include some slow or hanging Thredds servers.
+The concept of *Lazy Readers* allows to delay the initialisation of readers until they are actually needed. This minimises statup time, and decreases the risk of hanging. Readers are by default *Lazy* if they are initiated with the methods ```add_readers_from_list(<list_of_reader_filenames/URLs>)``` or ```add_readers_from_file(<file_with_lines of_reader_filenames/URLs>)```, e.g.:
+
+```
+>>> o.add_readers_from_list(['somelocalfile.nc',
+       'http://thredds.met.no/thredds/dodsC/sea/norkyst800m/1h/aggregate_be',
+       'http://thredds.met.no/thredds/dodsC/sea/nordic4km/zdepths1h/aggregate_be'])
+```
+
+Printing the simulation obeject then shows that these have been added as lazy readers. Since initialisation of these have been delayed, we do not know if/that they cover the required variables, but this will be checked during the upcoming simulation:
+```
+>>> print o
+===========================
+Model:	OceanDrift     (OpenDrift version 1.0.5)
+	0 active PassiveTracer particles  (0 deactivated, 0 scheduled)
+Projection: +proj=latlong
+-------------------
+Environment variables:
+  -----
+Readers not added for the following variables:
+  land_binary_mask
+  x_sea_water_velocity
+  x_wind
+  y_sea_water_velocity
+  y_wind
+---
+Lazy readers:
+  LazyReader: somelocalfile.nc
+  LazyReader: http://thredds.met.no/thredds/dodsC/sea/norkyst800m/1h/aggregate_be
+  LazyReader: http://thredds.met.no/thredds/dodsC/sea/nordic4km/zdepths1h/aggregate_be
+===========================
+```
+
+If ```somelocalfile.nc``` contains the required variables for the elements thouhout the simulation, the Thredds-readers will neven be initialised, thus saving time.
+
 ### 3. Seeding elements
 
 Before starting a model run, some elements must be seeded (released).
