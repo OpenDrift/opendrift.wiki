@@ -176,6 +176,7 @@ Lazy readers:
 
 If ```somelocalfile.nc``` contains the required variables for the element positions throughout the simulation, the Thredds-readers will never be initialised, thus saving time.
 If you want readers to be intialised immediately, you may provide the keyword ```lazy=False``` to ```add_readers_from_list()``` or ```add_readers_from_file()```.
+These methods are robust regarding nonexisting files or URLs, which will then be marked as "Discarded readers" during the simulation.
 
 ### 3. Seeding elements
 
