@@ -150,7 +150,7 @@ The concept of *Lazy Readers* allows to delay the initialisation of readers unti
        'http://thredds.met.no/thredds/dodsC/sea/nordic4km/zdepths1h/aggregate_be'])
 ```
 
-Printing the simulation obeject then shows that these have been added as lazy readers. Since initialisation of these have been delayed, we do not know whether they cover the required variables, but this will be checked during the upcoming simulation:
+Printing the simulation object then shows that these have been added as lazy readers. Since initialisation of these have been delayed, we do not know whether they cover the required variables, but this will be checked during the upcoming simulation:
 ```
 >>> print o
 ===========================
@@ -174,8 +174,8 @@ Lazy readers:
 ===========================
 ```
 
-If ```somelocalfile.nc``` contains the required variables for the elements thouhout the simulation, the Thredds-readers will neven be initialised, thus saving time.
-If you wand readers to be intialised immediately, you may provide the keyword ```lazy=False``` to these seed methods.
+If ```somelocalfile.nc``` contains the required variables for the elements throughout the simulation, the Thredds-readers will never be initialised, thus saving time.
+If you want readers to be intialised immediately, you may provide the keyword ```lazy=False``` to ```add_readers_from_list()``` or ```add_readers_from_file()```.
 
 ### 3. Seeding elements
 
