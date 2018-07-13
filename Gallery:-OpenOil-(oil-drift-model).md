@@ -2,7 +2,8 @@
 ![](https://dl.dropboxusercontent.com/s/ty6dmqf0oohewky/oilspill_tromsoe.gif?dl=0)
 [See example script](https://github.com/knutfrode/opendrift/blob/master/example_cone_tromso.py)
 
-### Simulation of Deepwater Horizon (Macondo) accident, initiated from satellite images (provided by Prof Chuanmin Hu)
+### Simulation of Deepwater Horizon (Macondo) accident, initiated from satellite images
+Satellite images provided by Prof. Chuanmin Hu, and ocean model output provided by Prof. Vassiliki Kourafalou
 ![](https://dl.dropboxusercontent.com/s/ghi7crtmwpyjgto/macondo_simulation.gif?dl=0)
 
 ### Oil drift with and without the effect of wind drift
