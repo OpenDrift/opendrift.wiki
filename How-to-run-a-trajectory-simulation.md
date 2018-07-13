@@ -141,7 +141,7 @@ required_profiles_z_range = [-120, 0]  # The depth range (in m) which
 Vertical profiles may be used by the model (```update()``` function) to calculate vertical mixing. See [example_codegg.py](https://github.com/knutfrode/opendrift/blob/master/examples/example_codegg.py) for a demonstration.
 
 #### 2.1 **Lazy Readers**
-For an operational setup, it is convenient to have a long priority list of available readers/sources, to be sure that the desired location and time is covered by forcing data. However, initialising all readers before the simulation starts may then take some time, especially if the list of readers include some slow or hanging Thredds servers.
+For an operational setup, it is convenient to have a long priority list of available readers/sources, to be sure that the desired location and time is covered by forcing data. However, initialising all readers before the simulation starts may then take some time, especially if the list of readers include some slow or potentially hanging Thredds servers.
 The concept of *Lazy Readers* allows to delay the initialisation of readers until they are actually needed. This minimises statup time, and decreases the risk of hanging. Readers are by default *Lazy* if they are initiated with the methods ```add_readers_from_list(<list_of_reader_filenames/URLs>)``` or ```add_readers_from_file(<file_with_lines of_reader_filenames/URLs>)```, e.g.:
 
 ```
@@ -150,7 +150,7 @@ The concept of *Lazy Readers* allows to delay the initialisation of readers unti
        'http://thredds.met.no/thredds/dodsC/sea/nordic4km/zdepths1h/aggregate_be'])
 ```
 
-Printing the simulation object then shows that these have been added as lazy readers. Since initialisation of these have been delayed, we do not know whether they cover the required variables, but this will be checked during the upcoming simulation:
+Printing the simulation object then shows that these have been added as lazy readers. Since initialisation of these have been delayed, we do not yet know whether they cover the required variables, but this will be checked whenever necessary during the upcoming simulation:
 ```
 >>> print o
 ===========================
@@ -174,7 +174,7 @@ Lazy readers:
 ===========================
 ```
 
-If ```somelocalfile.nc``` contains the required variables for the elements throughout the simulation, the Thredds-readers will never be initialised, thus saving time.
+If ```somelocalfile.nc``` contains the required variables for the element positions throughout the simulation, the Thredds-readers will never be initialised, thus saving time.
 If you want readers to be intialised immediately, you may provide the keyword ```lazy=False``` to ```add_readers_from_list()``` or ```add_readers_from_file()```.
 
 ### 3. Seeding elements
