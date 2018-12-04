@@ -2,7 +2,7 @@ OpenDrift contains a few specific models for several applications such as oil dr
 
 The table below shows an overview of the advection processes within the main models:
 
-Model | Move with currents | Wind drift | Stokes drift  |  Vertical motion |
+Model | Move with currents | Direct wind drift | Stokes drift  |  Vertical motion |
 --- | --- | --- | --- | --- |
 [**OceanDrift**](https://github.com/knutfrode/opendrift/blob/master/opendrift/models/oceandrift.py) | yes | yes (optional wind_drift_factor) | no | no |
 [**OceanDrift3D**](https://github.com/knutfrode/opendrift/blob/master/opendrift/models/oceandrift3D.py) | yes | yes (optional wind_drift_factor) | yes | yes |
@@ -10,6 +10,7 @@ Model | Move with currents | Wind drift | Stokes drift  |  Vertical motion |
 [**OpenOil3D**](https://github.com/knutfrode/opendrift/blob/master/opendrift/models/openoil3D.py) | yes | yes (optional wind_drift_factor) | yes | wave entrainment, turbulence, buoyancy| 
 [**Leeway**](https://github.com/knutfrode/opendrift/blob/master/opendrift/models/leeway.py) | yes | yes, at an angle. category-based empirical empirical wind_drift_factor | no (included in wind drift) | no | 
 [**PelagicEgg**](https://github.com/knutfrode/opendrift/blob/master/opendrift/models/pelagicegg.py) | yes | no | yes | turbulence, buoyancy | 
+[**PlastDrift**](https://github.com/knutfrode/opendrift/blob/master/opendrift/models/plastdrift.py) | yes | no | yes | empirical-statistical depth, exponential decrease with depth, depending on turbulence/wind | 
 
 Direct wind drift is only applied to elements/particles at the very surface. Elements may be seeded with a user defined property ```wind_drift_factor``` (default is typically 0.02, i.e. 2%) which determines the fraction of wind speed at which elements will be advected.
 
