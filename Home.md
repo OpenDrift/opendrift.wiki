@@ -54,6 +54,10 @@ If some of the requirements should be missing, the recommendation is to first in
 
 ```conda install --yes hdf4 numpy scipy matplotlib basemap netcdf4 configobj pillow gdal pyproj ffmpeg future```
 
+If Basemap gives [the error](https://github.com/conda-forge/basemap-feedstock/issues/30) ```KeyError: 'PROJ_LIB'```, you may need to set the environment variable:
+
+```export PROJ_LIB=$HOME/miniconda2/share/proj/```(eventually miniconda3).
+
 OpenDrift supports both Python2 and Python3, but the oil drift module (OpenOil) depends on the [NOAA OilLibrary](https://github.com/NOAA-ORR-ERD/OilLibrary) which is not Python3 compliant. Thus if oil drift simulations are of interest, Miniconda2 and not Miniconda3 should be used.
 After installing requirements, OpenDrift can be installed with commands given above.
 
