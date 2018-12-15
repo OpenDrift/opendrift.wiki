@@ -52,7 +52,7 @@ To be able to run the [commandline scripts](https://github.com/OpenDrift/opendri
 
 If some of the requirements should be missing, the recommendation is to first install [Miniconda](http://conda.pydata.org/miniconda.html), and then install requirements with the command:
 
-```conda install --yes hdf4 numpy scipy matplotlib basemap netcdf4 configobj pillow gdal pyproj ffmpeg future```
+```conda install --yes hdf4 numpy scipy matplotlib basemap basemap-data-hires netcdf4 configobj pillow gdal pyproj ffmpeg future```
 
 If Basemap gives [the error](https://github.com/conda-forge/basemap-feedstock/issues/30) ```KeyError: 'PROJ_LIB'```, you may need to set the environment variable:
 
