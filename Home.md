@@ -86,6 +86,10 @@ If you have found OpenDrift useful for your study, please cite it as:
 
 [```Dagestad, K.-F., Röhrs, J., Breivik, Ø., and Ådlandsvik, B.: OpenDrift v1.0: a generic framework for trajectory modelling, Geosci. Model Dev., 11, 1405-1420, https://doi.org/10.5194/gmd-11-1405-2018, 2018.```](https://www.geosci-model-dev.net/11/1405/2018/gmd-11-1405-2018.pdf)
 
+For oil spill module OpenOil, please cite in addition to above:
+
+[```Röhrs, J., Dagestad, K.-F., Asbjørnsen, H., Nordam, T., Skancke, J., Jones, C. E., and Brekke, C.: The effect of vertical mixing on the horizontal drift of oil spills, Ocean Sci., 14, 1581-1601, https://doi.org/10.5194/os-14-1581-2018, 2018. ```](https://www.ocean-sci.net/14/1581/2018/)
+
 ### Contact
 
 Please [create an issue](https://github.com/knutfrode/opendrift/issues) or contact knutfd@met.no for any questions.
