@@ -36,10 +36,24 @@ The latest version of OpenDrift can be downloaded from [here](https://github.com
 
 ```git clone https://github.com/OpenDrift/opendrift.git```
 
-OpenDrift and its dependencies is installed with the command:
+The easiest and recommended way to install the dependencies is to use [Miniconda](http://conda.pydata.org/miniconda.html).
+Note that the oil drift module (OpenOil) depends on [NOAA ADIOS OilLibrary](https://github.com/NOAA-ORR-ERD/OilLibrary), which is not yet compliant with Python3. Therefore Python2 (and Miniconda2) has to be used for oil drift simulations with OpenDrift.
 
+The dependencies may then be installed with a single command:
+
+```conda env create -f <env-file>```
+
+with:
+
+```<env-file>``` | Usage |
+--- | --- |
+conda_python3.yml | For Python3, without NOAA ADIOS oil library (see above) |
+conda_python2_oil.yml | For Python2, including NOAA ADIOS oil library |
+conda_python2_oil_netcdf141.yml | If the above does not work due to problem with HDF/netCDF4 |
+conda_python2.yml | Python2 without NOAA ADIOS oil library |
+
+After activating the installed environment, OpenDrift may be installed with the command:
 ```
-cd opendrift; 
 python setup.py develop --user
 ```
 
@@ -50,16 +64,6 @@ To be able to run the [commandline scripts](https://github.com/OpenDrift/opendri
 
 ```export PATH=$PATH:$OPENDRIFT_FOLDER/opendrift/scripts/```
 
-If some of the requirements should be missing, the recommendation is to first install [Miniconda](http://conda.pydata.org/miniconda.html), and then install requirements with the command:
-
-```conda install --yes hdf4 numpy scipy matplotlib basemap basemap-data-hires netcdf4 configobj pillow gdal pyproj ffmpeg future```
-
-If Basemap gives [the error](https://github.com/conda-forge/basemap-feedstock/issues/30) ```KeyError: 'PROJ_LIB'```, you may need to set the environment variable:
-
-```export PROJ_LIB=$HOME/miniconda2/share/proj/```(eventually miniconda3).
-
-OpenDrift supports both Python2 and Python3, but the oil drift module (OpenOil) depends on the [NOAA OilLibrary](https://github.com/NOAA-ORR-ERD/OilLibrary) which is not Python3 compliant. Thus if oil drift simulations are of interest, Miniconda2 and not Miniconda3 should be used.
-After installing requirements, OpenDrift can be installed with commands given above.
 
 > Note that there is an [issue](https://github.com/ContinuumIO/anaconda-issues/issues/221) with some versions of GDAL in Conda, resulting in error ```TypeError: in method 'Geometry_Transform', argument 2 of type 'OSRCoordinateTransformationShadow'``` As a workaround, set the environment variable ```GDAL_DATA``` equal to the folder given by ```$gdal-config --datadir```
 
