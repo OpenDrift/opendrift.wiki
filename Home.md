@@ -64,9 +64,6 @@ To be able to run the [commandline scripts](https://github.com/OpenDrift/opendri
 
 ```export PATH=$PATH:$OPENDRIFT_FOLDER/opendrift/scripts/```
 
-
-> Note that there is an [issue](https://github.com/ContinuumIO/anaconda-issues/issues/221) with some versions of GDAL in Conda, resulting in error ```TypeError: in method 'Geometry_Transform', argument 2 of type 'OSRCoordinateTransformationShadow'``` As a workaround, set the environment variable ```GDAL_DATA``` equal to the folder given by ```$gdal-config --datadir```
-
 OpenDrift has been tested on various Linux, Mac and Windows operating systems.
 
 #### Testing
