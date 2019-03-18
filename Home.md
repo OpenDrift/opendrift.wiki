@@ -49,7 +49,6 @@ with:
 --- | --- |
 conda_python3.yml | For Python3, without NOAA ADIOS oil library (see above) |
 conda_python2_oil.yml | For Python2, including NOAA ADIOS oil library |
-conda_python2_oil_netcdf141.yml | If the above does not work due to [problem with HDF/netCDF4](https://github.com/Unidata/netcdf4-python/issues/677) |
 conda_python2.yml | Python2 without NOAA ADIOS oil library |
 
 After activating the installed environment, OpenDrift may be installed with the command:
