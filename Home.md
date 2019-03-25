@@ -51,7 +51,13 @@ conda_python3.yml | For Python3, without NOAA ADIOS oil library (see above) |
 conda_python2_oil.yml | For Python2, including NOAA ADIOS oil library |
 conda_python2.yml | Python2 without NOAA ADIOS oil library |
 
-After activating the installed environment, OpenDrift may be installed with the command:
+The installed environment must then be activated with (see output from previous command):
+```
+conda activate <env_name>
+```
+To permanently activate this environment, the above line may e.g. be added to your .bahrc file (on Linux).
+
+Finally, OpenDrift may be installed with the command:
 ```
 python setup.py develop --user
 ```
