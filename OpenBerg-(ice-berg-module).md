@@ -2,7 +2,7 @@ OpenBerg is an iceberg drift module bundled within the OpenDrift framework. It i
 The latest verion of the module is an improved version of a model initially created by Ron Saper at the Carleton University as a part of a larger project funded by the MITACS Organization.
 
 Below is output from running [this example]
-(https://www.dropbox.com/s/mt8fq14ihl38jto/example_det.pdf?dl=0)
+(https://dl.dropboxusercontent.com/s/mt8fq14ihl38jto/example_det.pdf?dl=0)
  
 
 Icebergs are advected at a constant fraction of the wind velocity. Default setting is 1.8%, but this fraction can be altered by entering this value as input when seeding objects.
@@ -13,4 +13,3 @@ The default settings may be explicitly be altered during seeding, e.g.:
 ```
 o.seed_elements(4, 62,time=datetime.now(),water_line_length=100,keel_depth=90,wind_drift_factor=0.02)
 ```
-
