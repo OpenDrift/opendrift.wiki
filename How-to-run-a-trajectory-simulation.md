@@ -46,37 +46,47 @@ A Reader instance may then be created to obtain data from a local file:
 ```
 To generate a reader for data on a Thredds server (here the same reader class may be used, as files are still CF-compliant):
 ```
->>> reader_arctic20 = reader_netCDF_CF_generic.Reader(
-      'http://thredds.met.no/thredds/dodsC/sea/arctic20km/1h/aggregate_be')
+>>> reader_norkyst = reader_netCDF_CF_generic.Reader(
+      'http://thredds.met.no/thredds/dodsC/sea/norkyst800m/1h/aggregate_be')
 ```
 
 The reader can be inspected with
 ```
->>> print reader_arctic20
+>>> print reader_norkyst
 ===========================
-Reader: arctic20_thredds
+Reader: http://thredds.met.no/thredds/dodsC/sea/norkyst800m/1h/aggregate_be
 Projection: 
-  +proj=stere +a=6371000 +b=6371000 +lat_0=90 +lat_ts=60 +lon_0=58
-Coverage: 
-  xmin: -4171000.000000   xmax: 2209000.000000   step: 20000.000000
-  ymin: -2557000.000000   ymax: 2223000.000000   step: 20000.000000
+  +proj=stere +ellps=WGS84 +lat_0=90.0 +lat_ts=60.0 +x_0=3192800 +y_0=1784000 +lon_0=70
+Coverage: [m]
+  xmin: 0.000000   xmax: 2080800.000000   step: 800   numx: 2602
+  ymin: 0.000000   ymax: 720800.000000   step: 800   numy: 902
   Corners (lon, lat):
-    (-60.06,  46.64)  (-166.82,  60.46)
-    ( -0.49,  45.26)  ( 98.82,  58.27)
-Depths [m]: 
-  [ 0.  3.]
+    ( -1.58,  58.50)  ( 23.71,  75.32)
+    (  9.19,  55.91)  ( 38.06,  70.03)
+Vertical levels [m]: 
+  [-0.0 -3.0 -10.0 -15.0 -25.0 -50.0 -75.0 -100.0 -150.0 -200.0 -250.0
+ -300.0 -500.0 -1000.0 -2000.0 -3000.0]
 Available time range:
-  start: 2015-01-20 12:30:00   end: 2015-01-31 11:30:00   step: 1:00:00
+  start: 2017-02-20 00:00:00   end: 2019-09-08 18:00:00   step: 1:00:00
+    22339 times (3120 missing)
 Variables:
-  sea_surface_elevation
-  sea_ice_area_fraction
+  y_wind
+  sea_water_temperature
+  upward_sea_water_velocity
+  eastward_sea_water_velocity
+  salinity_vertical_diffusion_coefficient
   y_sea_water_velocity
-  sea_water_potential_temperature
-  area_type
+  longitude
+  latitude
   sea_floor_depth_below_sea_level
+  northward_sea_water_velocity
   sea_water_salinity
   x_sea_water_velocity
-  sea_ice_thickness
+  time
+  forecast_reference_time
+  sea_surface_elevation
+  x_wind
+
 ===========================
 
 ```
@@ -85,7 +95,7 @@ The suitability of a file or URL may also be tested from the Linux/DOS command l
 ```
 $ ./scripts/readerinfo.py <filename/URL>
 ```
-Adding the option -p to the above command will also plot the geographical coverage. From Python the same plot can be obtained with the command ```reader_arctic20.plot()```
+Adding the option -p to the above command will also plot the geographical coverage. From Python the same plot can be obtained with the command ```reader_norkyst.plot()```
 
 The coverage of the NorKyst ocean model on the met.no Thredds server may e.g. be plotted with the following command:
 ```
@@ -122,9 +132,9 @@ The longitude-latitude boundaries of the basemap reader should cover the area wh
 
 After Readers are created, they must be added to the model instance:
 ```
->>> o.add_reader([reader_basemap, reader_norkyst, reader_arctic20])
+>>> o.add_reader([reader_basemap, reader_norkyst, reader_nordic])
 ```
-The order will decide if several readers provide the same variable. In the above example, current will be obtained from the Reader **reader_norkyst** whenever possible, or else from the Reader **reader_arctic**. The landmask will be taken from the basemap reader since this is listed first, even if the other readers would also contain a landmask (e.g. a coarse raster used by the ocean model).
+The order will decide if several readers provide the same variable. In the above example, current will be obtained from the Reader **reader_norkyst** whenever possible, or else from the Reader **reader_nordic**. The landmask will be taken from the basemap reader since this is listed first, even if the other readers would also contain a landmask (e.g. a coarse raster used by the ocean model).
 
 When later running a simulation, the readers will first read data from file/URL, before interpolating onto the element positions. The default horizontal interpolation method is 'LinearNDFast', which interpolates/fill holes (e.g. islands in a coarse ocean model may appears as a large square of no values) and extrapolates towards the (basemap) coastline. 
 
