@@ -32,9 +32,9 @@ A [journal paper about OpenDrift](https://www.geosci-model-dev.net/11/1405/2018/
 OpenDrift is still in early development phase, and should be used with care for real studies and applications.
 
 ### Download and installation
-The latest version of OpenDrift can be downloaded from [here](https://github.com/OpenDrift/opendrift/archive/master.zip) or with Git:
+The latest stable version of OpenDrift can be downloaded from [here](https://github.com/OpenDrift/opendrift/archive/master.zip) or with Git:
 
-```git clone https://github.com/OpenDrift/opendrift.git```
+```git clone --branch stable https://github.com/OpenDrift/opendrift.git```
 
 The easiest and recommended way to install the dependencies is to use [Miniconda](http://conda.pydata.org/miniconda.html).
 Note that the oil drift module (OpenOil) depends on [NOAA ADIOS OilLibrary](https://github.com/NOAA-ORR-ERD/OilLibrary), which is not yet compliant with Python3. Therefore Python2 (and Miniconda2) has to be used for oil drift simulations with OpenDrift.
