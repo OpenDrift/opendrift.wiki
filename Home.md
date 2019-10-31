@@ -42,6 +42,7 @@ OpenDrift can be installed through PyPA, conda or directly from the source repos
 
 ```sh
 $ pip install opendrift
+$ pip install gitpython
 $ pip install git+https://github.com/OpenDrift/OilLibrary@3f65a60fd4543a8b772622c245b4b3c25d4b8f38
 ```
 
