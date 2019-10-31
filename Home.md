@@ -61,68 +61,35 @@ $ conda env create -n opendrift -c opendrift -c conda-forge -c noaa-orr-erd pyth
 $ git clone https://github.com/OpenDrift/opendrift.git
 ```
 
-1. Use either conda or pip to install dependencies:
-a) ```sh conda env create --file conda_python3.yml ```
-b) ```sh pip install -r requirements.txt```
+2. Use either conda or pip to install dependencies (including the [NOAA ADIOS OilLibrary](https://github.com/NOAA-ORR-ERD/OilLibrary)):
 
-1. Install OpenDrift locally:
+conda:
+```sh 
+$ conda env create --file conda_python3.yml 
+```
+
+pip:
+```sh 
+$ pip install -r requirements.txt
+```
+
+3. Install OpenDrift locally:
 ```sh
 $ pip install -e . # from source root
 ``` 
 
+#### Example scripts
 
-### Download and installation
-The latest stable version of OpenDrift can be downloaded from [here](https://github.com/OpenDrift/opendrift/archive/stable.zip) or with Git:
-
-```git clone --branch stable https://github.com/OpenDrift/opendrift.git```
-
-The easiest and recommended way to install the dependencies is to use [Miniconda](http://conda.pydata.org/miniconda.html).
-Note that the oil drift module (OpenOil) depends on [NOAA ADIOS OilLibrary](https://github.com/NOAA-ORR-ERD/OilLibrary), which is not yet compliant with Python3. Therefore Python2 (and Miniconda2) has to be used for oil drift simulations with OpenDrift.
-
-The dependencies may then be installed with a single command:
-
-```conda env create -f <env-file>```
-
-with:
-
-```<env-file>``` | Usage |
---- | --- |
-conda_python3.yml | For Python3, without NOAA ADIOS oil library (see above) |
-conda_python2_oil.yml | For Python2, including NOAA ADIOS oil library |
-conda_python2.yml | Python2 without NOAA ADIOS oil library |
-
-The installed environment must then be activated with (see output from previous command):
-```
-conda activate <env_name>
-```
-To permanently activate this environment, the above line may e.g. be added to your .bahrc file (on Linux).
-
-Finally, OpenDrift may be installed with the command:
-```
-python setup.py develop --user
-```
-
-The ```--user``` flag can be omitted if you want OpenDrift to be available for other users on the same machine.
-By including the keyword ```develop``` it is not necessary to re-install OpenDrift after each update (```git pull```).
-
-To be able to run the [commandline scripts](https://github.com/OpenDrift/opendrift/tree/master/opendrift/scripts), add the folder scrips to your PATH, e.g in .bashrc:
-
-```export PATH=$PATH:$OPENDRIFT_FOLDER/opendrift/scripts/```
-
-OpenDrift has been tested on various Linux, Mac and Windows operating systems.
-
-#### Testing
-To test that OpenDrift works as expected, run the script ```testall``` in the root folder. On Windows, tests can be run from dos prompt in the main opendrift-folder with the following command:
-```
-python -m unittest discover tests -p test_*.py
-```
-The last line of the output should report that all tests have been executed successfully.
- 
 For a demonstration of various capabilities, run some of the executable example scripts located in the subfolder [examples](https://github.com/OpenDrift/opendrift/tree/master/examples). Some of the scripts use sample netCDF files provided in the test_data folder, and others obtain data from online resources (Thredds).
 If this works well, you may play with the model by editing the example scripts.
 
 [Here is a detailed explanation of the steps involved when running the model](How-to-run-a-trajectory-simulation).
 
+#### Running tests
+If you installed OpenDrift from source you can test that everything works as expected by running the script ```testall``` in the root folder.
+
+The last line of the output should report that all tests have been executed successfully.
+ 
 ### License
 OpenDrift is licensed under [GPL v2.0](https://www.gnu.org/licenses/gpl-2.0.txt) 
 
