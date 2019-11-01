@@ -41,9 +41,9 @@ OpenDrift can be installed through PyPA, conda or directly from the source repos
 > Consider setting up an exclusive virtual environment for OpenDrift.
 
 ```sh
+$ pip install gitpython sqlalchemy zope.sqlalchemy==1.1 transaction numpy scipy https://github.com/NOAA-ORR-ERD/PyNUCOS/archive/v2.5.5.tar.gz awesome-slugify # dependencies for the NOAA oil library
+$ pip install git+https://github.com/OpenDrift/OilLibrary@3f65a60fd4543a8b772622c245b4b3c25d4b8f38 # opendrift version of oillibrary (python 3 version)
 $ pip install opendrift
-$ pip install gitpython sqlalchemy zope.sqlalchemy transaction
-$ pip install git+https://github.com/OpenDrift/OilLibrary@3f65a60fd4543a8b772622c245b4b3c25d4b8f38
 ```
 
 #### Conda
