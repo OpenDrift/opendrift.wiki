@@ -32,53 +32,7 @@ OpenDrift is under active development, and issues may occur. Please submit a bug
 
 ### Installation
 
-There are currently two active branches of OpenDrift, `stable` which supports Python 2, and `master` which will soon loose Python 2 support.
-
-OpenDrift can be installed through PyPA, conda or directly from the source repository. The latter is preferred if you expect to make changes to the OpenDrift models or code base.
-
-#### PyPA
-
-> Consider setting up an exclusive virtual environment for OpenDrift.
-
-```sh
-$ pip install gitpython sqlalchemy zope.sqlalchemy==1.1 transaction numpy scipy https://github.com/NOAA-ORR-ERD/PyNUCOS/archive/v2.5.5.tar.gz awesome-slugify # dependencies for the NOAA oil library
-$ pip install git+https://github.com/OpenDrift/OilLibrary@3f65a60fd4543a8b772622c245b4b3c25d4b8f38 # opendrift version of oillibrary (python 3 version)
-$ pip install opendrift
-```
-
-#### Conda
-
-1. Install [miniconda3](http://conda.pydata.org/miniconda.html)
-1. Set up environment and install OpenDrift:
-
-```sh
-$ conda env create -n opendrift -c opendrift -c conda-forge -c noaa-orr-erd python=3 opendrift
-```
-
-#### Directly from source
-
-1. Check out source
-
-```sh
-$ git clone https://github.com/OpenDrift/opendrift.git
-```
-
-2. Use either conda or pip to install dependencies (including the [NOAA ADIOS OilLibrary](https://github.com/NOAA-ORR-ERD/OilLibrary)):
-
-conda:
-```sh 
-$ conda env create --file conda_python3.yml 
-```
-
-pip:
-```sh 
-$ pip install -r requirements.txt
-```
-
-3. Install OpenDrift locally:
-```sh
-$ pip install -e . # from source root
-``` 
+See the new documentation pages: https://opendrift.github.io/install.html
 
 #### Example scripts
 
