@@ -2,50 +2,10 @@
 
 OpenDrift is a software for modeling the trajectories and fate of objects or substances drifting in the ocean, or even in the atmosphere.
 
-OpenDrift is open source, and is programmed in Python. As the software is very generic, it is rather a "framework" than a "trajectory model" in the traditional sense. Trajectory models for specific purposes (e.g. oil drift, search and rescue, larvae drift etc) may reuse all common functionality from the core model, and need only implement a Python Class describing the purpose-specific processes (physics/biology etc).
-See [Requirements](Background-requirements) and [Data model](data-model) for more detailed information.
-
-A [journal paper about OpenDrift](https://www.geosci-model-dev.net/11/1405/2018/) is published in Geoscientific Model Development. A [paper describing the technical details of the oil spill module OpenOil](https://www.ocean-sci.net/14/1581/2018/) is published in Ocean Science.
-
 ![OpenDrift animation](https://dl.dropboxusercontent.com/s/u9apyh7ci1mdowg/opendrift.gif?dl=0)
-
-### Some key features:
-* Open source, GPL v2 license, providing full transparency - no black boxes
-* Platform independent, runs on Linux, Mac/OS X, Windows
-* Python2 and Python3 compliant
-* Fast - typical simulation time is ~30 seconds for a 66 hour simulation with 1000 particles
-* Modular, may simulate transport and fate of any kind of of particles (oil, ships, persons, icebergs etc.)
-  * Simple to make new modules, based on existing modules or blank template
-* May use input forcing data (e.g. current, wind and waves) from any model, in any file format and any map projection
-  * avoids need to preprocess driver data
-  * map reprojection and vector rotation performed on-the-fly, using PyProj library
-  * may use input forcing from remote datasets (e.g. Thredds)
-* May use backup driver models (e.g. current, wind, waves) for robustness if first choice is not available
-* May run backwards in time by simply specifying a negative time step
-* Output saved to CF-compliant netCDF files (but export modules may be written for other formats).
-* Basic [graphical user interface](https://github.com/OpenDrift/opendrift/wiki/Graphical-User-Interface) (presently supports only OpenOil and Leeway)
-* Input from [ensemble models](https://github.com/OpenDrift/opendrift/blob/master/examples/example_ensemble.py)
-
-
-### Disclaimer
-OpenDrift is under active development, and issues may occur. Please submit a bug report if you encounter a problem.
-
-### Installation
 
 See the new documentation pages: https://opendrift.github.io/install.html
 
-#### Example scripts
-
-For a demonstration of various capabilities, run some of the executable example scripts located in the subfolder [examples](https://github.com/OpenDrift/opendrift/tree/master/examples). Some of the scripts use sample netCDF files provided in the test_data folder, and others obtain data from online resources (Thredds).
-If this works well, you may play with the model by editing the example scripts.
-
-[Here is a detailed explanation of the steps involved when running the model](How-to-run-a-trajectory-simulation).
-
-#### Running tests
-If you installed OpenDrift from source you can test that everything works as expected by running the script ```testall``` in the root folder.
-
-The last line of the output should report that all tests have been executed successfully.
- 
 ### License
 OpenDrift is licensed under [GPL v2.0](https://www.gnu.org/licenses/gpl-2.0.txt) 
 
