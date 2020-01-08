@@ -1,5 +1,6 @@
 # Releasing a new OpenDrift version
 
+* Update `history.rst`
 * Update `opendrift/version.py`
 * `git commit -m "Release x.y.z"`
 * `git tag -s vx.y.z`
