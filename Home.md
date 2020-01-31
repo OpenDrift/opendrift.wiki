@@ -19,6 +19,10 @@ For the oil spill module OpenOil, please cite in addition to above:
 
 [```Röhrs, J., Dagestad, K.-F., Asbjørnsen, H., Nordam, T., Skancke, J., Jones, C. E., and Brekke, C.: The effect of vertical mixing on the horizontal drift of oil spills, Ocean Sci., 14, 1581-1601, https://doi.org/10.5194/os-14-1581-2018, 2018. ```](https://www.ocean-sci.net/14/1581/2018/)
 
+An example for the use of OpenDrift in plankton modeling (PelagicPlankton module):
+
+[```Clavel-Henry M, Solé J, Kristiansen T, Bahamon N, Rotllant G, et al. (2020) Modeled buoyancy of eggs and larvae of the deep-sea shrimp Aristeus antennatus (Crustacea: Decapoda) in the northwestern Mediterranean Sea. PLOS ONE 15(1): e0223396. https://doi.org/10.1371/journal.pone.0223396 ```](https://doi.org/10.1371/journal.pone.0223396)
+
 ### Contact
 
 Please [create an issue](https://github.com/knutfrode/opendrift/issues) or contact knutfd@met.no for any questions.
