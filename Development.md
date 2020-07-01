@@ -6,10 +6,6 @@
 * `git tag -s vx.y.z`
 * `git push origin --tags`
 
-## PIP
-* `python setup.py sdist`
-* `twine upload dist/OpenDrift-x.y.z.tar.gz`
-
 ## Conda
 * `cd opendrift-conda-packages/opendrift`
 * edit `meta.yaml`:
@@ -19,3 +15,4 @@
 * `conda activate opendrift_packages`
 * `conda build opendrift`
 * `anaconda upload -u OpenDrift .../path/from/above/command`.
+
