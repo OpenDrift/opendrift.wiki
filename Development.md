@@ -6,6 +6,7 @@
 * Update `opendrift/version.py`
 * Stage changes: `git add -u .`
 * Make a release commit on `master`: `git commit -m "Release x.y.z"`
+* Push the release commit to `origin`: `git push`
 * Tag the new release: `git tag -s vx.y.z`
 * Push the tag to the `origin` repository: `git push origin --tags`
 
