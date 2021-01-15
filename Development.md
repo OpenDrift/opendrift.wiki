@@ -15,6 +15,7 @@
 * edit `meta.yaml`:
    - reset build no
    - update version no
+* Push modifications to repository: `git push`
 * `cd ..`
 * `conda activate opendrift_packages`
 * `conda build opendrift`
