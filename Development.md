@@ -13,11 +13,8 @@
 ## Conda
 * `cd opendrift-conda-packages/opendrift`
 * edit `meta.yaml`:
-   - reset build no
-   - update version no
-* Commit and push modifications to GitHub
-* `cd ..`
-* `conda activate opendrift_packages`
-* `conda build opendrift`
-* `anaconda upload -u OpenDrift .../path/from/above/command`.
+   - reset build no to `0`.
+   - update version no to match tag from above.
+* Commit and push modifications to a new _Pull request_ to `opendrift-conda-packages`
+* If everything is fine; merge pull-request and push, and packages should be uploaded after they are built.
 
