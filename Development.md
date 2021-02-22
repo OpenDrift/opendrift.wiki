@@ -15,6 +15,7 @@
 * edit `meta.yaml`:
    - reset build no to `0`.
    - update version no to match tag from above.
+   - check that all new dependencies are included.
 * Commit and push modifications to a new _Pull request_ to `opendrift-conda-packages`
 * If everything is fine; merge pull-request and push, and packages should be uploaded after they are built.
 
