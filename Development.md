@@ -11,7 +11,7 @@
 * Tag the new release: `git tag vx.y.z`
 * Push the tag to the `origin` repository: `git push origin --tags`
 
-## Conda
+## PyPi and Conda
 * When a new tag is created as in the previous section a package will automatically be uploaded to PyPi
 * conda-forge will detect this new package after a while and automatically create a PR for the new version
 * Review the PR and merge it and a new package will be uploaded to conda-forge
