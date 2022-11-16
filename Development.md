@@ -11,11 +11,8 @@
 * Push the tag to the `origin` repository: `git push origin --tags`
 
 ## Conda
-* `cd opendrift-conda-packages/opendrift`
-* edit `meta.yaml`:
-   - reset build no to `0`.
-   - update version no to match tag from above.
-   - check that all new dependencies are included.
-* Commit and push modifications to a new _Pull request_ to `opendrift-conda-packages`
-* If everything is fine; merge pull-request and push, and packages should be uploaded after they are built.
+* When a new tag is created as in the previous section a package will automatically be uploaded to PyPi
+* conda-forge will detect this new package after a while and automatically create a PR for the new version
+* Review the PR and merge it and a new package will be uploaded to conda-forge
+* (If you're in a hurry, the last two steps can be done manually)
 
