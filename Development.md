@@ -1,3 +1,18 @@
+# Contributing through pull requests
+* Make your own fork of OpenDrift in the GitHub web portal
+* Check out the OpenDrift master to your local computer, using SSH:
+  `git clone git@github.com:OpenDrift/opendrift.git`
+* Add your own fork as a remote in your local terminal:
+  `git remote add <your git username> git@github.com:<your git username>/opendrift.git`
+* Add a local branch in your fork named e.g. "dev":
+  `git checkout -b dev`
+* Make the actual changes to the OpenDrift code within this branch.
+* Commit these changes with `git commit -m "<Description of changes>"`
+* Push changes to your local branch with `git push` (confirm with your username and password)
+* Go to OpenDrift on GitHub (https://github.com/OpenDrift/opendrift/).
+  You should now normally see a message at the top of the new page where you can click to add a new pull request.
+  Sometimes this is not shown, e.g. if other pull requests have been recently made or cancelled. If so, you can click `"Pull requests"` at the top menu, then click `"New pull request"`. Then click `"compare across forks"`, where the right side of the arrow should be changed to your own fork, and the corresponding branch with newly commited developments (e.g. `"dev"`). Finally click `"Create pull request"`
+
 # Releasing a new OpenDrift version
 
 * Checkout branch `master` from `origin` (official opendrift repository)
