@@ -5,7 +5,7 @@
 * Add your own fork as a remote in your local terminal:
   `git remote add <your git username> git@github.com:<your git username>/opendrift.git`
 * Add a local branch in your fork named e.g. "dev":
-  `git checkout -b dev`
+  `git checkout -b dev <your git username>/<dev>`
 * Make the actual changes to the OpenDrift code within this branch.
 * Commit these changes with `git commit -m "<Description of changes>"`
 * Push changes to your local branch with `git push` (confirm with your username and password)
