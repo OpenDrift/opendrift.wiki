@@ -13,7 +13,8 @@
   You should now normally see a message at the top of the new page where you can click to add a new pull request.
   Sometimes this is not shown, e.g. if other pull requests have been recently made or cancelled. If so, you can click `"Pull requests"` at the top menu, then click `"New pull request"`. Then click `"compare across forks"`, where the right side of the arrow should be changed to your own fork, and the corresponding branch with newly commited developments (e.g. `"dev"`). Finally click `"Create pull request"`
 
-# Releasing a new OpenDrift version
+
+# Releasing a new OpenDrift version (for core developers only)
 
 * Checkout branch `master` from `origin` (official opendrift repository)
 * Make sure `master` is up-to-date (`git pull`)
