@@ -32,11 +32,13 @@
 * conda-forge will detect this new package after a while and automatically create a PR for the new version
 * Review the PR and merge it and a new package will be uploaded to conda-forge
 * If you're in a hurry, the last two steps can be done manually:
-  * Go to pypi https://pypi.org/project/opendrift/#files -> Download files -> View details, and copy `SHA256`
+  * Go to pypi https://pypi.org/project/opendrift/#files
+    * Verify that latest version is available. Then `-> Download files -> View details`, and copy `SHA256`
   * Make a new branch (e.g. `opendrift_<version_>`) in opendrift feedstock  https://github.com/conda-forge/opendrift-feedstock
-    * Update version number and SHA256 i meta.yml
-    * Reset build number to 0
-    * Update and verify dependencies vs pyproject.toml
+    * In meta.yml:
+      * Update version number and SHA256 i meta.yml
+      * Reset build number to 0
+      * Update and verify dependencies vs pyproject.toml
     * Push and make new pull request
     * Add comment `@conda-forge-admin, please rerender` 
 
